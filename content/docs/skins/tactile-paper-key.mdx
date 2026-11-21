@@ -1,0 +1,38 @@
+---
+title: Tactile — Paper Key
+description: A tactile HTML skin by Dorin Stratan and Promopark Studio with pressable keys and three glazes.
+---
+
+import { SkinInstall } from "@/components/skin-install";
+import { SkinPreview } from "@/components/skin-preview";
+
+<SkinPreview skin="tactile-paper-key" />
+
+## Install
+
+<SkinInstall name="tactile-paper-key" />
+
+Use the browser entry from a client-side JavaScript module in your bundler. The example uses the configured `components` alias; adjust the import to match your project.
+
+```html
+<div id="tactile-player"></div>
+```
+
+```ts
+import { mountTactilePaperKeyPlayer } from "@/components/videocn/tactile-paper-key/tactile-paper-key-player";
+
+const host = document.querySelector<HTMLElement>("#tactile-player");
+if (host) {
+  const dispose = mountTactilePaperKeyPlayer(host, {
+    src: "/film.mp4",
+    glaze: "graphite",
+  });
+  // If your app removes the player, call dispose() first.
+}
+```
+
+Choose `bone` (default), `graphite`, or `stone`. The skin has a playback state display and controls that move out of the way when idle. Use your own video and optional poster.
+
+## Credits
+
+By **Dorin Stratan / Promopark Studio**. [Challenge entry](https://contra.com/community/o0VJksoR-tactile-paper-key-a-pressable-videojs) · [Original source and license](https://github.com/promoparkllc/tactile-paper-key) · [Original demo](https://tactile.promopark.studio). The install includes the Apache-2.0 license and notice, not the original footage or fonts.

@@ -1,0 +1,43 @@
+FRAME — The Art of Watching
+
+Original skin and design by Olive Bishop. FRAME was created for the Video.js
+Skins Design Challenge on Contra. It is licensed under Apache License 2.0;
+see the accompanying LICENSE for the full text.
+
+Source: https://github.com/olivebishop/frame
+Revision: d560d3f0a4a272896cb99103e3fa05f520fa622b
+https://github.com/olivebishop/frame/tree/d560d3f0a4a272896cb99103e3fa05f520fa622b
+Submission: https://contra.com/community/l5dVEr33-frame-an-editorial-skin-and-publication
+
+FRAME in turn uses the Apache-2.0 Video.js 10 Scaffold skin
+(https://github.com/videojs/v10). Copyright 2025-present Video.js contributors.
+“Video.js” is a registered trademark of Brightcove Inc. The project is
+maintained independently by the open-source community, governed by the
+Video.js Technical Steering Committee.
+
+VideoCN adaptations
+- Renamed and moved the React client entry to frame-skin.tsx (FrameSkin).
+- Replaced the original application import alias with relative imports and
+  used clsx instead of the original Tailwind-aware cn configuration; Frame
+  uses its own CSS, not Tailwind utilities.
+- Updated the runtime dependency to Video.js 10.6.0 and kept the original
+  Video.js primitives, FRAME icons, chapter-aware controls and var(--media-*)
+  theme customizations. The host supplies its player, media, and any extensions.
+- Scoped the base, preset and component styles to the VideoCN Frame root so
+  they do not restyle other skins. The slider fill and buffer properties
+  retain their Video.js names because the runtime supplies those values.
+- Moved default 16:9 sizing into the skin (override with --frame-aspect-ratio),
+  and disabled the title card transition for reduced-motion users.
+- Omitted the original showcase, its routes, catalog, and assets, and the
+  unused overlay seek button. The skin includes no media or fonts.
+
+Upstream credits for excluded material
+- Streaming and images: Mux (https://www.mux.com).
+- Tears of Steel and Big Buck Bunny: © Blender Foundation, CC BY 3.0
+  (https://creativecommons.org/licenses/by/3.0/).
+- Rewind: Video.js demo asset hosted by Mux.
+- Geist and Geist Mono: SIL Open Font License 1.1.
+
+Those assets are not distributed under the license for this skin. FRAME and
+VideoCN are independent projects, not affiliated with Video.js, Mux, or the
+Blender Foundation.

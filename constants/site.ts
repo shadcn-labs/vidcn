@@ -1,4 +1,4 @@
-export const FALLBACK_SITE_ORIGIN = "https://startercn.vercel.app" as const;
+export const FALLBACK_SITE_ORIGIN = "https://videocn.vercel.app" as const;
 
 const getBaseUrl = () => {
   if (process.env.NODE_ENV !== "production") {
@@ -20,21 +20,21 @@ export const SITE = {
     TWITTER: "@alaymanguy",
   },
   DESCRIPTION: {
-    LONG: "A starter kit for building and publishing your own shadcn registry components.",
-    SHORT: "Build your own shadcn registry",
+    LONG: "VideoCN is an independent shadcn registry for Video.js v10 skins. Preview, install, and customize ready-to-use players.",
+    SHORT: "Video.js v10 skins for shadcn",
   },
   KEYWORDS: [
     "shadcn",
     "shadcn registry",
-    "component registry",
-    "shadcn components",
-    "next.js",
-    "tailwindcss",
-    "npx shadcn add",
+    "Video.js",
+    "Video.js v10",
+    "video player skins",
+    "video player UI",
   ] as const,
-  NAME: "startercn",
+  NAME: "VideoCN",
   OG_IMAGE: `${baseUrl}/og`,
   REGISTRY: baseUrl,
+  SLUG: "videocn",
   URL: baseUrl,
 };
 

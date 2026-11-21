@@ -14,14 +14,16 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { ROUTES } from "@/constants/routes";
-import { EXCLUDED_SECTIONS, isComponentsFolder } from "@/lib/docs";
+import { EXCLUDED_SECTIONS, isSkinsFolder } from "@/lib/docs";
 import { getAllPagesFromFolder, getPagesFromFolder } from "@/lib/page-tree";
 import type { source } from "@/lib/source";
 
 const TOP_LEVEL_SECTIONS = [
   { href: ROUTES.DOCS, name: "Introduction" },
   { href: ROUTES.DOCS_INSTALLATION, name: "Installation" },
-  { href: ROUTES.DOCS_COMPONENTS, name: "Components" },
+  { href: ROUTES.DOCS_SKINS, name: "Skins" },
+  { href: "/docs/challenge", name: "Challenge catalog" },
+  { href: "/docs/components", name: "Standalone component ideas" },
   { href: ROUTES.LLMS, name: "llms.txt" },
 ];
 
@@ -119,9 +121,9 @@ export const DocsSidebar = ({
             return null;
           }
 
-          const pages = isComponentsFolder(item)
+          const pages = isSkinsFolder(item)
             ? getAllPagesFromFolder(item).filter(
-                (page) => page.url !== ROUTES.DOCS_COMPONENTS
+                (page) => page.url !== ROUTES.DOCS_SKINS
               )
             : getPagesFromFolder(item);
 

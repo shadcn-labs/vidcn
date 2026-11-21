@@ -1,17 +1,486 @@
 {
-  "name": "startercn",
-  "homepage": "https://github.com/shadcn-labs/startercn",
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "videocn",
+  "homepage": "https://github.com/shadcn-labs/videocn",
   "items": [
     {
-      "name": "your-component",
-      "type": "registry:ui",
-      "title": "Your Component",
-      "description": "A placeholder component. Replace this with your custom shadcn component.",
+      "name": "frame",
+      "type": "registry:component",
+      "title": "Frame",
+      "description": "White-on-ink chapter controls for an editorial video player.",
+      "author": "Olive Bishop <https://github.com/olivebishop/frame>",
+      "categories": ["video", "videojs", "skin"],
+      "dependencies": [
+        "@videojs/core@10.6.0",
+        "@videojs/react@10.6.0",
+        "clsx@^2.1.1"
+      ],
+      "meta": {
+        "credit": "Olive Bishop",
+        "framework": "React",
+        "license": "Apache-2.0",
+        "source": "https://github.com/olivebishop/frame",
+        "submission": "https://contra.com/community/l5dVEr33-frame-an-editorial-skin-and-publication"
+      },
       "files": [
         {
-          "path": "registry/new-york/your-component.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/your-component.tsx"
+          "path": "registry/skins/frame/ATTRIBUTION.txt",
+          "type": "registry:file",
+          "target": "@components/videocn/frame/ATTRIBUTION.txt"
+        },
+        {
+          "path": "registry/skins/frame/LICENSE",
+          "type": "registry:file",
+          "target": "@components/videocn/frame/LICENSE"
+        },
+        {
+          "path": "registry/skins/frame/frame-skin.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/frame-skin.tsx"
+        },
+        {
+          "path": "registry/skins/frame/resolve-class-name.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/resolve-class-name.ts"
+        },
+        {
+          "path": "registry/skins/frame/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/videocn/frame/styles/base.css"
+        },
+        {
+          "path": "registry/skins/frame/styles/themes/frame.css",
+          "type": "registry:file",
+          "target": "@components/videocn/frame/styles/themes/frame.css"
+        },
+        {
+          "path": "registry/skins/frame/styles/themes/preferences.css",
+          "type": "registry:file",
+          "target": "@components/videocn/frame/styles/themes/preferences.css"
+        },
+        {
+          "path": "registry/skins/frame/styles/themes/theme.css",
+          "type": "registry:file",
+          "target": "@components/videocn/frame/styles/themes/theme.css"
+        },
+        {
+          "path": "registry/skins/frame/styles/video/base.css",
+          "type": "registry:file",
+          "target": "@components/videocn/frame/styles/video/base.css"
+        },
+        {
+          "path": "registry/skins/frame/styles/video/captions.css",
+          "type": "registry:file",
+          "target": "@components/videocn/frame/styles/video/captions.css"
+        },
+        {
+          "path": "registry/skins/frame/styles/video/frame.css",
+          "type": "registry:file",
+          "target": "@components/videocn/frame/styles/video/frame.css"
+        },
+        {
+          "path": "registry/skins/frame/styles/video/theme.css",
+          "type": "registry:file",
+          "target": "@components/videocn/frame/styles/video/theme.css"
+        },
+        {
+          "path": "registry/skins/frame/video/behaviors/gestures.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/behaviors/gestures.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/behaviors/hotkeys.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/behaviors/hotkeys.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/behaviors/playback-hotkeys.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/behaviors/playback-hotkeys.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/controls.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/controls.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/icons.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/airplay-button.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/airplay-button.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/button.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/button.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/captions-button.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/captions-button.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/chapter-index.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/chapter-index.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/chapter-label.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/chapter-label.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/controls.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/controls.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/error-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/error-dialog.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/indicators.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/indicators.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/live-button.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/live-button.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/menu-item.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/menu-item.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/mute-button.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/mute-button.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/play-button.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/play-button.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/screen-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/screen-controls.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/seek-indicator.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/seek-indicator.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/settings-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/settings-menu.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/status-announcer.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/status-announcer.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/time-slider.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/time-slider.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/title-card.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/title-card.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/title.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/title.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/tooltip.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/tooltip.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/video-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/video-controls.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/video-feedback.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/video-feedback.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/shared/volume-popover.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/frame/video/shared/volume-popover.tsx"
+        },
+        {
+          "path": "registry/skins/frame/video/skin.css",
+          "type": "registry:file",
+          "target": "@components/videocn/frame/video/skin.css"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:component",
+      "title": "FIELD",
+      "description": "A field recorder with tactile keys, a tape counter, and a thumb-wheel for volume.",
+      "author": "Zazzy <https://github.com/zazzygfx/field-skin>",
+      "categories": ["video", "videojs", "skin"],
+      "dependencies": ["@videojs/html@10.6.0"],
+      "meta": {
+        "credit": "Zazzy",
+        "framework": "HTML",
+        "license": "Apache-2.0",
+        "source": "https://github.com/zazzygfx/field-skin",
+        "submission": "https://contra.com/community/zRNIgRSB-field-a-field-recorder-inspired-videojs-player"
+      },
+      "files": [
+        {
+          "path": "registry/skins/field/LICENSE",
+          "type": "registry:file",
+          "target": "@components/videocn/field/LICENSE"
+        },
+        {
+          "path": "registry/skins/field/NOTICE",
+          "type": "registry:file",
+          "target": "@components/videocn/field/NOTICE"
+        },
+        {
+          "path": "registry/skins/field/bubble.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/field/bubble.ts"
+        },
+        {
+          "path": "registry/skins/field/counter.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/field/counter.ts"
+        },
+        {
+          "path": "registry/skins/field/field-player.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/field/field-player.ts"
+        },
+        {
+          "path": "registry/skins/field/field.css",
+          "type": "registry:file",
+          "target": "@components/videocn/field/field.css"
+        },
+        {
+          "path": "registry/skins/field/field.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/field/field.ts"
+        },
+        {
+          "path": "registry/skins/field/icons.css",
+          "type": "registry:file",
+          "target": "@components/videocn/field/icons.css"
+        },
+        {
+          "path": "registry/skins/field/markup.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/field/markup.ts"
+        },
+        {
+          "path": "registry/skins/field/pip.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/field/pip.ts"
+        },
+        {
+          "path": "registry/skins/field/scope.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/field/scope.ts"
+        },
+        {
+          "path": "registry/skins/field/scrub.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/field/scrub.ts"
+        },
+        {
+          "path": "registry/skins/field/sounds.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/field/sounds.ts"
+        },
+        {
+          "path": "registry/skins/field/speed.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/field/speed.ts"
+        },
+        {
+          "path": "registry/skins/field/states.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/field/states.ts"
+        },
+        {
+          "path": "registry/skins/field/theme.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/field/theme.ts"
+        },
+        {
+          "path": "registry/skins/field/tokens.css",
+          "type": "registry:file",
+          "target": "@components/videocn/field/tokens.css"
+        },
+        {
+          "path": "registry/skins/field/volume.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/field/volume.ts"
+        }
+      ]
+    },
+    {
+      "name": "sightline",
+      "type": "registry:component",
+      "title": "Sightline",
+      "description": "A chapter rail and A–B loop for focused watching and practice.",
+      "author": "Nguyen Van Hung <https://github.com/ngvanhung90/sightline-videojs-v10>",
+      "categories": ["video", "videojs", "skin"],
+      "dependencies": ["@videojs/core@10.6.0", "@videojs/react@10.6.0"],
+      "meta": {
+        "credit": "Nguyen Van Hung",
+        "framework": "React",
+        "license": "Apache-2.0",
+        "source": "https://github.com/ngvanhung90/sightline-videojs-v10",
+        "submission": "https://contra.com/community/UTpczOTl-sightline-video-player-with-practice-controls"
+      },
+      "files": [
+        {
+          "path": "registry/skins/sightline/LICENSE",
+          "type": "registry:file",
+          "target": "@components/videocn/sightline/LICENSE"
+        },
+        {
+          "path": "registry/skins/sightline/NOTICE",
+          "type": "registry:file",
+          "target": "@components/videocn/sightline/NOTICE"
+        },
+        {
+          "path": "registry/skins/sightline/index.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/sightline/index.ts"
+        },
+        {
+          "path": "registry/skins/sightline/player.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/sightline/player.ts"
+        },
+        {
+          "path": "registry/skins/sightline/video/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/sightline/video/icons.tsx"
+        },
+        {
+          "path": "registry/skins/sightline/video/skin.css",
+          "type": "registry:file",
+          "target": "@components/videocn/sightline/video/skin.css"
+        },
+        {
+          "path": "registry/skins/sightline/video/skin.tsx",
+          "type": "registry:component",
+          "target": "@components/videocn/sightline/video/skin.tsx"
+        },
+        {
+          "path": "registry/skins/sightline/video/use-practice-loop.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/sightline/video/use-practice-loop.ts"
+        }
+      ]
+    },
+    {
+      "name": "tactile-paper-key",
+      "type": "registry:component",
+      "title": "Tactile — Paper Key",
+      "description": "An off-picture control dock with pressable keys, three glazes, and a hardware-style state display.",
+      "author": "Dorin Stratan / Promopark Studio <https://github.com/promoparkllc/tactile-paper-key>",
+      "categories": ["video", "videojs", "skin"],
+      "dependencies": ["@videojs/html@10.6.0"],
+      "meta": {
+        "credit": "Dorin Stratan / Promopark Studio",
+        "framework": "HTML",
+        "license": "Apache-2.0",
+        "source": "https://github.com/promoparkllc/tactile-paper-key",
+        "submission": "https://contra.com/community/o0VJksoR-tactile-paper-key-a-pressable-videojs"
+      },
+      "files": [
+        {
+          "path": "registry/skins/tactile-paper-key/LICENSE",
+          "type": "registry:file",
+          "target": "@components/videocn/tactile-paper-key/LICENSE"
+        },
+        {
+          "path": "registry/skins/tactile-paper-key/NOTICE",
+          "type": "registry:file",
+          "target": "@components/videocn/tactile-paper-key/NOTICE"
+        },
+        {
+          "path": "registry/skins/tactile-paper-key/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/videocn/tactile-paper-key/styles/base.css"
+        },
+        {
+          "path": "registry/skins/tactile-paper-key/styles/themes/preferences.css",
+          "type": "registry:file",
+          "target": "@components/videocn/tactile-paper-key/styles/themes/preferences.css"
+        },
+        {
+          "path": "registry/skins/tactile-paper-key/styles/themes/tactile.css",
+          "type": "registry:file",
+          "target": "@components/videocn/tactile-paper-key/styles/themes/tactile.css"
+        },
+        {
+          "path": "registry/skins/tactile-paper-key/styles/themes/theme.css",
+          "type": "registry:file",
+          "target": "@components/videocn/tactile-paper-key/styles/themes/theme.css"
+        },
+        {
+          "path": "registry/skins/tactile-paper-key/styles/video/base.css",
+          "type": "registry:file",
+          "target": "@components/videocn/tactile-paper-key/styles/video/base.css"
+        },
+        {
+          "path": "registry/skins/tactile-paper-key/styles/video/captions.css",
+          "type": "registry:file",
+          "target": "@components/videocn/tactile-paper-key/styles/video/captions.css"
+        },
+        {
+          "path": "registry/skins/tactile-paper-key/styles/video/tactile.css",
+          "type": "registry:file",
+          "target": "@components/videocn/tactile-paper-key/styles/video/tactile.css"
+        },
+        {
+          "path": "registry/skins/tactile-paper-key/styles/video/theme.css",
+          "type": "registry:file",
+          "target": "@components/videocn/tactile-paper-key/styles/video/theme.css"
+        },
+        {
+          "path": "registry/skins/tactile-paper-key/tactile-paper-key-player.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/tactile-paper-key/tactile-paper-key-player.ts"
+        },
+        {
+          "path": "registry/skins/tactile-paper-key/video/skin-template.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/tactile-paper-key/video/skin-template.ts"
+        },
+        {
+          "path": "registry/skins/tactile-paper-key/video/skin.css",
+          "type": "registry:file",
+          "target": "@components/videocn/tactile-paper-key/video/skin.css"
+        },
+        {
+          "path": "registry/skins/tactile-paper-key/video/skin.ts",
+          "type": "registry:component",
+          "target": "@components/videocn/tactile-paper-key/video/skin.ts"
         }
       ]
     }

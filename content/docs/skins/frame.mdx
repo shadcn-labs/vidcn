@@ -1,0 +1,36 @@
+---
+title: Frame
+description: An editorial React skin by Olive Bishop, with white-on-ink controls and a chapter-aware timeline.
+---
+
+import { SkinInstall } from "@/components/skin-install";
+import { SkinPreview } from "@/components/skin-preview";
+
+<SkinPreview skin="frame" />
+
+## Install
+
+<SkinInstall name="frame" />
+
+```tsx
+"use client";
+
+import { Video, VideoPlayer } from "@videojs/react/video";
+import { FrameSkin } from "@/components/videocn/frame/frame-skin";
+
+export function Film() {
+  return (
+    <VideoPlayer>
+      <FrameSkin>
+        <Video src="/film.mp4" playsInline />
+      </FrameSkin>
+    </VideoPlayer>
+  );
+}
+```
+
+Add WebVTT chapter and caption tracks inside `<Video>` to enable the matching controls. The skin has its own icon set and scoped CSS; it does not need Mux or Tailwind. Casting requires an appropriate Video.js extension or browser capability.
+
+## Credits
+
+By **Olive Bishop**. [Challenge entry](https://contra.com/community/l5dVEr33-frame-an-editorial-skin-and-publication) · [Original source and license](https://github.com/olivebishop/frame) · [Original demo](https://frame-one-psi.vercel.app). The installed source includes the Apache-2.0 license and an attribution file describing the port.

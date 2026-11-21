@@ -41,7 +41,7 @@ export const WebMcpTools = () => {
       modelContext?: ModelContextApi;
     };
     const registerTool = modelContext?.registerTool;
-    if (typeof registerTool !== "function") {
+    if (!modelContext || typeof registerTool !== "function") {
       return;
     }
 
@@ -54,14 +54,16 @@ export const WebMcpTools = () => {
       inputSchema: Record<string, unknown>;
       name: string;
     }) => {
-      const maybeCleanup = registerTool(def, { signal: ac.signal });
+      const maybeCleanup = registerTool.call(modelContext, def, {
+        signal: ac.signal,
+      });
       if (typeof maybeCleanup === "function") {
         cleanups.push(maybeCleanup);
       }
     };
 
     register({
-      description: `Navigate this tab to a ${SITE.NAME} documentation path (e.g. /docs/installation).`,
+      description: `Navigate this tab to a ${SITE.NAME} documentation path (e.g. ${ROUTES.DOCS_SKINS}).`,
       execute: (input) => {
         const path = getPath(input, ROUTES.DOCS);
         window.location.assign(path);
@@ -77,7 +79,7 @@ export const WebMcpTools = () => {
         },
         type: "object",
       },
-      name: `${SITE.NAME}_open_docs`,
+      name: `${SITE.SLUG}_open_docs`,
     });
 
     register({
@@ -94,7 +96,7 @@ export const WebMcpTools = () => {
         return res.json();
       },
       inputSchema: { properties: {}, type: "object" },
-      name: `${SITE.NAME}_fetch_registry`,
+      name: `${SITE.SLUG}_fetch_registry`,
     });
 
     register({
@@ -105,7 +107,7 @@ export const WebMcpTools = () => {
         return Promise.resolve({ ok: true, path: ROUTES.LLMS });
       },
       inputSchema: { properties: {}, type: "object" },
-      name: `${SITE.NAME}_open_llms_index`,
+      name: `${SITE.SLUG}_open_llms_index`,
     });
 
     return () => {

@@ -1,81 +1,19 @@
 ---
 title: Introduction
-description: A template for building and publishing your own shadcn registry components.
+description: Install community-built Video.js v10 skins as editable source.
 ---
 
-A **ready-to-use template** for creating and publishing custom components to the [shadcn registry](https://ui.shadcn.com/docs/registry).
+VideoCN is an independent [shadcn registry](https://ui.shadcn.com/docs/registry) for Video.js v10. It distributes editable player skins: control layout, styling, and interaction built on Video.js primitives. Video.js still owns playback and media state.
 
-## What You Get
+## Get started
 
-- 📦 **Simple structure** - One component file + one config file
-- 📚 **Documentation site** - Powered by Fumadocs
-- 🎨 **Registry compatible** - Works with `npx shadcn add`
-- 🤖 **[Agent ready](https://www.mintlify.com/score/startercn)** - Ships with `llms.txt`, `llms-full.txt`, API catalog routes, and agent skill discovery endpoints
-- 🔊 **[Web audio feedback](https://audio.raphaelsalaja.com/)** - Built-in interaction sounds powered by `@web-kits/audio`
-- 📳 **[Web haptics](https://haptics.lochie.me/)** - Optional haptic feedback for supported devices via `web-haptics`
-- ✨ **[Motion animations](https://motion.dev/)** - Uses `motion` for animated UI states and transitions
-- 🎯 **[Animated icons](https://lucide-animated.com/)** - Includes reusable animated icons for buttons, sharing, and navigation
-- 🔄 **[View transitions](https://nextjs.org/docs/app/api-reference/config/next-config-js/viewTransition)** - Uses Next.js view transitions for smoother page changes
-- 🚀 **Deploy ready** - Deploy anywhere
+- [Browse and play the skins](/docs/skins).
+- [Install a skin into your app](/docs/installation).
+- [Explore the Contra challenge catalog](/docs/challenge).
+- [See ideas for standalone controls](/docs/components).
 
-## Tech Stack
+## What is included?
 
-- `Next.js 16` + App Router
-- `React 19`
-- `Tailwind CSS 4`
-- `Fumadocs`
-- `motion`
-- `@web-kits/audio`
-- `web-haptics`
-- `shiki` + `rehype-pretty-code`
+The registry starts with **Frame** and **Sightline** for React and **FIELD** and **Tactile — Paper Key** for HTML. Each item ships its own styles and license. No original showcase footage is included; supply your own media.
 
-## How It Works
-
-1. Edit your component at `registry/new-york/your-component.tsx`
-2. Update `registry.json` with your component name and details
-3. Run `pnpm registry:build`
-
-That's it. Deploy your app and users can install your component:
-
-```bash
-npx shadcn@latest add https://your-site.com/r/your-component.json
-```
-
-## FAQ
-
-<Accordion type="multiple">
-
-<AccordionItem value="faq-1">
-<AccordionTrigger>
-Why copy/paste instead of npm packages?
-</AccordionTrigger>
-<AccordionContent>
-
-The shadcn philosophy gives you **ownership** of the code. You can customize components to your exact needs without fighting library constraints.
-
-</AccordionContent>
-</AccordionItem>
-
-<AccordionItem value="faq-2">
-<AccordionTrigger>
-Which frameworks are supported?
-</AccordionTrigger>
-<AccordionContent>
-
-Any React framework: Next.js, Remix, Astro, Gatsby, Vite, etc.
-
-</AccordionContent>
-</AccordionItem>
-
-<AccordionItem value="faq-3">
-<AccordionTrigger>
-Can I publish multiple components?
-</AccordionTrigger>
-<AccordionContent>
-
-Yes! Add more files to `registry/new-york/` and list them in `registry.json`.
-
-</AccordionContent>
-</AccordionItem>
-
-</Accordion>
+These are community skins not included in the upstream Video.js catalog. Use [Video.js's registry](https://videojs.org/docs/guides/installation/shadcn) for the official Default, Neutral, Compat, or Scaffold skins. VideoCN items target **Video.js v10** and don't work as CSS themes for the legacy `video.js` v8 player.

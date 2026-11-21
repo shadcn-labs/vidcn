@@ -67,7 +67,7 @@ export const OrganizationJsonLd = () => (
         name: SITE.AUTHOR.NAME,
         url: LINK.PORTFOLIO,
       },
-      logo: SITE.OG_IMAGE,
+      logo: new URL("/favicon.svg", SITE.URL).href,
       name: SITE.NAME,
       sameAs: [LINK.GITHUB, LINK.PORTFOLIO, LINK.X],
       url: SITE.URL,

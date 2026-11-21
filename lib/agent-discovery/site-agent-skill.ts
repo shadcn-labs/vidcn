@@ -8,12 +8,13 @@ export const SITE_AGENT_SKILL_MD = `# ${SITE.NAME}
 
 ## Summary
 
-Help users discover, inspect, and install components from this public shadcn registry starter and its documentation site.
+Help users discover, inspect, and install Video.js v10 skins from the ${SITE.NAME} shadcn registry.
 
 ## Registry
 
 - Registry JSON: \`${ROUTES.REGISTRY}\`
 - Docs: ${ROUTES.DOCS}
+- Browse skins: ${ROUTES.DOCS_SKINS}
 
 ## MCP
 
@@ -22,7 +23,7 @@ This site is a shadcn-compatible registry. For MCP workflows, use the maintained
 ## Install
 
 \`\`\`bash
-npx shadcn@latest add ${SITE.URL}/r/your-component.json
+npx shadcn@latest add ${SITE.URL}/r/frame.json
 \`\`\`
 
 Prefer following the on-site installation guide: ${ROUTES.DOCS_INSTALLATION}
