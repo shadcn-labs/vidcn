@@ -1,0 +1,101 @@
+---
+title: Tactile
+description: A tactile HTML component by Dorin Stratan and Promopark Studio with pressable keys and three glazes.
+---
+
+<ComponentPreview name="tactile" />
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vidcn/tactile
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @videojs/html@10.6.0
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<RegistrySource name="tactile" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```ts
+import { mountTactilePaperKeyPlayer } from "@/components/vidcn/tactile/tactile-paper-key-player";
+```
+
+```ts
+const host = document.createElement("div");
+document.body.append(host);
+
+const dispose = mountTactilePaperKeyPlayer(host, {
+  src: "/film.mp4",
+  glaze: "graphite",
+});
+
+// Call dispose() before removing the host.
+```
+
+## Bone
+
+<ComponentPreview name="tactile-bone" />
+
+```ts
+const dispose = mountTactilePaperKeyPlayer(host, {
+  src: "/film.mp4",
+  glaze: "bone",
+});
+```
+
+## Graphite
+
+<ComponentPreview name="tactile-graphite" />
+
+```ts
+const dispose = mountTactilePaperKeyPlayer(host, {
+  src: "/film.mp4",
+  glaze: "graphite",
+});
+```
+
+## Stone
+
+<ComponentPreview name="tactile-stone" />
+
+```ts
+const dispose = mountTactilePaperKeyPlayer(host, {
+  src: "/film.mp4",
+  glaze: "stone",
+});
+```
+
+## Credits
+
+Created by **Dorin Stratan and Promopark Studio**.
+
+- [Source](https://github.com/promoparkllc/tactile-paper-key)
+- [Demo](https://tactile.promopark.studio)

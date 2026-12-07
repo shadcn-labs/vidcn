@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question / discussion
+    url: https://github.com/shadcn-labs/vidcn/discussions
+    about: Ask questions and discuss ideas with the community.
+  - name: Discord
+    url: https://discord.gg/N6G36KhYK4
+    about: Chat with the Shadcn Labs community.
+  - name: Private security report
+    url: https://github.com/shadcn-labs/vidcn/security/advisories/new
+    about: Report security vulnerabilities privately instead of opening a public issue.

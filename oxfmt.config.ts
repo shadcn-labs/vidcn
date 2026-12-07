@@ -15,7 +15,7 @@ export default defineConfig({
   extends: [ultracite],
   ignorePatterns: [
     "public/r/**",
-    "registry/skins/**",
+    "registry/components/**",
     ".agents/**",
     ".cursor/**",
     ".changeset/**",

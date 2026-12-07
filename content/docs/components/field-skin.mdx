@@ -1,0 +1,123 @@
+---
+title: Field
+description: An HTML component by Zazzy with recorder-style controls, a tape counter, and a thumb-wheel for volume.
+---
+
+<ComponentPreview name="field" />
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vidcn/field
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @videojs/html@10.6.0
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<RegistrySource name="field" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```ts
+import { mountFieldPlayer } from "@/components/vidcn/field/field-player";
+```
+
+```ts
+const host = document.createElement("div");
+document.body.append(host);
+
+const dispose = mountFieldPlayer(host, {
+  src: "/film.mp4",
+  theme: "ink",
+});
+
+// Call dispose() before removing the host.
+```
+
+## Putty
+
+<ComponentPreview name="field-putty" />
+
+```ts
+const dispose = mountFieldPlayer(host, {
+  src: "/film.mp4",
+  theme: "putty",
+});
+```
+
+## Ink
+
+<ComponentPreview name="field-ink" />
+
+```ts
+const dispose = mountFieldPlayer(host, {
+  src: "/film.mp4",
+  theme: "ink",
+});
+```
+
+## Liquid
+
+<ComponentPreview name="field-liquid" />
+
+```ts
+const dispose = mountFieldPlayer(host, {
+  src: "/film.mp4",
+  theme: "liquid",
+});
+```
+
+## Holiday Snow
+
+<ComponentPreview name="field-holiday-snow" />
+
+```ts
+const dispose = mountFieldPlayer(host, {
+  src: "/film.mp4",
+  theme: "holiday-snow",
+});
+```
+
+## Holiday Pine
+
+<ComponentPreview name="field-holiday-pine" />
+
+```ts
+const dispose = mountFieldPlayer(host, {
+  src: "/film.mp4",
+  theme: "holiday-pine",
+});
+```
+
+## Credits
+
+Created by **Zazzy**.
+
+- [Source](https://github.com/zazzygfx/field-skin)
+- [Demo](https://field-skin.netlify.app)

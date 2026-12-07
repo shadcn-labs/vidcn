@@ -3,7 +3,8 @@
   "pages": [
     "index",
     "[Installation](/docs/installation)",
-    "challenge",
-    "components"
+    "mcp",
+    "registry",
+    "changelog"
   ]
 }

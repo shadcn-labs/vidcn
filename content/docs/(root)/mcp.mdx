@@ -1,0 +1,28 @@
+---
+title: MCP
+description: Learn how to use the shadcn MCP (Model Context Protocol) server with vidcn.
+---
+
+[MCP](https://modelcontextprotocol.io/) is an open protocol that standardizes how applications provide context to LLMs. The shadcn CLI can register an MCP server so your editor can discover registry components, including items you install from **vidcn** through the same CLI.
+
+## Configure MCP
+
+Run:
+
+```bash
+npx shadcn@latest mcp init
+```
+
+Choose your MCP client when prompted, then enable the MCP server in that client to finish setup.
+
+## Usage
+
+With MCP enabled, you can ask your IDE to work with **vidcn** components and Video.js v10 patterns. Example prompts:
+
+- Add **Frame** to an existing Video.js player and wire up chapter and caption tracks.
+- Build a practice view with **Sightline** and its chapter and A–B loop controls.
+- Mount **Field** in a client entry and switch between its themes.
+- Create a player page that installs **Tactile** and exposes its glazes.
+- Compare the React and HTML components and pick the one that fits my stack.
+
+Set up the [`@vidcn` registry namespace](/docs/registry#setup), then use the install command from the component's docs page. Components install as editable source, so the MCP client can change the markup, styling, and interactions directly.

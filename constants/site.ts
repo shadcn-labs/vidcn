@@ -1,4 +1,4 @@
-export const FALLBACK_SITE_ORIGIN = "https://videocn.vercel.app" as const;
+export const FALLBACK_SITE_ORIGIN = "https://vidcn.vercel.app" as const;
 
 const getBaseUrl = () => {
   if (process.env.NODE_ENV !== "production") {
@@ -20,21 +20,21 @@ export const SITE = {
     TWITTER: "@alaymanguy",
   },
   DESCRIPTION: {
-    LONG: "VideoCN is an independent shadcn registry for Video.js v10 skins. Preview, install, and customize ready-to-use players.",
-    SHORT: "Video.js v10 skins for shadcn",
+    LONG: "vidcn is an independent shadcn registry for Video.js v10 components. Preview, install, and customize ready-to-use players.",
+    SHORT: "Video.js v10 components for shadcn",
   },
   KEYWORDS: [
     "shadcn",
     "shadcn registry",
     "Video.js",
     "Video.js v10",
-    "video player skins",
+    "video player components",
     "video player UI",
   ] as const,
-  NAME: "VideoCN",
+  NAME: "vidcn",
   OG_IMAGE: `${baseUrl}/og`,
   REGISTRY: baseUrl,
-  SLUG: "videocn",
+  SLUG: "vidcn",
   URL: baseUrl,
 };
 
@@ -44,5 +44,11 @@ export const META_THEME_COLORS = {
 };
 
 export const UTM_PARAMS = {
-  utm_source: new URL(baseUrl).hostname,
+  SOURCE: {
+    utm_source: new URL(baseUrl).hostname,
+  },
+  SPONSOR: {
+    utm_campaign: "sponsors_page",
+    utm_medium: "sponsor",
+  },
 };

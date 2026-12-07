@@ -5,9 +5,12 @@ import Link from "next/link";
 import { Callout } from "@/components/callout";
 import { CodeBlockCommand } from "@/components/code-block-command";
 import { CodeTabs } from "@/components/code-tabs";
+import { ComponentPreview } from "@/components/component-preview";
+import { ComponentSource } from "@/components/component-source";
+import { ComponentsList } from "@/components/components-list";
 import { CopyButton } from "@/components/copy-button";
 import { getIconForLanguageExtension } from "@/components/icons";
-import { SkinsList } from "@/components/skins-list";
+import { RegistrySource } from "@/components/registry-source";
 import {
   Accordion,
   AccordionContent,
@@ -35,6 +38,9 @@ export const mdxComponents = {
   Button,
   Callout,
   CodeTabs,
+  ComponentPreview,
+  ComponentSource,
+  ComponentsList,
   FeatureCard: ({
     icon: Icon,
     title,
@@ -94,7 +100,7 @@ export const mdxComponents = {
       {...props}
     />
   ),
-  SkinsList,
+  RegistrySource,
   Step: ({ className, children, ...props }: React.ComponentProps<"h3">) => (
     <h3
       className={cn(
@@ -235,13 +241,18 @@ export const mdxComponents = {
     return (
       <figcaption
         className={cn(
-          "text-code-foreground [&_svg]:text-code-foreground flex items-center gap-2 [&_svg]:size-4 [&_svg]:opacity-70",
+          "text-code-foreground [&_svg]:text-code-foreground flex min-w-0 items-center gap-2 pr-12 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:opacity-70",
           className
         )}
         {...props}
       >
         {iconExtension}
-        {children}
+        <span
+          className="min-w-0 truncate"
+          title={typeof children === "string" ? children : undefined}
+        >
+          {children}
+        </span>
       </figcaption>
     );
   },

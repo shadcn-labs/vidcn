@@ -5,7 +5,6 @@ import {
   ArrowRightIcon,
   CornerDownLeftIcon,
   CircleDashedIcon,
-  SquareDashedIcon,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -30,44 +29,27 @@ import {
 import { Kbd } from "@/components/ui/kbd";
 import { Separator } from "@/components/ui/separator";
 import { ROUTES } from "@/constants/routes";
-import { SITE } from "@/constants/site";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { useFeedback } from "@/hooks/use-feedback";
 import { useIsMac } from "@/hooks/use-is-mac";
 import { useMutationObserver } from "@/hooks/use-mutation-observer";
 import { usePackageManager } from "@/hooks/use-package-manager";
-import { EXCLUDED_SECTIONS, isSkinsFolder } from "@/lib/docs";
+import { EXCLUDED_SECTIONS, isComponentsFolder } from "@/lib/docs";
 import { trackEvent } from "@/lib/events";
 import { getAllPagesFromFolder, getPagesFromFolder } from "@/lib/page-tree";
+import { registryInstallCommand } from "@/lib/registry-install";
 import { cn } from "@/lib/utils";
+import registry from "@/registry.json";
 
-type DocUrlKind =
-  | { kind: "theme"; slug: string }
-  | { kind: "skin"; slug: string }
-  | { kind: "template"; slug: string }
-  | { kind: "page" };
+const registryItemsByDocUrl = new Map(
+  registry.items.map(({ meta, name }) => [
+    `${ROUTES.DOCS_COMPONENTS}/${meta.docsSlug}`,
+    name,
+  ])
+);
 
 const GROUP_HEADING_CLS =
   "!p-0 [&_[cmdk-group-heading]]:scroll-mt-16 [&_[cmdk-group-heading]]:!p-3 [&_[cmdk-group-heading]]:!pb-1";
-
-const parseDocPageUrl = (url: string): DocUrlKind => {
-  const parts = url.split("/").filter(Boolean);
-  const themesIdx = parts.indexOf("themes");
-  if (themesIdx !== -1 && parts[themesIdx + 1]) {
-    return { kind: "theme", slug: parts[themesIdx + 1] };
-  }
-  if (url.startsWith(`${ROUTES.DOCS_SKINS}/`)) {
-    const slug = parts.at(-1);
-    if (slug) {
-      return { kind: "skin", slug };
-    }
-  }
-  const templatesIdx = parts.indexOf("templates");
-  if (templatesIdx !== -1 && parts[templatesIdx + 1]) {
-    return { kind: "template", slug: parts.at(-1) ?? "" };
-  }
-  return { kind: "page" };
-};
 
 const searchKeywordsFromUrl = (url: string) => {
   const segments = url.split("/").filter(Boolean);
@@ -77,34 +59,14 @@ const searchKeywordsFromUrl = (url: string) => {
 };
 
 const buildDocPageKeywords = (
-  parsed: DocUrlKind,
+  isComponent: boolean,
   url: string,
   breadcrumb: string[]
 ): string[] => [
-  ...(parsed.kind === "page" ? [] : [parsed.kind]),
+  ...(isComponent ? ["component"] : []),
   ...breadcrumb.filter(Boolean).flatMap((s) => [s, s.toLowerCase()]),
   ...searchKeywordsFromUrl(url),
 ];
-
-const DocPageLeadingIcon = ({ parsed }: { parsed: DocUrlKind }) => {
-  // if (parsed.kind === "theme") {
-  //   const color = themePrimaryBySlug[parsed.slug];
-  //   return (
-  //     <span
-  //       className="border-border/60 size-4 shrink-0 rounded-sm border"
-  //       style={color ? { backgroundColor: color } : undefined}
-  //       aria-hidden
-  //     />
-  //   );
-  // }
-  if (parsed.kind === "skin") {
-    return <CircleDashedIcon />;
-  }
-  if (parsed.kind === "template") {
-    return <SquareDashedIcon />;
-  }
-  return <ArrowRightIcon />;
-};
 
 const CommandMenuItem = ({
   children,
@@ -145,12 +107,10 @@ const CommandMenuItem = ({
 };
 
 export const CommandMenu = ({
-  blocks,
   navItems,
   tree,
   ...props
 }: React.ComponentProps<typeof Dialog> & {
-  blocks?: { name: string; description: string; categories: string[] }[];
   navItems: { href: string; label: string }[];
   tree: PageTreeRoot;
 }) => {
@@ -185,9 +145,9 @@ export const CommandMenu = ({
       }
 
       const pages = (
-        isSkinsFolder(item)
+        isComponentsFolder(item)
           ? getAllPagesFromFolder(item).filter(
-              (page) => page.url !== ROUTES.DOCS_SKINS
+              (page) => page.url !== ROUTES.DOCS_COMPONENTS
             )
           : getPagesFromFolder(item)
       ).map((p) => ({
@@ -203,47 +163,6 @@ export const CommandMenu = ({
     }
     return groups;
   }, [tree]);
-
-  const handleDocPageHighlight = useCallback(
-    (item: { url: string; name?: string }) => {
-      setShowGoToPage(true);
-      const parsed = parseDocPageUrl(item.url);
-      if (parsed.kind === "skin") {
-        const runner = {
-          bun: "bunx --bun",
-          npm: "npx",
-          pnpm: "pnpm dlx",
-          yarn: "yarn",
-        }[packageManager];
-        setCopyPayload(
-          `${runner} shadcn@latest add ${SITE.REGISTRY}/r/${parsed.slug}.json`
-        );
-        return;
-      }
-      if (parsed.kind === "theme") {
-        setCopyPayload(
-          `${packageManager} dlx shadcn@latest add ${SITE.REGISTRY}/theme-${parsed.slug}`
-        );
-        return;
-      }
-      if (parsed.kind === "template") {
-        setCopyPayload(
-          `${packageManager} dlx shadcn@latest add ${SITE.REGISTRY}/${parsed.slug}`
-        );
-        return;
-      }
-      setCopyPayload("");
-    },
-    [packageManager]
-  );
-
-  const handleBlockHighlight = useCallback(
-    (block: { name: string; description: string; categories: string[] }) => {
-      setShowGoToPage(true);
-      setCopyPayload(`${packageManager} dlx shadcn@latest add ${block.name}`);
-    },
-    [packageManager]
-  );
 
   const runCommand = useCallback((command: () => unknown) => {
     setOpen(false);
@@ -268,16 +187,21 @@ export const CommandMenu = ({
     url: string,
     breadcrumb: string[]
   ) => {
-    const parsed = parseDocPageUrl(url);
+    const itemName = registryItemsByDocUrl.get(url);
     return (
       <CommandMenuItem
         key={url}
-        keywords={buildDocPageKeywords(parsed, url, breadcrumb)}
+        keywords={buildDocPageKeywords(Boolean(itemName), url, breadcrumb)}
         value={[...breadcrumb, title].filter(Boolean).join(" ")}
-        onHighlight={() => handleDocPageHighlight({ name: title, url })}
+        onHighlight={() => {
+          setShowGoToPage(true);
+          setCopyPayload(
+            itemName ? registryInstallCommand(itemName, packageManager) : ""
+          );
+        }}
         onSelect={() => runCommand(() => router.push(url))}
       >
-        <DocPageLeadingIcon parsed={parsed} />
+        {itemName ? <CircleDashedIcon /> : <ArrowRightIcon />}
         {title}
       </CommandMenuItem>
     );
@@ -393,39 +317,6 @@ export const CommandMenu = ({
                 )}
               </CommandGroup>
             ))}
-            {blocks?.length ? (
-              <CommandGroup
-                heading="Blocks"
-                className="p-0! **:[[cmdk-group-heading]]:p-3!"
-              >
-                {blocks.map((block) => (
-                  <CommandMenuItem
-                    key={block.name}
-                    value={block.name}
-                    onHighlight={() => handleBlockHighlight(block)}
-                    keywords={[
-                      "block",
-                      block.name,
-                      block.description,
-                      ...block.categories,
-                    ]}
-                    onSelect={() =>
-                      runCommand(() =>
-                        router.push(
-                          `/blocks/${block.categories[0]}#${block.name}`
-                        )
-                      )
-                    }
-                  >
-                    <SquareDashedIcon />
-                    {block.description}
-                    <span className="text-muted-foreground ml-auto font-mono text-xs font-normal tabular-nums">
-                      {block.name}
-                    </span>
-                  </CommandMenuItem>
-                ))}
-              </CommandGroup>
-            ) : null}
           </CommandList>
         </Command>
         <div className="text-muted-foreground absolute inset-x-0 bottom-0 z-20 flex h-10 items-center gap-2 overflow-hidden rounded-b-xl border-t border-t-neutral-100 bg-neutral-50 px-4 text-xs font-medium dark:border-t-neutral-700 dark:bg-neutral-800">

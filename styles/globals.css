@@ -153,6 +153,8 @@
     @apply overscroll-y-none scroll-smooth;
   }
   body {
+    --font-sans: var(--font-goeist-sans);
+    --font-mono: var(--font-goeist-mono);
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
   }

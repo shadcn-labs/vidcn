@@ -1,0 +1,1581 @@
+/*
+ * FIELD — a Video.js 10 skin
+ * Copyright 2026 Zazzy (@zazzygfx)
+ * Licensed under the Apache License, Version 2.0
+ * Modified for vidcn: local token and icon styles, native video captions.
+ *
+ * One stylesheet, themed entirely by tokens.css. Reshaped from the ejected
+ * Video.js 10 default HTML skin. Visual state comes from the data-* attributes
+ * Video.js sets (data-paused, data-muted, data-visible, …).
+ * Measurements: Figma "★ FIELD — Final" 174:338 (controls shown), 174:333 (watching),
+ * 169:3 (components), 174:1011 (settings).
+ */
+@import './tokens.css';
+@import './icons.css';
+
+/* ---------- Derived (all from tokens) ---------- */
+.field {
+  --field-ink-18: color-mix(in srgb, var(--field-ink) 18%, transparent);
+  --field-ink-30: color-mix(in srgb, var(--field-ink) 30%, transparent);
+  --field-ink-35: color-mix(in srgb, var(--field-ink) 35%, transparent);
+  --field-ink-62: color-mix(in srgb, var(--field-ink) 62%, transparent);
+  --field-layer-hover: color-mix(in srgb, var(--field-ink) 8%, transparent);
+  --field-layer-press: color-mix(in srgb, var(--field-ink) 12%, transparent);
+  --field-rail-track: color-mix(in srgb, var(--field-key) 40%, transparent);
+  --field-panel: color-mix(in srgb, var(--field-paper) 97%, transparent);
+  --field-scrim: rgb(18 18 15 / .62);         /* over the picture, same in every theme */
+  --field-sheet-scrim: rgb(18 18 15 / .4);
+  --field-player-radius: 20px;
+  --field-progress: 0%;
+}
+
+/* ---------- Player box ---------- */
+.field-player { display: block; }
+
+.field {
+  container: field / inline-size;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--field-player-radius);
+  background: #000;
+  color: var(--field-ink);
+  font-family: var(--field-font);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.field [data-field-media] {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  --media-object-fit: contain;
+}
+
+/* ---------- Poster ---------- */
+.field .field-poster {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity var(--field-hide) ease-out;
+}
+.field .field-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.field .field-poster:not([data-visible]) { opacity: 0; }
+
+/* ---------- Icons: Figma SVG assets as masks, so they follow --field-ink ---------- */
+.field .field-icon {
+  display: block;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.field [data-icon="pause"] { width: 23px; height: 23px; }
+.field [data-icon="play"],
+.field [data-icon="replay"] { width: 22px; height: 22px; }
+
+/* ---------- Scrim: bottom 170px, transparent → rgba(18,18,15,.62) ---------- */
+.field .field-scrim {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 170px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--field-scrim));
+}
+
+/* ---------- Title chip ---------- */
+.field .field-chip {
+  position: absolute;
+  top: max(var(--field-inset), env(safe-area-inset-top));
+  left: max(var(--field-inset), env(safe-area-inset-left));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 2 * var(--field-inset));
+  padding: 6px 12px 6px 8px;
+  border: 1px solid var(--field-edge);
+  border-radius: 9px;
+  background: var(--field-key);
+  backdrop-filter: var(--field-blur);
+  font: 500 13px/normal var(--field-font);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.field .field-chip-title { overflow: hidden; text-overflow: ellipsis; }
+.field .field-chip-badge {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--field-accent);
+  color: var(--field-on-accent);
+  font: 700 10px/normal var(--field-mono);
+  letter-spacing: .2px;
+}
+.field .field-chip-badge[hidden] { display: none; }
+
+/* ---------- Controls layer ---------- */
+.field .field-controls {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.field .field-controls-content {
+  position: absolute;
+  left: max(var(--field-inset), env(safe-area-inset-left));
+  right: max(var(--field-inset), env(safe-area-inset-right));
+  bottom: max(calc(var(--field-inset) - 1px), env(safe-area-inset-bottom));   /* pill bottom 637 of 664 */
+  display: flex;
+  flex-direction: column;
+  gap: var(--field-row-gap, 13px);           /* strip bottom 564 → pills 577 */
+}
+.field .field-controls-content > * { pointer-events: auto; }
+.field .field-tooltip-group { display: contents; }
+
+.field .field-row { display: flex; align-items: center; gap: 8px; }
+.field .field-row-gap { flex: 1; min-width: 0; }
+
+/* ---------- Pills ---------- */
+.field .field-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border: 1px solid var(--field-edge);
+  border-radius: var(--field-pill-radius);
+  background: var(--field-pill);
+  box-shadow: var(--field-shadow);
+  backdrop-filter: var(--field-blur);
+}
+
+/* ---------- Keys (169:6 / 169:35) ---------- */
+.field .field-key {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: var(--field-key-size);
+  height: var(--field-key-size);
+  padding: 0 10px;
+  margin: 0;
+  border: 1px solid var(--field-edge);
+  border-radius: var(--field-radius);
+  background: var(--field-key);
+  box-shadow: var(--field-shadow);
+  backdrop-filter: var(--field-blur);
+  color: var(--field-ink);
+  font: 700 13px/normal var(--field-font);
+  font-variation-settings: "opsz" 14;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  outline: none;
+  transition:
+    translate var(--field-press-up) var(--field-ease),
+    box-shadow var(--field-press-up) var(--field-ease);
+}
+.field .field-key-icon { padding: 0; width: var(--field-key-size); }
+.field .field-speed { padding: 0 9px; }
+
+/* State layer: 8% hover, 12% pressed (inset -1px over the edge, like Figma) */
+.field .field-key::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: transparent;
+  pointer-events: none;
+  transition: background-color var(--field-press-up) var(--field-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .field .field-key:not([aria-disabled="true"]):hover::after { background: var(--field-layer-hover); }
+  .field .field-play:not([aria-disabled="true"]):hover { translate: 0 -1px; }
+}
+.field .field-key:not([aria-disabled="true"]):active {
+  translate: 0 2px;
+  box-shadow: none;
+  transition-duration: var(--field-press-down);
+}
+.field .field-key:not([aria-disabled="true"]):active::after {
+  background: var(--field-layer-press);
+  transition-duration: var(--field-press-down);
+}
+
+/* Focus: 2px ink edge + 3px paper halo */
+.field .field-key:focus-visible {
+  border-color: var(--field-ink);
+  box-shadow: inset 0 0 0 1px var(--field-ink), var(--field-shadow), 0 0 0 3px var(--field-paper);
+  z-index: 1;
+}
+
+.field .field-key[aria-disabled="true"] { opacity: .38; cursor: default; }
+.field .field-key[data-hidden] { display: none; }
+
+/* Active choice = accent (the one accent rule) */
+.field .field-key[data-active],
+.field .field-key[data-pip] {
+  background: var(--field-accent);
+  border-color: var(--field-accent-edge);
+  color: var(--field-on-accent);
+}
+
+/* Muted: volume key turns --field-counter */
+.field media-mute-button[data-muted],
+.field media-mute-button[data-volume-level="off"] {
+  background: var(--field-counter);
+  border-color: var(--field-counter);
+  color: var(--field-counter-text);
+}
+
+.field media-fullscreen-button [data-icon="fullscreen-exit"],
+.field media-fullscreen-button[data-fullscreen] [data-icon="fullscreen"] { display: none; }
+.field media-fullscreen-button[data-fullscreen] [data-icon="fullscreen-exit"] { display: block; }
+
+/* Speed key: label always visible, 7 ticks in a row under it (never over it) */
+.field .field-speed {
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 2px;
+}
+.field .field-speed-label { display: block; line-height: 1; }
+.field .field-speed-ticks { display: flex; gap: 2px; }
+.field .field-speed-ticks > i {
+  width: 2px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--field-ink-18);
+}
+.field .field-speed-ticks > i[data-on] { background: var(--field-accent); }
+.field .field-speed[aria-expanded="true"] .field-speed-ticks > i { background: color-mix(in srgb, var(--field-on-accent) 35%, transparent); }
+.field .field-speed[aria-expanded="true"] .field-speed-ticks > i[data-on] { background: var(--field-on-accent); }
+
+/* ---------- Counter ---------- */
+.field .field-counter {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: var(--field-key-size);
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--field-counter);
+  color: var(--field-counter-text);
+  font: 700 15px/normal var(--field-mono);
+  letter-spacing: .6px;
+  white-space: pre;
+  user-select: none;
+}
+
+/* ---------- Play key: 58px, radius 15, icon only ---------- */
+.field .field-play {
+  width: var(--field-play-size);
+  min-width: var(--field-play-size);
+  height: var(--field-play-size);
+  padding: 0;
+  border-radius: calc(var(--field-play-size) * 15 / 58);
+  overflow: hidden;
+}
+.field .field-play .field-icon {
+  /* 44% of the key (≈26px on 58), truly centred — no nudge */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--field-play-size) * .44);
+  height: calc(var(--field-play-size) * .44);
+  translate: -50% -50%;
+}
+
+/* Tape-transport morph (SPEC §5): the right glyph is always shown at full
+   opacity; the incoming one grows in (bars spread / triangle grows) as the key rises. */
+.field .field-play [data-icon="play"],
+.field .field-play [data-icon="replay"],
+.field .field-play[data-paused] [data-icon="pause"],
+.field .field-play[data-ended] [data-icon="pause"],
+.field .field-play[data-ended] [data-icon="play"] { display: none; }
+.field .field-play[data-paused]:not([data-ended]) [data-icon="play"],
+.field .field-play[data-ended] [data-icon="replay"] { display: block; }
+.field .field-play [data-icon="pause"] { animation: field-bars-in 180ms var(--field-ease); }
+.field .field-play [data-icon="play"],
+.field .field-play [data-icon="replay"] { animation: field-glyph-in 180ms var(--field-ease); }
+@keyframes field-bars-in { from { scale: .3 1; } }
+@keyframes field-glyph-in { from { scale: .6; } }
+/* play keys never look disabled (Video.js marks them aria-disabled until media attaches) */
+.field .field-play[aria-disabled="true"],
+.field .field-bigplay { opacity: 1; }
+
+/* Loading / buffering: the icon dims to 40% (no meter, no ring) */
+.field[data-field-loading] .field-play:not([data-paused]) [data-icon="pause"] { opacity: .4; }
+
+/* ---------- Tape strip (174:381) ---------- */
+.field .field-strip {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--field-strip-h);
+  border: 1px solid var(--field-edge);
+  border-radius: calc(var(--field-strip-h) / 2);
+  background: var(--field-key);
+  box-shadow: var(--field-shadow);
+  backdrop-filter: var(--field-blur);
+}
+
+/* The real slider: inner width, 44px hit band. All y values are inside the 1px edge. */
+.field .field-strip-slider {
+  --hit: calc((var(--field-strip-hit) - var(--field-strip-h)) / 2 + 1px); /* strip inner top inside the hit band */
+  --track-y: calc(var(--hit) + 11px);                                    /* track centre: 12px from the strip's outer top */
+  position: absolute;
+  left: 12px;
+  right: 13px;
+  top: 50%;
+  height: var(--field-strip-hit);
+  translate: 0 -50%;
+  display: block;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+
+/* Ticks every 5% of the inner width; every 5th one 6px, others 3px */
+.field .field-strip-slider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--hit) + 2px);
+  height: 6px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--field-ink-35) 1px, transparent 1px),
+    linear-gradient(to right, var(--field-ink-35) 1px, transparent 1px);
+  background-size: calc((100% - 1px) / 4) 6px, calc((100% - 1px) / 20) 3px;
+  background-repeat: repeat-x;
+}
+
+/* Chapter segments: 4px gaps, radius 2 */
+.field .field-strip-chapters { position: absolute; inset: 0; display: block; }
+.field .field-strip-chapter { position: absolute; inset: 0; }
+.field .field-strip-track {
+  position: absolute;
+  top: calc(var(--track-y) - 2px);
+  height: 4px;
+  left: calc(var(--media-slider-chapter-start, 0%) + 2px);
+  right: calc(100% - var(--media-slider-chapter-end, 100%) + 2px);
+  display: block;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--field-ink-18);
+}
+.field .field-strip-chapter:first-of-type .field-strip-track { left: 0; }
+.field .field-strip-chapter:last-of-type .field-strip-track { right: 0; }
+
+/* Buffered: ink 30% inside each segment, up to the buffered end */
+.field .field-strip-buffer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: var(--field-ink-30);
+  clip-path: inset(0 calc(100% - (var(--media-slider-buffer, 0%) - var(--media-slider-chapter-start, 0%)) * 100% / (var(--media-slider-chapter-end, 100%) - var(--media-slider-chapter-start, 0%))) 0 0);
+}
+
+/* Played: one continuous 6px accent bar over the segments */
+.field .field-strip-fill {
+  position: absolute;
+  left: 0;
+  top: calc(var(--track-y) - 3px);
+  height: 6px;
+  width: var(--media-slider-fill, 0%);
+  display: block;
+  border-radius: 3px;
+  background: var(--field-accent);
+  pointer-events: none;
+}
+.field .field-strip-slider[data-dragging] .field-strip-fill { width: var(--media-slider-pointer, 0%); }
+
+/* Needle = the handle, 3 × 20 */
+.field .field-needle {
+  position: absolute;
+  left: var(--media-slider-fill, 0%);
+  top: var(--track-y);
+  width: 3px;
+  height: 20px;
+  translate: -50% -50%;
+  display: block;
+  background: var(--field-ink);
+  outline: none;
+  z-index: 1;
+}
+.field .field-strip-slider[data-dragging] .field-needle { left: var(--media-slider-pointer, 0%); }
+
+/* Focus ring goes on the whole strip */
+.field .field-strip:has(:focus-visible) {
+  border-color: var(--field-ink);
+  box-shadow: inset 0 0 0 1px var(--field-ink), var(--field-shadow), 0 0 0 3px var(--field-paper);
+}
+
+/* ---------- Popups (menus + tooltips): Video.js top-layer popovers ---------- */
+.field [data-popup] {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--field-ink);
+  overflow: visible;
+  font-family: var(--field-font);
+  transition:
+    opacity var(--field-menu) var(--field-ease),
+    scale var(--field-menu) var(--field-ease),
+    transform 220ms var(--field-ease);
+}
+.field [data-popup][data-starting-style],
+.field [data-popup][data-ending-style] { opacity: 0; scale: .92; }
+.field [data-popup][data-ending-style] { transition-duration: 120ms; }
+
+/* ---------- Tooltip (169:164): M3 plain, 24px, ink ---------- */
+.field .field-tooltip {
+  --media-tooltip-side-offset: 10px;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  padding: 0 7px 0 10px;
+  border-radius: 6px;
+  background: var(--field-counter);
+  color: var(--field-counter-text);
+  font: 500 12px/normal var(--field-font);
+  font-variation-settings: "opsz" 14;
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
+.field .field-tooltip[data-open] { display: flex; }
+.field .field-tooltip:has(> span:only-child) { padding-right: 10px; }
+.field .field-tooltip-key {
+  padding: 1px 5px;
+  border: 1px solid color-mix(in srgb, var(--field-counter-text) 50%, transparent);
+  border-radius: 4px;
+  font: 400 10px/normal var(--field-mono);
+}
+.field .field-tooltip-key:empty { display: none; }
+
+/* ---------- Settings menu (174:1088) — grows from its key ---------- */
+.field .field-menu {
+  --media-popover-side-offset: 14px;     /* key top → panel bottom: 8px above the pill */
+  box-sizing: border-box;
+  width: 340px;
+  max-width: var(--media-popover-available-width, 340px);
+  max-height: var(--media-popover-available-height, none);
+  padding: 14px;
+  border: 1px solid var(--field-edge);
+  border-radius: 18px;
+  background: var(--field-panel);
+  box-shadow: var(--field-shadow);
+  backdrop-filter: var(--field-blur);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  text-align: start;
+  transform-origin: 100% 100%;
+}
+.field .field-menu-content { display: flex; flex-direction: column; gap: 10px; outline: none; }
+
+.field .field-group { display: flex; flex-direction: column; gap: 4px; }
+.field .field-group[hidden],
+.field .field-group:has(> [data-hidden]) { display: none; }
+.field .field-group-label {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--field-ink-62);
+  font: 400 10px/normal var(--field-mono);
+  letter-spacing: .3px;
+  text-transform: uppercase;
+}
+.field .field-options { display: flex; flex-direction: column; gap: 4px; }
+
+/* Option rows: 44px, radius 9; selected = --field-counter with accent value */
+.field .field-option {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--field-edge);
+  border-radius: 9px;
+  background: var(--field-key);
+  color: var(--field-ink);
+  font: 700 13px/normal var(--field-font);
+  font-variation-settings: "opsz" 14;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+}
+.field .field-option[hidden],
+.field .field-option[data-availability="unavailable"],
+.field .field-option[data-availability="unsupported"] { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .field .field-option:hover { background-image: linear-gradient(var(--field-layer-hover), var(--field-layer-hover)); }
+}
+.field .field-option[aria-checked="true"] {
+  border-color: var(--field-counter);
+  background: var(--field-counter);
+  color: var(--field-counter-text);
+}
+.field .field-option-value {
+  display: inline-flex;
+  gap: 4px;
+  color: var(--field-ink-62);
+  font: 700 11px/normal var(--field-mono);
+}
+.field .field-option[aria-checked="true"] .field-option-value { color: var(--field-accent); }
+.field .field-check { display: none; }
+.field .field-option[aria-checked="true"] .field-check { display: inline; }
+.field .field-option [data-part="badge"][hidden] { display: none; }
+.field .field-option:focus-visible {
+  box-shadow: 0 0 0 2px var(--field-ink), 0 0 0 5px var(--field-paper);
+}
+
+/* Key sounds row: label + Off/On segmented switch */
+.field .field-row-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 4px 0 12px;
+  border: 1px solid var(--field-edge);
+  border-radius: 9px;
+  background: var(--field-key);
+  font: 700 13px/normal var(--field-font);
+  font-variation-settings: "opsz" 14;
+}
+.field .field-seg {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--field-ink) 8%, var(--field-key));
+}
+.field .field-seg > media-menu-radio-item {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 32px;
+  border-radius: 6px;
+  font: 700 12px/normal var(--field-font);
+  font-variation-settings: "opsz" 14;
+  cursor: pointer;
+  outline: none;
+}
+.field .field-seg > [aria-checked="true"] { background: var(--field-counter); color: var(--field-counter-text); }
+.field .field-seg > :focus-visible { box-shadow: 0 0 0 2px var(--field-ink), 0 0 0 4px var(--field-paper); }
+
+/* Settings key reads as active while its menu is open */
+.field .field-settings[aria-expanded="true"] {
+  background: var(--field-accent);
+  border-color: var(--field-accent-edge);
+  color: var(--field-on-accent);
+}
+
+/* ---------- Keyboard hint bar (state 10) ---------- */
+.field .field-hints {
+  position: absolute;
+  top: var(--field-inset);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--field-edge);
+  border-radius: 9px;
+  background: var(--field-key);
+  box-shadow: var(--field-shadow);
+  color: var(--field-ink);
+  font: 500 11px/normal var(--field-font);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--field-hide) ease-out;
+}
+.field .field-hints[data-show] { opacity: 1; transition-duration: var(--field-show); }
+.field .field-hints[hidden] { display: none; }
+.field .field-hints > span { display: inline-flex; align-items: center; gap: 3px; }
+.field .field-hints kbd {
+  min-width: 10px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--field-counter);
+  color: var(--field-counter-text);
+  font: 400 10px/normal var(--field-mono);
+  text-align: center;
+}
+.field .field-hints > span > kbd:last-of-type { margin-right: 2px; }
+
+/* ---------- Native captions rise above the strip when the controls show ---------- */
+.field {
+  --field-cue-bg: color-mix(in srgb, var(--field-counter) 86%, transparent);
+  --field-cue-text: var(--field-counter-text);
+  --media-caption-track-duration: var(--field-show);
+  --media-caption-track-y: -8px;                     /* watching: just above the rail */
+}
+.field[data-controls-visible] {
+  --media-caption-track-y: calc(-1 * (var(--field-inset) + 60px + 13px + var(--field-strip-h) + 14px));   /* cue clears the strip */
+}
+.field [data-field-media]::cue {
+  background: var(--field-cue-bg);
+  color: var(--field-cue-text);
+  font-family: var(--field-font);
+  font-size: max(15px, 2.4cqw);
+  line-height: 1.35;
+}
+.field [data-field-media]::-webkit-media-text-track-container {
+  translate: 0 var(--media-caption-track-y);
+  transition: translate var(--media-caption-track-duration) ease;
+}
+.field .field-ended-meta span + span:not(:empty)::before { content: ' · '; }
+
+/* ---------- Watching (174:333): only the 4px rail + orange needle stay ---------- */
+.field .field-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 4px;
+  pointer-events: none;
+  background: linear-gradient(to right, var(--field-accent) var(--field-progress), var(--field-rail-track) var(--field-progress));
+  opacity: 0;
+  transition: opacity var(--field-show) ease-out;
+}
+
+.field .field-chip,
+.field .field-scrim,
+.field .field-controls-content {
+  transition: opacity var(--field-show) ease-out;
+}
+.field:not([data-controls-visible]) .field-chip,
+.field:not([data-controls-visible]) .field-scrim,
+.field:not([data-controls-visible]) .field-controls-content {
+  opacity: 0;
+  transition-duration: var(--field-hide);
+}
+.field:not([data-controls-visible]) .field-controls-content > * { pointer-events: none; }
+.field:not([data-controls-visible]) .field-rail { opacity: 1; transition-duration: var(--field-hide); }
+.field:fullscreen:not([data-controls-visible]) { cursor: none; }
+
+/* ---------- Big centred play key (Ready style) — shown while paused ---------- */
+.field .field-center {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  pointer-events: none;
+  transition: opacity var(--field-show) ease-out, visibility 0s;
+}
+.field .field-center > * { pointer-events: auto; }
+.field .field-center:has(> .field-bigplay:not([data-paused])),
+.field .field-center:has(> .field-bigplay[data-ended]),
+.field[data-field-scrubbing] .field-center {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--field-hide) ease-out, visibility 0s var(--field-hide);
+}
+.field .field-bigplay {
+  --field-play-size: 96px;
+  border-radius: calc(var(--field-play-size) * 15 / 58);
+}
+.field .field-center:has(> .field-bigplay:not([data-started])) {
+  background: radial-gradient(ellipse 40% 45% at 50% 50%, color-mix(in srgb, var(--field-counter) 38%, transparent), transparent);
+}
+.field .field-ready { display: none; text-align: center; color: var(--field-counter-text); text-shadow: 0 1px 2px color-mix(in srgb, var(--field-counter) 60%, transparent); }
+.field .field-center:has(> .field-bigplay:not([data-started])) .field-ready { display: block; }
+.field .field-ready p { margin: 0; }
+.field .field-ready-title { font: 700 18px/1.3 var(--field-font); }
+.field .field-ready-meta { font: 500 12px/1.4 var(--field-font); opacity: .85; }
+/* Ready (state 01): nothing else on the picture */
+.field:has(.field-bigplay:not([data-started])) :is(.field-chip, .field-scrim, .field-controls-content, .field-rail) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ---------- Volume key + thumb-wheel (Figma 178:886 / 180:629) ---------- */
+.field { --field-wheel-w: 300px; }
+
+.field .field-vol-num { display: none; font: 700 18px/1 var(--field-mono); }
+.field[data-field-vol-number] .field-vol {
+  background: var(--field-accent);
+  border-color: var(--field-accent-edge);
+  color: var(--field-on-accent);
+}
+.field[data-field-vol-number][data-field-vol-zero] .field-vol {
+  background: var(--field-counter);
+  border-color: var(--field-counter);
+  color: var(--field-counter-text);
+}
+.field[data-field-vol-number] .field-vol .field-icon { display: none; }
+.field[data-field-vol-number] .field-vol .field-vol-num { display: block; }
+.field .field-vol[data-field-sink] { translate: 0 2px; box-shadow: none; transition: none; }
+
+/* −10 / +10 fold away while rolling; the pill widens into the empty middle */
+.field[data-field-wheel] .field-pill-left media-seek-button { display: none; }
+.field[data-field-wheel] .field-pill-left { padding-right: 10px; }
+
+.field .field-wheel {
+  position: relative;
+  flex: none;
+  width: var(--field-wheel-w);
+  height: 48px;
+  margin-left: 2px;
+  outline: none;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: field-wheel-in var(--field-wheel) var(--field-ease);
+}
+.field .field-wheel[hidden] { display: none; }
+.field[data-field-wheel-closing] .field-wheel { animation: field-wheel-out var(--field-wheel) var(--field-ease) forwards; }
+@keyframes field-wheel-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes field-wheel-out { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 100% 0 0); } }
+
+.field .field-wheel-slot {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 36px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--field-counter);
+}
+.field .field-wheel-slot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / .6);
+  pointer-events: none;
+}
+.field .field-wheel-drum {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: 3px;
+  height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(to right, var(--field-drum-lo), var(--field-drum-hi), var(--field-drum-lo));
+}
+.field .field-wheel-ribs { position: absolute; inset: 0; }
+.field .field-wheel-ribs > i {
+  position: absolute;
+  top: 5px;
+  width: 1.5px;
+  height: 26px;
+  background: var(--field-counter);
+}
+.field .field-wheel-index {
+  position: absolute;
+  left: calc(50% - 1px);
+  top: -3px;
+  width: 2px;
+  height: 42px;
+  background: var(--field-accent);
+  pointer-events: none;
+}
+.field .field-wheel-detents {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 42px;
+  display: flex;
+  gap: 4px;
+}
+.field .field-wheel-detents > i {
+  flex: 1;
+  height: 3px;
+  border-radius: 1.5px;
+  background: color-mix(
+    in srgb,
+    var(--field-accent) calc(clamp(0, var(--field-vol, 0) - var(--i) + 1, 1) * 100%),
+    color-mix(in srgb, var(--field-ink) 20%, transparent)
+  );
+}
+.field .field-wheel-detents > i:nth-child(1) { --i: 1; }
+.field .field-wheel-detents > i:nth-child(2) { --i: 2; }
+.field .field-wheel-detents > i:nth-child(3) { --i: 3; }
+.field .field-wheel-detents > i:nth-child(4) { --i: 4; }
+.field .field-wheel-detents > i:nth-child(5) { --i: 5; }
+.field .field-wheel-detents > i:nth-child(6) { --i: 6; }
+.field .field-wheel-detents > i:nth-child(7) { --i: 7; }
+.field .field-wheel-detents > i:nth-child(8) { --i: 8; }
+.field .field-wheel-detents > i:nth-child(9) { --i: 9; }
+.field .field-wheel-detents > i:nth-child(10) { --i: 10; }
+.field .field-wheel:focus-visible .field-wheel-slot {
+  box-shadow: 0 0 0 2px var(--field-ink), 0 0 0 5px var(--field-paper);
+  overflow: visible;
+}
+
+/* ---------- Speed tray (169:149) — grows out of the speed key ---------- */
+@keyframes field-grow { from { opacity: 0; scale: .92; } }
+.field .field-tray {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  z-index: 5;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid var(--field-edge);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--field-paper) 95%, transparent);
+  box-shadow: var(--field-shadow);
+  backdrop-filter: var(--field-blur);
+  white-space: nowrap;
+  animation: field-grow 200ms var(--field-ease);
+}
+.field .field-tray[hidden] { display: none; }
+.field .field-tray-key {
+  box-sizing: border-box;
+  min-width: 48px;
+  height: 42px;
+  padding: 0 11px;
+  border: 1px solid var(--field-edge);
+  border-radius: 9px;
+  background: var(--field-key);
+  color: var(--field-ink);
+  font: 700 13px/normal var(--field-font);
+  font-variation-settings: "opsz" 14;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+}
+@media (hover: hover) and (pointer: fine) {
+  .field .field-tray-key:hover { background-image: linear-gradient(var(--field-layer-hover), var(--field-layer-hover)); }
+}
+.field .field-tray-key[aria-checked="true"] {
+  background: var(--field-accent);
+  border-color: var(--field-accent-edge);
+  color: var(--field-on-accent);
+}
+.field .field-tray-key:focus-visible { box-shadow: 0 0 0 2px var(--field-ink), 0 0 0 5px var(--field-paper); }
+.field .field-speed[aria-expanded="true"] {
+  background: var(--field-accent);
+  border-color: var(--field-accent-edge);
+  color: var(--field-on-accent);
+}
+
+/* ---------- Seek hover / scrub: ghost needle, tag, frame (SPEC §4) ---------- */
+.field .field-scrub {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+.field[data-field-scrubbing] .field-scrub { opacity: 1; }
+.field .field-scrub-ghost {
+  position: absolute;
+  left: var(--field-hover-x, 0);
+  top: var(--track-y);
+  width: 2px;
+  height: 20px;
+  translate: -50% -50%;
+  background: color-mix(in srgb, var(--field-ink) 40%, transparent);
+}
+.field .field-scrub-ghost::before {           /* 1px hairline up to the tag */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 1px;
+  height: 14px;
+  translate: -50% 0;
+  background: var(--field-counter);
+}
+.field .field-scrub-tag {
+  position: absolute;
+  left: var(--field-tag-x, 0);
+  bottom: calc(100% - var(--track-y) + 24px);
+  translate: -50% 0;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--field-counter);
+  color: var(--field-counter-text);
+  font: 700 13px/normal var(--field-mono);
+  letter-spacing: .04em;
+  white-space: pre;
+  box-shadow: var(--field-shadow);
+}
+.field .field-scrub-preview {
+  position: absolute;
+  left: var(--field-frame-x, 0);
+  bottom: calc(100% - var(--track-y) + 24px + 30px + 8px);
+  translate: -50% 0;
+  border: 3px solid var(--field-key);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--field-counter);
+  box-shadow: var(--field-shadow);
+}
+.field[data-field-no-frame] .field-scrub-preview { display: none; }
+.field .field-scrub-frame {
+  box-sizing: content-box;
+  display: block;
+  /* Video.js scales the storyboard tile to fit these (SPEC: 256 × 144) */
+  min-width: 256px;
+  max-width: 256px;
+  min-height: 144px;
+  max-height: 144px;
+}
+.field .field-scrub-label {
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  translate: -50% 0;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--field-key);
+  color: var(--field-ink);
+  font: 600 11px/normal var(--field-font);
+  white-space: nowrap;
+}
+
+/* Counter digits roll while scrubbing */
+.field .field-counter { overflow: hidden; font-variant-numeric: tabular-nums; }
+/* each character in its own fixed-width, clipped cell: a rolling digit never
+   overlaps its neighbours (fixes "00 0¹ ²⁰") */
+.field .field-digit {
+  display: inline-block;
+  width: 1ch;
+  height: 1.25em;
+  line-height: 1.25em;
+  overflow: hidden;
+  text-align: center;
+  vertical-align: top;
+  margin-right: .04em;                 /* the counter's 4% tracking, kept per cell */
+}
+.field .field-digit:last-child { margin-right: 0; }
+.field .field-digit > span { display: block; }
+
+/* ---------- Menu: speed chips + More rows (M and smaller) ---------- */
+.field .field-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.field .field-chip-option {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--field-edge);
+  border-radius: 9px;
+  background: var(--field-key);
+  font: 700 13px/normal var(--field-font);
+  font-variation-settings: "opsz" 14;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+}
+.field .field-chip-option[aria-checked="true"] {
+  border-color: var(--field-accent-edge);
+  background: var(--field-accent);
+  color: var(--field-on-accent);
+}
+.field .field-chip-option:focus-visible { box-shadow: 0 0 0 2px var(--field-ink), 0 0 0 5px var(--field-paper); }
+.field .field-option[hidden] { display: none; }
+
+/* ---------- Fluid sizes (SPEC §3, Figma 180:861 / 180:968) — keys fold away, never shrink ---------- */
+/* M 600–899: speed + PiP move into Settings */
+@container field (max-width: 899px) {
+  .field > * { --field-wheel-w: 220px; --field-row-gap: 11px; }
+  .field .field-pill-right .field-speed,
+  .field .field-pill-right media-pip-button,
+  .field .field-tray { display: none; }
+}
+@container field (min-width: 800px) and (max-width: 899px) {
+  .field > * { --field-wheel-w: 240px; }          /* phone sideways, 180:861 */
+}
+/* S 400–599: ±10 become double-tap thirds; counter MM:SS; no chip */
+@container field (max-width: 599px) {
+  .field > * { --field-wheel-w: 180px; --field-row-gap: 10px; }
+  .field .field-pill-left media-seek-button { display: none; }
+  .field .field-chip { display: none; }
+  /* captions + more step aside while you roll (180:968) */
+  .field[data-field-wheel] .field-pill-right { opacity: 0; pointer-events: none; }
+  .field .field-scrub-frame { min-width: 160px; max-width: 160px; min-height: 90px; max-height: 90px; }
+  .field .field-scrub-preview { bottom: calc(100% - var(--track-y) + 24px + 30px + 6px); }
+}
+/* XS < 400: volume · captions · more · play (52px) */
+@container field (max-width: 399px) {
+  .field > * { --field-row-gap: 8px; }
+  .field .field-counter,
+  .field .field-pill-right media-fullscreen-button { display: none; }
+  .field .field-bigplay { --field-play-size: 72px; }
+  .field .field-ready-title { font-size: 15px; }
+  .field .field-scrub-tag { font-size: 12px; padding: 4px 6px; }
+}
+
+/* ---------- Phone (touch, player < 600): native-size keys, 44px hit areas ---------- */
+@media (pointer: coarse) {
+  @container field (max-width: 599px) {
+    .field > * { --field-key-size: 40px; --field-play-size: 48px; }
+    .field .field-pill { padding: 4px; gap: 4px; }
+    .field .field-icon { width: 18px; height: 18px; }
+    .field .field-play .field-icon { width: calc(var(--field-play-size) * .44); height: calc(var(--field-play-size) * .44); }
+    .field .field-counter { font-size: 13px; padding: 0 8px; }
+    .field .field-vol-num { font-size: 16px; }
+    .field .field-key { font-size: 12px; }
+    /* invisible padding: every key still answers a 44px touch */
+    .field .field-key::before { content: ""; position: absolute; inset: -3px; }
+    .field .field-play::before { inset: 0; }
+  }
+}
+
+/* ---------- Double-tap seek: ripple on that side + accent bubble (touch) ---------- */
+.field .field-seek-ripple {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: 34%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 0 50% 50% 0 / 0 100% 100% 0;
+  background: radial-gradient(circle at 30% 50%, color-mix(in srgb, var(--field-paper) 26%, transparent), transparent 70%);
+  transition: opacity var(--field-hide) ease-out;
+}
+.field .field-seek-ripple[data-direction="forward"] {
+  left: auto;
+  right: 0;
+  border-radius: 50% 0 0 50% / 100% 0 0 100%;
+  background: radial-gradient(circle at 70% 50%, color-mix(in srgb, var(--field-paper) 26%, transparent), transparent 70%);
+}
+.field .field-seek-ripple[data-open] { opacity: 1; transition-duration: var(--field-show); }
+.field .field-seek-bubble {
+  padding: 6px 10px;
+  border: 1px solid var(--field-accent-edge);
+  border-radius: 8px;
+  background: var(--field-accent);
+  color: var(--field-on-accent);
+  font: 700 13px/normal var(--field-mono);
+  box-shadow: var(--field-shadow);
+}
+.field .field-seek-ripple[data-direction="forward"] .field-seek-bubble::before { content: "+"; }
+.field .field-seek-ripple[data-direction="backward"] .field-seek-bubble::before { content: "−"; }
+@media (pointer: fine) { .field .field-seek-ripple { display: none; } }
+
+/* ---------- Phone sheets (SPEC §8): Settings/More becomes an M3 sheet ---------- */
+@media (pointer: coarse) {
+  .field .field-menu::backdrop { background: var(--field-sheet-scrim, rgb(18 18 15 / .4)); }
+  .field .field-menu .field-option,
+  .field .field-menu .field-row-item { height: 48px; }
+}
+/* Upright: bottom sheet — 28px top radius, 32 × 4 handle, scrim 40% */
+@media (pointer: coarse) and (orientation: portrait) {
+  .field .field-menu {
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    width: 100% !important;
+    max-width: none;
+    max-height: 75svh;
+    padding: 22px 16px calc(16px + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: 28px 28px 0 0;
+    translate: none !important;          /* drop Video.js's anchor clamp: sheets are full width */
+    transform-origin: 50% 100%;
+  }
+  .field .field-menu::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 32px;
+    height: 4px;
+    translate: -50% 0;
+    border-radius: 2px;
+    background: var(--field-ink-30);
+  }
+  .field .field-menu[data-starting-style],
+  .field .field-menu[data-ending-style] { scale: 1; transform: translateY(24px); }
+}
+/* Sideways: side sheet from the right — 300 wide, left radius 24 */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .field .field-menu {
+    position: fixed !important;
+    inset: 0 0 0 auto !important;
+    width: 300px !important;
+    max-height: none;
+    height: 100%;
+    padding: 16px;
+    padding-right: max(16px, env(safe-area-inset-right));
+    border-width: 0 0 0 1px;
+    border-radius: 24px 0 0 24px;
+    translate: none !important;
+    transform-origin: 100% 50%;
+  }
+  .field .field-menu[data-starting-style],
+  .field .field-menu[data-ending-style] { scale: 1; transform: translateX(24px); }
+}
+
+/* =====================================================================
+   States + fallbacks (SPEC §10)
+   ===================================================================== */
+
+/* Chip: title, or what the player is doing ("Paused at 01:23", "Live", "Ended"…) */
+.field .field-chip-status[hidden],
+.field .field-chip-title[hidden] { display: none; }
+
+/* Go to live (15): accent chip next to the title chip */
+.field .field-golive {
+  position: absolute;
+  top: max(var(--field-inset), env(safe-area-inset-top));
+  left: calc(max(var(--field-inset), env(safe-area-inset-left)) + 64px);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 31px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--field-accent-edge);
+  border-radius: 9px;
+  background: var(--field-accent);
+  color: var(--field-on-accent);
+  font: 700 12px/1 var(--field-font);
+  cursor: pointer;
+  outline: none;
+}
+.field .field-golive[hidden] { display: none; }
+.field .field-golive-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.field .field-golive:focus-visible { box-shadow: 0 0 0 2px var(--field-ink), 0 0 0 5px var(--field-paper); }
+.field:not([data-controls-visible]) .field-golive { opacity: 0; }
+
+/* Live (14): +10 is off at the live edge */
+.field[data-field-live]:not([data-field-behind]) media-seek-button[seconds="10"] { opacity: .38; pointer-events: none; }
+
+/* Key bubbles (04 seek, 06 muted): grow out of the pressed key */
+.field .field-keybubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  z-index: 5;
+  translate: -50% 0;
+  padding: 6px 10px;
+  border: 1px solid var(--field-accent-edge);
+  border-radius: 8px;
+  background: var(--field-accent);
+  color: var(--field-on-accent);
+  font: 700 12px/normal var(--field-mono);
+  white-space: nowrap;
+  box-shadow: var(--field-shadow);
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
+.field .field-keybubble[hidden] { display: none; }
+.field .field-keybubble[data-show] { animation: field-grow var(--field-menu) var(--field-ease); }
+
+/* No captions (09): key stays, dimmed 38%, tooltip says why */
+.field[data-field-no-captions] media-captions-button {
+  display: inline-flex !important;
+  opacity: .38;
+}
+.field .field-tooltip-alt { display: none; }
+.field[data-field-no-captions] .field-tooltip-cc media-tooltip-label,
+.field[data-field-no-captions] .field-tooltip-cc .field-tooltip-key { display: none; }
+.field[data-field-no-captions] .field-tooltip-cc .field-tooltip-alt { display: inline; }
+
+/* ---------- Pause shelf (Figma 174:809 / 174:922) ---------- */
+.field .field-shelf {
+  position: absolute;
+  inset: max(var(--field-inset), env(safe-area-inset-top)) max(var(--field-inset), env(safe-area-inset-right)) auto auto;
+  z-index: 4;
+  box-sizing: border-box;
+  width: 300px;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--field-edge);
+  border-radius: 18px;
+  background: var(--field-panel);
+  box-shadow: var(--field-shadow);
+  backdrop-filter: var(--field-blur);
+  color: var(--field-ink);
+  font-family: var(--field-font);
+  transform-origin: 100% 0;
+}
+.field[data-field-shelf] .field-shelf { display: flex; animation: field-grow var(--field-menu) var(--field-ease); }
+.field .field-shelf button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+}
+.field .field-shelf button:focus-visible { box-shadow: 0 0 0 2px var(--field-ink), 0 0 0 5px var(--field-paper); }
+
+.field .field-shelf-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--field-edge);
+  border-radius: 12px;
+  background: var(--field-key);
+  font: 700 14px/normal var(--field-font) !important;
+  font-variation-settings: "opsz" 14;
+}
+.field .field-shelf-time { font: 400 11px/normal var(--field-mono); color: var(--field-ink-62); }
+
+.field .field-shelf-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 8px 8px;
+  border: 1px solid var(--field-edge);
+  border-radius: 12px;
+  background: var(--field-key);
+}
+.field .field-shelf-chapters[hidden],
+.field .field-shelf-jumps[hidden] { display: none; }
+.field .field-shelf-label {
+  margin: 0;
+  padding-left: 10px;
+  color: var(--field-ink-62);
+  font: 400 10px/normal var(--field-mono);
+  letter-spacing: .3px;
+  text-transform: uppercase;
+}
+.field .field-shelf-list { display: flex; flex-direction: column; gap: 2px; }
+.field .field-shelf-chapter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+}
+@media (hover: hover) and (pointer: fine) {
+  .field .field-shelf-chapter:hover { background: var(--field-layer-hover); }
+}
+.field .field-shelf-n { font: 700 12px/normal var(--field-mono); color: var(--field-ink-62); }
+.field .field-shelf-title { flex: 1; min-width: 0; font: 500 13px/normal var(--field-font); font-variation-settings: "opsz" 14; }
+.field .field-shelf-chapter[data-current] { background: var(--field-counter); color: var(--field-counter-text); }
+.field .field-shelf-chapter[data-current] .field-shelf-n { color: var(--field-accent); }
+.field .field-shelf-chapter[data-current] .field-shelf-time { color: color-mix(in srgb, var(--field-counter-text) 70%, transparent); }
+
+.field .field-shelf-jumps { display: flex; gap: 6px; }
+.field .field-shelf-jumps button {
+  flex: 1;
+  padding: 12px 0;
+  border: 1px solid var(--field-edge);
+  border-radius: 10px;
+  background: var(--field-key);
+  font: 700 12px/normal var(--field-mono) !important;
+}
+.field .field-shelf-esc {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 5px 10px 5px 6px;
+  border-radius: 7px;
+  background: var(--field-counter);
+  color: color-mix(in srgb, var(--field-counter-text) 75%, transparent);
+  font: 500 11px/normal var(--field-font);
+}
+.field .field-shelf-esc kbd {
+  padding: 1px 5px;
+  border: 1px solid color-mix(in srgb, var(--field-counter-text) 50%, transparent);
+  border-radius: 4px;
+  color: var(--field-counter-text);
+  font: 400 10px/normal var(--field-mono);
+}
+/* the shelf takes the top-right; the centred key moves out of its way */
+.field[data-field-shelf] .field-center { padding-right: 0; }
+
+/* ---------- Ended (12): "Watch again?" ---------- */
+.field .field-ended {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  background: color-mix(in srgb, var(--field-counter) 45%, transparent);
+  color: var(--field-counter-text);
+  text-align: center;
+}
+.field .field-ended[hidden] { display: none; }
+.field .field-again {
+  padding: 4px 10px;
+  border-radius: 10px;
+  font: 700 32px/1.2 var(--field-font);
+  letter-spacing: -.01em;
+  cursor: pointer;
+  outline: none;
+}
+.field .field-again:focus-visible { box-shadow: 0 0 0 2px var(--field-counter-text), 0 0 0 5px var(--field-counter); }
+.field .field-ended-meta { margin: 0; font: 500 12px/1.4 var(--field-font); opacity: .8; }
+@container field (max-width: 599px) { .field .field-again { font-size: 22px; } }
+
+/* ---------- Error (13): one action, controls dim to 30% ---------- */
+.field .field-error {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: color-mix(in srgb, var(--field-counter) 40%, transparent);
+}
+.field .field-error[hidden] { display: none; }
+.field .field-error-card {
+  max-width: 360px;
+  padding: 18px 20px;
+  border: 1px solid var(--field-edge);
+  border-radius: 14px;
+  background: var(--field-paper);
+  box-shadow: var(--field-shadow);
+  color: var(--field-ink);
+}
+.field .field-error-title { margin: 0 0 6px; font: 700 16px/1.3 var(--field-font); }
+.field .field-error-text { margin: 0 0 14px; font: 400 13px/1.45 var(--field-font); color: var(--field-ink-62); }
+.field .field-error-retry {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--field-accent-edge);
+  border-radius: 10px;
+  background: var(--field-accent);
+  color: var(--field-on-accent);
+  font: 700 13px/1 var(--field-font);
+  cursor: pointer;
+  outline: none;
+}
+.field .field-error-retry:focus-visible { box-shadow: 0 0 0 2px var(--field-ink), 0 0 0 5px var(--field-paper); }
+.field[data-field-error] .field-controls-content,
+.field[data-field-error] .field-center { opacity: .3 !important; pointer-events: none; }
+
+/* ---------- Picture-in-picture active (17) ---------- */
+.field .field-pipnote {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  background: color-mix(in srgb, var(--field-counter) 78%, transparent);
+  color: var(--field-counter-text);
+}
+.field .field-pipnote[hidden] { display: none; }
+.field .field-pipnote p { margin: 0; font: 500 16px/1.3 var(--field-font); }
+.field .field-pip-back {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--field-edge);
+  border-radius: 9px;
+  background: var(--field-key);
+  color: var(--field-ink);
+  font: 700 12px/1 var(--field-font);
+  cursor: pointer;
+  outline: none;
+}
+.field .field-pip-back:focus-visible { box-shadow: 0 0 0 2px var(--field-counter-text), 0 0 0 5px var(--field-counter); }
+.field[data-field-pip] .field-center { display: none; }
+
+/* ---------- More contrast (18) ---------- */
+@media (prefers-contrast: more) {
+  .field .field-key,
+  .field .field-strip,
+  .field .field-pill,
+  .field .field-chip { border-color: var(--field-ink); box-shadow: inset 0 0 0 1px var(--field-ink), var(--field-shadow); }
+}
+
+/* ---------- Calm (20): reduced motion / transparency / contrast / forced colours ---------- */
+.field[data-field-calm] > * { --field-show: 0ms; --field-hide: 0ms; --field-press-down: 0ms; --field-press-up: 0ms; --field-wheel: 0ms; --field-menu: 0ms; }
+.field[data-field-calm] *,
+.field[data-field-calm] *::before,
+.field[data-field-calm] *::after { animation: none !important; translate: none; }
+@media (forced-colors: active) {
+  .field .field-key,
+  .field .field-pill,
+  .field .field-strip,
+  .field .field-chip { background: ButtonFace; color: ButtonText; border-color: ButtonText; forced-color-adjust: none; }
+  .field .field-needle,
+  .field .field-strip-fill,
+  .field .field-wheel-index { background: Highlight; }
+  .field .field-key:focus-visible { outline: 2px solid Highlight; }
+}
+
+/* ---------- Touch More sheet: one short list, 52px rows, value on the right ---------- */
+.field .field-more-page {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  outline: none;
+  animation: field-page-in 180ms var(--field-ease);
+}
+@keyframes field-page-in { from { opacity: 0; transform: translateX(16px); } }
+/* one page at a time: Video.js hides inactive pages and marks the parent while a child is open */
+.field .field-more-page[hidden],
+.field .field-more-page[data-child-open] { display: none; }
+.field .field-more-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--field-edge);
+  border-radius: 12px;
+  background: var(--field-key);
+  color: var(--field-ink);
+  font: 600 15px/1.2 var(--field-font);
+  font-variation-settings: "opsz" 14;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 120ms ease-out;
+}
+.field .field-more-row[hidden],
+.field .field-more-row[data-hidden] { display: none; }
+.field .field-more-row:active { background-image: linear-gradient(var(--field-layer-press), var(--field-layer-press)); }
+.field .field-more-row:focus-visible { box-shadow: 0 0 0 2px var(--field-ink), 0 0 0 5px var(--field-paper); }
+.field .field-more-value {
+  margin-left: auto;
+  color: var(--field-ink-62);
+  font: 400 13px/1 var(--field-mono);
+}
+.field .field-chev { color: var(--field-ink-62); font: 400 20px/1 var(--field-font); }
+.field .field-more-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 6px;
+  font: 700 15px/1 var(--field-font);
+  cursor: pointer;
+  outline: none;
+}
+.field .field-more-back:active { opacity: .6; }
+.field .field-more-back:focus-visible { box-shadow: 0 0 0 2px var(--field-ink); border-radius: 10px; }
+.field .field-more-options { display: flex; flex-direction: column; gap: 4px; }
+.field .field-more-option[hidden] { display: none; }
+.field .field-more-option .field-check { display: none; margin-left: auto; color: var(--field-accent); font-weight: 700; }
+.field .field-more-option[aria-checked="true"],
+.field .field-more-chapter[data-current] {
+  border-color: var(--field-counter);
+  background: var(--field-counter);
+  color: var(--field-counter-text);
+}
+.field .field-more-option[aria-checked="true"] .field-check { display: inline; }
+.field .field-more-chapter[data-current] .field-more-value { color: color-mix(in srgb, var(--field-counter-text) 70%, transparent); }
+.field .field-more-n { font: 700 13px/1 var(--field-mono); color: var(--field-ink-62); min-width: 1.2em; }
+.field .field-more-chapter[data-current] .field-more-n { color: var(--field-accent); }
+.field .field-more-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (pointer: coarse) {
+  .field .field-more { padding-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .field .field-more-page { animation: none; } }
+
+/* ---------- Document PiP window (SPEC §11): 400 × 225, FIELD keys, 4px rail ---------- */
+.field[data-field-docpip] media-pip-button {
+  background: var(--field-accent);
+  border-color: var(--field-accent-edge);
+  color: var(--field-on-accent);
+}
+.field.field-pipwin {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border-radius: 0;
+  container-type: normal;
+}
+.field .field-pipwin-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.field .field-pipwin-back,
+.field .field-pipwin-close,
+.field .field-pipwin-row {
+  position: absolute;
+  z-index: 2;
+  transition: opacity var(--field-hide) ease-out;
+}
+.field .field-pipwin-back { top: 12px; left: 12px; }
+.field .field-pipwin-close { top: 12px; right: 12px; }
+.field .field-pipwin-row {
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.field .field-pipwin-row .field-play { --field-play-size: 56px; }
+.field.field-pipwin:not([data-awake]) :is(.field-pipwin-back, .field-pipwin-close, .field-pipwin-row) { opacity: 0; }
+.field.field-pipwin[data-awake] :is(.field-pipwin-back, .field-pipwin-close, .field-pipwin-row) { transition-duration: var(--field-show); }
+.field .field-pipwin-rail {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--field-accent) var(--field-progress, 0%), var(--field-rail-track) var(--field-progress, 0%));
+}
+
+/* ---------- Reduced motion: no translate, no scale; fades only ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .field .field-key,
+  .field .field-key:active,
+  .field .field-play:hover { translate: none !important; }
+  .field .field-tray { animation-name: field-fade; }
+  .field .field-wheel,
+  .field[data-field-wheel-closing] .field-wheel { animation: none; }
+  .field .field-play .field-icon { animation: none !important; }
+  .field [data-popup][data-starting-style],
+  .field [data-popup][data-ending-style] { scale: 1; }
+  @keyframes field-fade { from { opacity: 0; } }
+}
+
+/* ---------- Screen-reader only ---------- */
+.field .field-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

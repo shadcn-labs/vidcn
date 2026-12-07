@@ -3,7 +3,6 @@ import { NextResponse } from "next/server";
 import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
 import { getChangelogPages } from "@/lib/changelog";
-import type { ChangelogPageData } from "@/lib/changelog";
 
 export const revalidate = false;
 
@@ -11,17 +10,16 @@ export const GET = () => {
   const pages = getChangelogPages();
 
   const items = pages
-    .map((page) => {
-      const data = page.data as ChangelogPageData;
-      const date = page.date?.toUTCString() ?? new Date().toUTCString();
-      const link = `${SITE.URL}${ROUTES.DOCS}/${page.slugs.join("/")}`;
+    .map(({ data, url }) => {
+      const date = data.date ? new Date(data.date).toUTCString() : null;
+      const link = `${SITE.URL}${url}`;
 
       return `    <item>
       <title><![CDATA[${data.title}]]></title>
       <link>${link}</link>
       <guid>${link}</guid>
       <description><![CDATA[${data.description || ""}]]></description>
-      <pubDate>${date}</pubDate>
+      ${date ? `<pubDate>${date}</pubDate>` : ""}
     </item>`;
     })
     .join("\n");

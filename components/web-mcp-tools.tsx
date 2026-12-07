@@ -63,7 +63,7 @@ export const WebMcpTools = () => {
     };
 
     register({
-      description: `Navigate this tab to a ${SITE.NAME} documentation path (e.g. ${ROUTES.DOCS_SKINS}).`,
+      description: `Navigate this tab to a ${SITE.NAME} documentation path (e.g. ${ROUTES.DOCS_COMPONENTS}).`,
       execute: (input) => {
         const path = getPath(input, ROUTES.DOCS);
         window.location.assign(path);

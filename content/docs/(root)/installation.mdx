@@ -1,41 +1,66 @@
 ---
 title: Installation
-description: Copy a VideoCN skin into an existing Video.js v10 project with shadcn.
+description: Copy a vidcn component into an existing Video.js v10 project with shadcn.
 ---
 
-import { SITE } from "@/constants/site";
-import { SkinInstall } from "@/components/skin-install";
+## Prerequisites
 
-## Add a skin
+Use a React or HTML project that can run [Video.js v10](https://videojs.org/). If your project does not have a `components.json`, follow the [shadcn setup guide](https://ui.shadcn.com/docs/installation#new-project), then add the [`@vidcn` registry namespace](/docs/registry#setup).
 
-1. Start in a project with a `components.json`. If your project has none, follow the [shadcn installation guide](https://ui.shadcn.com/docs/installation#new-project).
-2. Open a [skin page](/docs/skins) and run its install command in that project. For example:
+## Installation
 
-<SkinInstall name="frame" />
-
-3. Follow the skin's usage example and set your own video URL. The CLI adds the Video.js v10 dependencies and copies the source into `videocn/<skin>` under the `components` alias. The installed skin stays in your codebase and has no VideoCN runtime dependency.
-
-## Optional: use a namespace
-
-Set `registries` in `components.json` if you prefer shorter install commands. Keep any existing registry entries.
-
-<pre>
-  <code>
-    {JSON.stringify(
-      { registries: { "@videocn": `${SITE.REGISTRY}/r/{name}.json` } },
-      null,
-      2
-    )}
-  </code>
-</pre>
+Install [Frame](/docs/components/frame-skin) in a React project:
 
 ```bash
-npx shadcn@latest add @videocn/frame
+npx shadcn@latest add @vidcn/frame
 ```
 
-## Choose React or HTML
+For an HTML project, install [Field](/docs/components/field-skin):
 
-- **React:** Import the named skin from the installed files and compose it with the Video.js player and media listed on the skin page. Start with React 18 or 19 and a bundler that handles CSS imports.
-- **HTML:** Import and call the browser-only mount function from your bundler's client entry. It registers the required Video.js custom elements. Call the returned cleanup when the host is removed. In an SSR app, import it only on the client.
+```bash
+npx shadcn@latest add @vidcn/field
+```
 
-Use range-capable HTTP delivery for seekable MP4 playback. Add WebVTT tracks separately for captions and chapters. The registry items do not include the original demo media.
+The CLI installs the required Video.js dependencies and copies the source to `vidcn/<name>` under your `components` alias. The files stay in your codebase.
+
+## Usage
+
+### React
+
+Wrap the video in the installed skin and a `VideoPlayer`:
+
+```tsx
+"use client";
+
+import { Video, VideoPlayer } from "@videojs/react/video";
+import { FrameSkin } from "@/components/vidcn/frame/frame-skin";
+
+export function Film() {
+  return (
+    <VideoPlayer>
+      <FrameSkin>
+        <Video src="/film.mp4" playsInline />
+      </FrameSkin>
+    </VideoPlayer>
+  );
+}
+```
+
+### HTML
+
+Mount the skin from a client-side module. Call the returned cleanup function before removing the host.
+
+```ts
+import { mountFieldPlayer } from "@/components/vidcn/field/field-player";
+
+const host = document.createElement("div");
+document.body.append(host);
+
+const dispose = mountFieldPlayer(host, { src: "/film.mp4" });
+```
+
+Supply your own media. Use seekable delivery for timeline controls and add WebVTT tracks where the skin supports chapters or captions.
+
+## Manual installation
+
+Open a [skin's component page](/docs/components), switch to **Manual**, and follow its file and dependency instructions. Keep the included license and attribution with the copied source.

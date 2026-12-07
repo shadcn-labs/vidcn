@@ -3,18 +3,22 @@ import { createHash } from "node:crypto";
 import { LINK } from "@/constants/links";
 import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
+import {
+  REGISTRY_NAMESPACE,
+  registryInstallCommand,
+} from "@/lib/registry-install";
 
 export const SITE_AGENT_SKILL_MD = `# ${SITE.NAME}
 
 ## Summary
 
-Help users discover, inspect, and install Video.js v10 skins from the ${SITE.NAME} shadcn registry.
+Help users discover, inspect, and install Video.js v10 components from the ${SITE.NAME} shadcn registry.
 
 ## Registry
 
 - Registry JSON: \`${ROUTES.REGISTRY}\`
 - Docs: ${ROUTES.DOCS}
-- Browse skins: ${ROUTES.DOCS_SKINS}
+- Browse components: ${ROUTES.DOCS_COMPONENTS}
 
 ## MCP
 
@@ -22,8 +26,10 @@ This site is a shadcn-compatible registry. For MCP workflows, use the maintained
 
 ## Install
 
+Set \`registries.${REGISTRY_NAMESPACE}\` in \`components.json\` to \`${SITE.REGISTRY}/r/{name}.json\` before installing.
+
 \`\`\`bash
-npx shadcn@latest add ${SITE.URL}/r/frame.json
+${registryInstallCommand("frame")}
 \`\`\`
 
 Prefer following the on-site installation guide: ${ROUTES.DOCS_INSTALLATION}

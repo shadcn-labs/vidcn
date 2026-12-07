@@ -6,8 +6,8 @@ export const DOCS_DIR = `content${ROUTES.DOCS}`;
 
 export const EXCLUDED_SECTIONS = new Set(["installation", "(root)"]);
 
-export const isSkinsFolder = (folder: PageTreeFolder) =>
-  folder.$id === "skins" || folder.name === "Skins";
+export const isComponentsFolder = (folder: PageTreeFolder) =>
+  folder.$id === "components" || folder.name === "Components";
 
 const TITLE_OVERRIDES: Record<string, string> = {
   json: "JSON",

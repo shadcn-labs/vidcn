@@ -12,7 +12,7 @@ export const GET = (request: Request) => {
       $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
       skills: [
         {
-          description: `Discover and install Video.js v10 skins from the ${SITE.NAME} shadcn registry.`,
+          description: `Discover and install Video.js v10 components from the ${SITE.NAME} shadcn registry.`,
           digest: siteAgentSkillDigest(),
           name: SITE.SLUG,
           type: "skill-md",

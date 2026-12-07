@@ -15,7 +15,7 @@ export const buildOpenApiDocument = (
       url: LINK.SHADCN_MCP_DOCS,
     },
     info: {
-      description: `Read-only HTTP surfaces for the ${SITE.NAME} documentation site and shadcn registry for Video.js v10 skins.`,
+      description: `Read-only HTTP surfaces for the ${SITE.NAME} documentation site and shadcn registry for Video.js v10 components.`,
       title: `${SITE.NAME} public HTTP API`,
       version: "0.1.0",
     },
@@ -112,7 +112,7 @@ export const buildOpenApiDocument = (
               description: "Registry manifest",
             },
           },
-          summary: "shadcn registry index for Video.js v10 skins",
+          summary: "shadcn registry index for Video.js v10 components",
         },
       },
       [ROUTES.DOCS]: {

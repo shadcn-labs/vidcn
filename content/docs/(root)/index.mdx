@@ -1,19 +1,64 @@
 ---
 title: Introduction
-description: Install community-built Video.js v10 skins as editable source.
+description: Copy-paste Video.js v10 skins for React and HTML, installed with the shadcn CLI.
 ---
 
-VideoCN is an independent [shadcn registry](https://ui.shadcn.com/docs/registry) for Video.js v10. It distributes editable player skins: control layout, styling, and interaction built on Video.js primitives. Video.js still owns playback and media state.
+import {
+  BlocksIcon,
+  ClipboardCopyIcon,
+  Code2Icon,
+  LayoutGridIcon,
+  SunMoonIcon,
+  ZapIcon,
+} from "lucide-react";
 
-## Get started
+**vidcn** provides customizable video player skins built on [Video.js v10](https://videojs.org/) and distributed through the [shadcn CLI](https://ui.shadcn.com/). Choose a React or HTML skin and install its source directly into your project.
 
-- [Browse and play the skins](/docs/skins).
-- [Install a skin into your app](/docs/installation).
-- [Explore the Contra challenge catalog](/docs/challenge).
-- [See ideas for standalone controls](/docs/components).
+## Philosophy
 
-## What is included?
+vidcn follows the shadcn model: copy-paste components you own, with no vidcn runtime dependency.
 
-The registry starts with **Frame** and **Sightline** for React and **FIELD** and **Tactile — Paper Key** for HTML. Each item ships its own styles and license. No original showcase footage is included; supply your own media.
+A skin handles the player's controls, layout, and styles. Video.js still handles playback and media state, so you can work with its primitives when you need more control.
 
-These are community skins not included in the upstream Video.js catalog. Use [Video.js's registry](https://videojs.org/docs/guides/installation/shadcn) for the official Default, Neutral, Compat, or Scaffold skins. VideoCN items target **Video.js v10** and don't work as CSS themes for the legacy `video.js` v8 player.
+## Why vidcn?
+
+- **Own your code:** Customize the controls and styles in your project.
+- **Start with a working skin:** Preview each design and copy the installation and usage examples.
+- **Choose your integration:** Use React components with [Frame](/docs/components/frame-skin) or [Sightline](/docs/components/sightline-skin), or mount an HTML player with [Field](/docs/components/field-skin) or [Tactile](/docs/components/tactile-skin).
+
+## Features
+
+<div className="not-prose grid gap-4 sm:grid-cols-2 mt-4">
+  <FeatureCard
+    icon={ZapIcon}
+    title="Live Previews"
+    description="Try player controls, themes, and modes in the docs."
+  />
+  <FeatureCard
+    icon={SunMoonIcon}
+    title="Scoped Styles"
+    description="Each skin ships its own styles so you can customize it independently."
+  />
+  <FeatureCard
+    icon={LayoutGridIcon}
+    title="Video.js Primitives"
+    description="Build on Video.js v10 for playback and compose the controls around it."
+  />
+  <FeatureCard
+    icon={Code2Icon}
+    title="React and HTML"
+    description="Use a React skin or mount an HTML skin from a client-side module."
+  />
+  <FeatureCard
+    icon={ClipboardCopyIcon}
+    title="Copy & Paste"
+    description="Install editable source or copy the files manually into your project."
+  />
+  <FeatureCard
+    icon={BlocksIcon}
+    title="shadcn Registry"
+    description="Add the @vidcn namespace once, then install skins by name."
+  />
+</div>
+
+Start with [Installation](/docs/installation) or [browse the skins](/docs/components). These community skins require Video.js v10. For Default, Neutral, Compat, or Scaffold, use the [official Video.js registry](https://videojs.org/docs/guides/installation/shadcn).

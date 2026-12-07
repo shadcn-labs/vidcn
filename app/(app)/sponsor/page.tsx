@@ -13,7 +13,7 @@ import { createPageMetadata } from "@/seo/metadata";
 
 export const metadata: Metadata = createPageMetadata({
   description:
-    "Support VideoCN, an independent shadcn registry for Video.js v10 skins. See sponsor tiers, stargazers, and ways to contribute.",
+    "Support vidcn, an independent shadcn registry for Video.js v10 components. See sponsor tiers, stargazers, and ways to contribute.",
   ogImage: ROUTES.OG,
   path: ROUTES.SPONSOR,
   title: "Sponsor",
@@ -30,11 +30,11 @@ const SponsorPage = async () => {
             Support the project
           </h1>
           <p className="text-base text-muted-foreground text-balance">
-            VideoCN is an independent shadcn registry for Video.js v10 skins.
-            Every skin is free and open source.
+            vidcn is an independent shadcn registry for Video.js v10 components.
+            Every component is free and open source.
           </p>
           <p className="text-sm text-muted-foreground text-balance">
-            Sponsoring helps fund maintenance and new skin ports. It
+            Sponsoring helps fund maintenance and new component ports. It
             doesn&apos;t unlock paid features or change access to the registry.
           </p>
           <p className="text-sm text-muted-foreground text-balance">

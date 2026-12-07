@@ -8,7 +8,7 @@ export default defineConfig({
   extends: [core, react, next, vitest],
   ignorePatterns: [
     "public/r/**",
-    "registry/skins/**",
+    "registry/components/**",
     ".agents/**",
     ".cursor/**",
     ".changeset/**",

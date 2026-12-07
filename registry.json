@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "videocn",
-  "homepage": "https://github.com/shadcn-labs/videocn",
+  "name": "vidcn",
+  "homepage": "https://github.com/shadcn-labs/vidcn",
   "items": [
     {
       "name": "frame",
@@ -9,7 +9,7 @@
       "title": "Frame",
       "description": "White-on-ink chapter controls for an editorial video player.",
       "author": "Olive Bishop <https://github.com/olivebishop/frame>",
-      "categories": ["video", "videojs", "skin"],
+      "categories": ["video", "videojs", "component"],
       "dependencies": [
         "@videojs/core@10.6.0",
         "@videojs/react@10.6.0",
@@ -17,6 +17,7 @@
       ],
       "meta": {
         "credit": "Olive Bishop",
+        "docsSlug": "frame-skin",
         "framework": "React",
         "license": "Apache-2.0",
         "source": "https://github.com/olivebishop/frame",
@@ -24,222 +25,223 @@
       },
       "files": [
         {
-          "path": "registry/skins/frame/ATTRIBUTION.txt",
+          "path": "registry/components/frame/ATTRIBUTION.txt",
           "type": "registry:file",
-          "target": "@components/videocn/frame/ATTRIBUTION.txt"
+          "target": "@components/vidcn/frame/ATTRIBUTION.txt"
         },
         {
-          "path": "registry/skins/frame/LICENSE",
+          "path": "registry/components/frame/LICENSE",
           "type": "registry:file",
-          "target": "@components/videocn/frame/LICENSE"
+          "target": "@components/vidcn/frame/LICENSE"
         },
         {
-          "path": "registry/skins/frame/frame-skin.tsx",
+          "path": "registry/components/frame/frame-skin.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/frame-skin.tsx"
+          "target": "@components/vidcn/frame/frame-skin.tsx"
         },
         {
-          "path": "registry/skins/frame/resolve-class-name.ts",
+          "path": "registry/components/frame/resolve-class-name.ts",
           "type": "registry:component",
-          "target": "@components/videocn/frame/resolve-class-name.ts"
+          "target": "@components/vidcn/frame/resolve-class-name.ts"
         },
         {
-          "path": "registry/skins/frame/styles/base.css",
+          "path": "registry/components/frame/styles/base.css",
           "type": "registry:file",
-          "target": "@components/videocn/frame/styles/base.css"
+          "target": "@components/vidcn/frame/styles/base.css"
         },
         {
-          "path": "registry/skins/frame/styles/themes/frame.css",
+          "path": "registry/components/frame/styles/themes/frame.css",
           "type": "registry:file",
-          "target": "@components/videocn/frame/styles/themes/frame.css"
+          "target": "@components/vidcn/frame/styles/themes/frame.css"
         },
         {
-          "path": "registry/skins/frame/styles/themes/preferences.css",
+          "path": "registry/components/frame/styles/themes/preferences.css",
           "type": "registry:file",
-          "target": "@components/videocn/frame/styles/themes/preferences.css"
+          "target": "@components/vidcn/frame/styles/themes/preferences.css"
         },
         {
-          "path": "registry/skins/frame/styles/themes/theme.css",
+          "path": "registry/components/frame/styles/themes/theme.css",
           "type": "registry:file",
-          "target": "@components/videocn/frame/styles/themes/theme.css"
+          "target": "@components/vidcn/frame/styles/themes/theme.css"
         },
         {
-          "path": "registry/skins/frame/styles/video/base.css",
+          "path": "registry/components/frame/styles/video/base.css",
           "type": "registry:file",
-          "target": "@components/videocn/frame/styles/video/base.css"
+          "target": "@components/vidcn/frame/styles/video/base.css"
         },
         {
-          "path": "registry/skins/frame/styles/video/captions.css",
+          "path": "registry/components/frame/styles/video/captions.css",
           "type": "registry:file",
-          "target": "@components/videocn/frame/styles/video/captions.css"
+          "target": "@components/vidcn/frame/styles/video/captions.css"
         },
         {
-          "path": "registry/skins/frame/styles/video/frame.css",
+          "path": "registry/components/frame/styles/video/frame.css",
           "type": "registry:file",
-          "target": "@components/videocn/frame/styles/video/frame.css"
+          "target": "@components/vidcn/frame/styles/video/frame.css"
         },
         {
-          "path": "registry/skins/frame/styles/video/theme.css",
+          "path": "registry/components/frame/styles/video/theme.css",
           "type": "registry:file",
-          "target": "@components/videocn/frame/styles/video/theme.css"
+          "target": "@components/vidcn/frame/styles/video/theme.css"
         },
         {
-          "path": "registry/skins/frame/video/behaviors/gestures.tsx",
+          "path": "registry/components/frame/video/behaviors/gestures.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/behaviors/gestures.tsx"
+          "target": "@components/vidcn/frame/video/behaviors/gestures.tsx"
         },
         {
-          "path": "registry/skins/frame/video/behaviors/hotkeys.tsx",
+          "path": "registry/components/frame/video/behaviors/hotkeys.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/behaviors/hotkeys.tsx"
+          "target": "@components/vidcn/frame/video/behaviors/hotkeys.tsx"
         },
         {
-          "path": "registry/skins/frame/video/behaviors/playback-hotkeys.tsx",
+          "path": "registry/components/frame/video/behaviors/playback-hotkeys.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/behaviors/playback-hotkeys.tsx"
+          "target": "@components/vidcn/frame/video/behaviors/playback-hotkeys.tsx"
         },
         {
-          "path": "registry/skins/frame/video/controls.tsx",
+          "path": "registry/components/frame/video/controls.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/controls.tsx"
+          "target": "@components/vidcn/frame/video/controls.tsx"
         },
         {
-          "path": "registry/skins/frame/video/icons.tsx",
+          "path": "registry/components/frame/video/icons.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/icons.tsx"
+          "target": "@components/vidcn/frame/video/icons.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/airplay-button.tsx",
+          "path": "registry/components/frame/video/shared/airplay-button.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/airplay-button.tsx"
+          "target": "@components/vidcn/frame/video/shared/airplay-button.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/button.tsx",
+          "path": "registry/components/frame/video/shared/button.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/button.tsx"
+          "target": "@components/vidcn/frame/video/shared/button.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/captions-button.tsx",
+          "path": "registry/components/frame/video/shared/captions-button.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/captions-button.tsx"
+          "target": "@components/vidcn/frame/video/shared/captions-button.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/chapter-index.tsx",
+          "path": "registry/components/frame/video/shared/chapter-index.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/chapter-index.tsx"
+          "target": "@components/vidcn/frame/video/shared/chapter-index.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/chapter-label.tsx",
+          "path": "registry/components/frame/video/shared/chapter-label.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/chapter-label.tsx"
+          "target": "@components/vidcn/frame/video/shared/chapter-label.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/controls.tsx",
+          "path": "registry/components/frame/video/shared/controls.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/controls.tsx"
+          "target": "@components/vidcn/frame/video/shared/controls.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/error-dialog.tsx",
+          "path": "registry/components/frame/video/shared/error-dialog.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/error-dialog.tsx"
+          "target": "@components/vidcn/frame/video/shared/error-dialog.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/indicators.tsx",
+          "path": "registry/components/frame/video/shared/indicators.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/indicators.tsx"
+          "target": "@components/vidcn/frame/video/shared/indicators.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/live-button.tsx",
+          "path": "registry/components/frame/video/shared/live-button.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/live-button.tsx"
+          "target": "@components/vidcn/frame/video/shared/live-button.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/menu-item.tsx",
+          "path": "registry/components/frame/video/shared/menu-item.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/menu-item.tsx"
+          "target": "@components/vidcn/frame/video/shared/menu-item.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/mute-button.tsx",
+          "path": "registry/components/frame/video/shared/mute-button.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/mute-button.tsx"
+          "target": "@components/vidcn/frame/video/shared/mute-button.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/play-button.tsx",
+          "path": "registry/components/frame/video/shared/play-button.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/play-button.tsx"
+          "target": "@components/vidcn/frame/video/shared/play-button.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/screen-controls.tsx",
+          "path": "registry/components/frame/video/shared/screen-controls.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/screen-controls.tsx"
+          "target": "@components/vidcn/frame/video/shared/screen-controls.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/seek-indicator.tsx",
+          "path": "registry/components/frame/video/shared/seek-indicator.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/seek-indicator.tsx"
+          "target": "@components/vidcn/frame/video/shared/seek-indicator.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/settings-menu.tsx",
+          "path": "registry/components/frame/video/shared/settings-menu.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/settings-menu.tsx"
+          "target": "@components/vidcn/frame/video/shared/settings-menu.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/status-announcer.tsx",
+          "path": "registry/components/frame/video/shared/status-announcer.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/status-announcer.tsx"
+          "target": "@components/vidcn/frame/video/shared/status-announcer.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/time-slider.tsx",
+          "path": "registry/components/frame/video/shared/time-slider.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/time-slider.tsx"
+          "target": "@components/vidcn/frame/video/shared/time-slider.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/title-card.tsx",
+          "path": "registry/components/frame/video/shared/title-card.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/title-card.tsx"
+          "target": "@components/vidcn/frame/video/shared/title-card.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/title.tsx",
+          "path": "registry/components/frame/video/shared/title.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/title.tsx"
+          "target": "@components/vidcn/frame/video/shared/title.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/tooltip.tsx",
+          "path": "registry/components/frame/video/shared/tooltip.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/tooltip.tsx"
+          "target": "@components/vidcn/frame/video/shared/tooltip.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/video-controls.tsx",
+          "path": "registry/components/frame/video/shared/video-controls.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/video-controls.tsx"
+          "target": "@components/vidcn/frame/video/shared/video-controls.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/video-feedback.tsx",
+          "path": "registry/components/frame/video/shared/video-feedback.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/video-feedback.tsx"
+          "target": "@components/vidcn/frame/video/shared/video-feedback.tsx"
         },
         {
-          "path": "registry/skins/frame/video/shared/volume-popover.tsx",
+          "path": "registry/components/frame/video/shared/volume-popover.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/frame/video/shared/volume-popover.tsx"
+          "target": "@components/vidcn/frame/video/shared/volume-popover.tsx"
         },
         {
-          "path": "registry/skins/frame/video/skin.css",
+          "path": "registry/components/frame/video/skin.css",
           "type": "registry:file",
-          "target": "@components/videocn/frame/video/skin.css"
+          "target": "@components/vidcn/frame/video/skin.css"
         }
       ]
     },
     {
       "name": "field",
       "type": "registry:component",
-      "title": "FIELD",
+      "title": "Field",
       "description": "A field recorder with tactile keys, a tape counter, and a thumb-wheel for volume.",
       "author": "Zazzy <https://github.com/zazzygfx/field-skin>",
-      "categories": ["video", "videojs", "skin"],
+      "categories": ["video", "videojs", "component"],
       "dependencies": ["@videojs/html@10.6.0"],
       "meta": {
         "credit": "Zazzy",
+        "docsSlug": "field-skin",
         "framework": "HTML",
         "license": "Apache-2.0",
         "source": "https://github.com/zazzygfx/field-skin",
@@ -247,94 +249,94 @@
       },
       "files": [
         {
-          "path": "registry/skins/field/LICENSE",
+          "path": "registry/components/field/LICENSE",
           "type": "registry:file",
-          "target": "@components/videocn/field/LICENSE"
+          "target": "@components/vidcn/field/LICENSE"
         },
         {
-          "path": "registry/skins/field/NOTICE",
+          "path": "registry/components/field/NOTICE",
           "type": "registry:file",
-          "target": "@components/videocn/field/NOTICE"
+          "target": "@components/vidcn/field/NOTICE"
         },
         {
-          "path": "registry/skins/field/bubble.ts",
+          "path": "registry/components/field/bubble.ts",
           "type": "registry:component",
-          "target": "@components/videocn/field/bubble.ts"
+          "target": "@components/vidcn/field/bubble.ts"
         },
         {
-          "path": "registry/skins/field/counter.ts",
+          "path": "registry/components/field/counter.ts",
           "type": "registry:component",
-          "target": "@components/videocn/field/counter.ts"
+          "target": "@components/vidcn/field/counter.ts"
         },
         {
-          "path": "registry/skins/field/field-player.ts",
+          "path": "registry/components/field/field-player.ts",
           "type": "registry:component",
-          "target": "@components/videocn/field/field-player.ts"
+          "target": "@components/vidcn/field/field-player.ts"
         },
         {
-          "path": "registry/skins/field/field.css",
+          "path": "registry/components/field/field.css",
           "type": "registry:file",
-          "target": "@components/videocn/field/field.css"
+          "target": "@components/vidcn/field/field.css"
         },
         {
-          "path": "registry/skins/field/field.ts",
+          "path": "registry/components/field/field.ts",
           "type": "registry:component",
-          "target": "@components/videocn/field/field.ts"
+          "target": "@components/vidcn/field/field.ts"
         },
         {
-          "path": "registry/skins/field/icons.css",
+          "path": "registry/components/field/icons.css",
           "type": "registry:file",
-          "target": "@components/videocn/field/icons.css"
+          "target": "@components/vidcn/field/icons.css"
         },
         {
-          "path": "registry/skins/field/markup.ts",
+          "path": "registry/components/field/markup.ts",
           "type": "registry:component",
-          "target": "@components/videocn/field/markup.ts"
+          "target": "@components/vidcn/field/markup.ts"
         },
         {
-          "path": "registry/skins/field/pip.ts",
+          "path": "registry/components/field/pip.ts",
           "type": "registry:component",
-          "target": "@components/videocn/field/pip.ts"
+          "target": "@components/vidcn/field/pip.ts"
         },
         {
-          "path": "registry/skins/field/scope.ts",
+          "path": "registry/components/field/scope.ts",
           "type": "registry:component",
-          "target": "@components/videocn/field/scope.ts"
+          "target": "@components/vidcn/field/scope.ts"
         },
         {
-          "path": "registry/skins/field/scrub.ts",
+          "path": "registry/components/field/scrub.ts",
           "type": "registry:component",
-          "target": "@components/videocn/field/scrub.ts"
+          "target": "@components/vidcn/field/scrub.ts"
         },
         {
-          "path": "registry/skins/field/sounds.ts",
+          "path": "registry/components/field/sounds.ts",
           "type": "registry:component",
-          "target": "@components/videocn/field/sounds.ts"
+          "target": "@components/vidcn/field/sounds.ts"
         },
         {
-          "path": "registry/skins/field/speed.ts",
+          "path": "registry/components/field/speed.ts",
           "type": "registry:component",
-          "target": "@components/videocn/field/speed.ts"
+          "target": "@components/vidcn/field/speed.ts"
         },
         {
-          "path": "registry/skins/field/states.ts",
+          "path": "registry/components/field/states.ts",
           "type": "registry:component",
-          "target": "@components/videocn/field/states.ts"
+          "target": "@components/vidcn/field/states.ts"
         },
         {
-          "path": "registry/skins/field/theme.ts",
+          "path": "registry/components/field/theme.ts",
           "type": "registry:component",
-          "target": "@components/videocn/field/theme.ts"
+          "target": "@components/vidcn/field/theme.ts"
         },
         {
-          "path": "registry/skins/field/tokens.css",
+          "path": "registry/components/field/tokens.css",
           "type": "registry:file",
-          "target": "@components/videocn/field/tokens.css"
+          "target": "@components/vidcn/field/tokens.css"
         },
         {
-          "path": "registry/skins/field/volume.ts",
+          "path": "registry/components/field/volume.ts",
           "type": "registry:component",
-          "target": "@components/videocn/field/volume.ts"
+          "target": "@components/vidcn/field/volume.ts"
         }
       ]
     },
@@ -344,10 +346,11 @@
       "title": "Sightline",
       "description": "A chapter rail and A–B loop for focused watching and practice.",
       "author": "Nguyen Van Hung <https://github.com/ngvanhung90/sightline-videojs-v10>",
-      "categories": ["video", "videojs", "skin"],
+      "categories": ["video", "videojs", "component"],
       "dependencies": ["@videojs/core@10.6.0", "@videojs/react@10.6.0"],
       "meta": {
         "credit": "Nguyen Van Hung",
+        "docsSlug": "sightline-skin",
         "framework": "React",
         "license": "Apache-2.0",
         "source": "https://github.com/ngvanhung90/sightline-videojs-v10",
@@ -355,57 +358,58 @@
       },
       "files": [
         {
-          "path": "registry/skins/sightline/LICENSE",
+          "path": "registry/components/sightline/LICENSE",
           "type": "registry:file",
-          "target": "@components/videocn/sightline/LICENSE"
+          "target": "@components/vidcn/sightline/LICENSE"
         },
         {
-          "path": "registry/skins/sightline/NOTICE",
+          "path": "registry/components/sightline/NOTICE",
           "type": "registry:file",
-          "target": "@components/videocn/sightline/NOTICE"
+          "target": "@components/vidcn/sightline/NOTICE"
         },
         {
-          "path": "registry/skins/sightline/index.ts",
+          "path": "registry/components/sightline/index.ts",
           "type": "registry:component",
-          "target": "@components/videocn/sightline/index.ts"
+          "target": "@components/vidcn/sightline/index.ts"
         },
         {
-          "path": "registry/skins/sightline/player.ts",
+          "path": "registry/components/sightline/player.ts",
           "type": "registry:component",
-          "target": "@components/videocn/sightline/player.ts"
+          "target": "@components/vidcn/sightline/player.ts"
         },
         {
-          "path": "registry/skins/sightline/video/icons.tsx",
+          "path": "registry/components/sightline/video/icons.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/sightline/video/icons.tsx"
+          "target": "@components/vidcn/sightline/video/icons.tsx"
         },
         {
-          "path": "registry/skins/sightline/video/skin.css",
+          "path": "registry/components/sightline/video/skin.css",
           "type": "registry:file",
-          "target": "@components/videocn/sightline/video/skin.css"
+          "target": "@components/vidcn/sightline/video/skin.css"
         },
         {
-          "path": "registry/skins/sightline/video/skin.tsx",
+          "path": "registry/components/sightline/video/skin.tsx",
           "type": "registry:component",
-          "target": "@components/videocn/sightline/video/skin.tsx"
+          "target": "@components/vidcn/sightline/video/skin.tsx"
         },
         {
-          "path": "registry/skins/sightline/video/use-practice-loop.ts",
+          "path": "registry/components/sightline/video/use-practice-loop.ts",
           "type": "registry:component",
-          "target": "@components/videocn/sightline/video/use-practice-loop.ts"
+          "target": "@components/vidcn/sightline/video/use-practice-loop.ts"
         }
       ]
     },
     {
-      "name": "tactile-paper-key",
+      "name": "tactile",
       "type": "registry:component",
-      "title": "Tactile — Paper Key",
+      "title": "Tactile",
       "description": "An off-picture control dock with pressable keys, three glazes, and a hardware-style state display.",
       "author": "Dorin Stratan / Promopark Studio <https://github.com/promoparkllc/tactile-paper-key>",
-      "categories": ["video", "videojs", "skin"],
+      "categories": ["video", "videojs", "component"],
       "dependencies": ["@videojs/html@10.6.0"],
       "meta": {
         "credit": "Dorin Stratan / Promopark Studio",
+        "docsSlug": "tactile-skin",
         "framework": "HTML",
         "license": "Apache-2.0",
         "source": "https://github.com/promoparkllc/tactile-paper-key",
@@ -413,74 +417,74 @@
       },
       "files": [
         {
-          "path": "registry/skins/tactile-paper-key/LICENSE",
+          "path": "registry/components/tactile-paper-key/LICENSE",
           "type": "registry:file",
-          "target": "@components/videocn/tactile-paper-key/LICENSE"
+          "target": "@components/vidcn/tactile/LICENSE"
         },
         {
-          "path": "registry/skins/tactile-paper-key/NOTICE",
+          "path": "registry/components/tactile-paper-key/NOTICE",
           "type": "registry:file",
-          "target": "@components/videocn/tactile-paper-key/NOTICE"
+          "target": "@components/vidcn/tactile/NOTICE"
         },
         {
-          "path": "registry/skins/tactile-paper-key/styles/base.css",
+          "path": "registry/components/tactile-paper-key/styles/base.css",
           "type": "registry:file",
-          "target": "@components/videocn/tactile-paper-key/styles/base.css"
+          "target": "@components/vidcn/tactile/styles/base.css"
         },
         {
-          "path": "registry/skins/tactile-paper-key/styles/themes/preferences.css",
+          "path": "registry/components/tactile-paper-key/styles/themes/preferences.css",
           "type": "registry:file",
-          "target": "@components/videocn/tactile-paper-key/styles/themes/preferences.css"
+          "target": "@components/vidcn/tactile/styles/themes/preferences.css"
         },
         {
-          "path": "registry/skins/tactile-paper-key/styles/themes/tactile.css",
+          "path": "registry/components/tactile-paper-key/styles/themes/tactile.css",
           "type": "registry:file",
-          "target": "@components/videocn/tactile-paper-key/styles/themes/tactile.css"
+          "target": "@components/vidcn/tactile/styles/themes/tactile.css"
         },
         {
-          "path": "registry/skins/tactile-paper-key/styles/themes/theme.css",
+          "path": "registry/components/tactile-paper-key/styles/themes/theme.css",
           "type": "registry:file",
-          "target": "@components/videocn/tactile-paper-key/styles/themes/theme.css"
+          "target": "@components/vidcn/tactile/styles/themes/theme.css"
         },
         {
-          "path": "registry/skins/tactile-paper-key/styles/video/base.css",
+          "path": "registry/components/tactile-paper-key/styles/video/base.css",
           "type": "registry:file",
-          "target": "@components/videocn/tactile-paper-key/styles/video/base.css"
+          "target": "@components/vidcn/tactile/styles/video/base.css"
         },
         {
-          "path": "registry/skins/tactile-paper-key/styles/video/captions.css",
+          "path": "registry/components/tactile-paper-key/styles/video/captions.css",
           "type": "registry:file",
-          "target": "@components/videocn/tactile-paper-key/styles/video/captions.css"
+          "target": "@components/vidcn/tactile/styles/video/captions.css"
         },
         {
-          "path": "registry/skins/tactile-paper-key/styles/video/tactile.css",
+          "path": "registry/components/tactile-paper-key/styles/video/tactile.css",
           "type": "registry:file",
-          "target": "@components/videocn/tactile-paper-key/styles/video/tactile.css"
+          "target": "@components/vidcn/tactile/styles/video/tactile.css"
         },
         {
-          "path": "registry/skins/tactile-paper-key/styles/video/theme.css",
+          "path": "registry/components/tactile-paper-key/styles/video/theme.css",
           "type": "registry:file",
-          "target": "@components/videocn/tactile-paper-key/styles/video/theme.css"
+          "target": "@components/vidcn/tactile/styles/video/theme.css"
         },
         {
-          "path": "registry/skins/tactile-paper-key/tactile-paper-key-player.ts",
+          "path": "registry/components/tactile-paper-key/tactile-paper-key-player.ts",
           "type": "registry:component",
-          "target": "@components/videocn/tactile-paper-key/tactile-paper-key-player.ts"
+          "target": "@components/vidcn/tactile/tactile-paper-key-player.ts"
         },
         {
-          "path": "registry/skins/tactile-paper-key/video/skin-template.ts",
+          "path": "registry/components/tactile-paper-key/video/skin-template.ts",
           "type": "registry:component",
-          "target": "@components/videocn/tactile-paper-key/video/skin-template.ts"
+          "target": "@components/vidcn/tactile/video/skin-template.ts"
         },
         {
-          "path": "registry/skins/tactile-paper-key/video/skin.css",
+          "path": "registry/components/tactile-paper-key/video/skin.css",
           "type": "registry:file",
-          "target": "@components/videocn/tactile-paper-key/video/skin.css"
+          "target": "@components/vidcn/tactile/video/skin.css"
         },
         {
-          "path": "registry/skins/tactile-paper-key/video/skin.ts",
+          "path": "registry/components/tactile-paper-key/video/skin.ts",
           "type": "registry:component",
-          "target": "@components/videocn/tactile-paper-key/video/skin.ts"
+          "target": "@components/vidcn/tactile/video/skin.ts"
         }
       ]
     }

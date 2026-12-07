@@ -1,0 +1,121 @@
+---
+title: Frame
+description: An editorial React component by Olive Bishop, with white-on-ink controls and a chapter-aware timeline.
+---
+
+<ComponentPreview name="frame" />
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vidcn/frame
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @videojs/core@10.6.0 @videojs/react@10.6.0 clsx@^2.1.1
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<RegistrySource name="frame" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client";
+
+import { Video, VideoPlayer } from "@videojs/react/video";
+import { FrameSkin } from "@/components/vidcn/frame/frame-skin";
+```
+
+```tsx
+export function Film() {
+  return (
+    <VideoPlayer>
+      <FrameSkin>
+        <Video src="/film.mp4" playsInline />
+      </FrameSkin>
+    </VideoPlayer>
+  );
+}
+```
+
+## No Tracks
+
+<ComponentPreview name="frame-default" />
+
+```tsx
+<VideoPlayer>
+  <FrameSkin>
+    <Video src="/film.mp4" playsInline />
+  </FrameSkin>
+</VideoPlayer>
+```
+
+## Chapters
+
+Add a WebVTT chapter track to mark sections on the timeline.
+
+<ComponentPreview name="frame-chapters" />
+
+```tsx
+<VideoPlayer>
+  <FrameSkin>
+    <Video src="/film.mp4" playsInline>
+      <track default kind="chapters" src="/chapters.vtt" />
+    </Video>
+  </FrameSkin>
+</VideoPlayer>
+```
+
+## Captions
+
+Add a WebVTT caption track to enable the captions control. Set `default` to show captions when playback starts.
+
+<ComponentPreview name="frame-captions" />
+
+```tsx
+<VideoPlayer>
+  <FrameSkin>
+    <Video src="/film.mp4" playsInline>
+      <track
+        default
+        kind="captions"
+        label="English"
+        src="/captions.vtt"
+        srcLang="en"
+      />
+    </Video>
+  </FrameSkin>
+</VideoPlayer>
+```
+
+## Credits
+
+Created by **Olive Bishop**.
+
+- [Source](https://github.com/olivebishop/frame)
+- [Demo](https://frame-one-psi.vercel.app)

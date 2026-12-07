@@ -1,9 +1,18 @@
 import { findNeighbour } from "fumadocs-core/page-tree";
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  RssIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 // import { DocsBaseSwitcher } from "@/components/docs-base-switcher";
+import {
+  ChangelogEntries,
+  ChangelogLinks,
+} from "@/components/changelog-entries";
 import { DocsCopyPage } from "@/components/docs-copy-page";
 import { DocsKeyboardShortcuts } from "@/components/docs-keyboard-shortcuts";
 import { DocsNavLink } from "@/components/docs-nav-link";
@@ -12,7 +21,10 @@ import { DocsTableOfContents } from "@/components/docs-toc";
 import { DocsTocFooter } from "@/components/docs-toc-footer";
 import { PageTransition } from "@/components/page-transition";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
+import type { ChangelogIndex } from "@/lib/changelog";
+import { getChangelogIndex } from "@/lib/changelog";
 import { formatTitleFromSlug } from "@/lib/docs";
 import { getPageImage, getPageMarkdownUrl, source } from "@/lib/source";
 import { absoluteUrl } from "@/lib/utils";
@@ -72,6 +84,28 @@ const buildBreadcrumbs = (
   return items;
 };
 
+const DocsPageToc = ({
+  changelog,
+  toc,
+}: {
+  changelog: ChangelogIndex | null;
+  toc: React.ComponentProps<typeof DocsTableOfContents>["toc"];
+}) => {
+  if (!changelog && !toc.length) {
+    return null;
+  }
+
+  return (
+    <div className="no-scrollbar overflow-y-auto mx-8 border-b">
+      {changelog ? (
+        <ChangelogLinks {...changelog} />
+      ) : (
+        <DocsTableOfContents toc={toc} />
+      )}
+    </div>
+  );
+};
+
 const Page = async (props: { params: Promise<{ slug?: string[] }> }) => {
   const params = await props.params;
   const page = source.getPage(params.slug);
@@ -84,6 +118,8 @@ const Page = async (props: { params: Promise<{ slug?: string[] }> }) => {
   const MdxContent = doc.body;
   const neighbours = findNeighbour(source.pageTree, page.url);
   const markdownUrl = getPageMarkdownUrl(page).url;
+  const changelog =
+    page.url === ROUTES.DOCS_CHANGELOG ? getChangelogIndex() : null;
 
   const { links } = doc as { links?: { doc?: string; api?: string } };
   const breadcrumbs = buildBreadcrumbs(params.slug ?? [], doc.title, page.url);
@@ -111,46 +147,55 @@ const Page = async (props: { params: Promise<{ slug?: string[] }> }) => {
                     <h1 className="scroll-m-20 text-4xl font-semibold tracking-tight sm:text-3xl xl:text-4xl">
                       {doc.title}
                     </h1>
-                    <div className="docs-nav flex items-center gap-2">
-                      <div className="hidden sm:block">
-                        <DocsCopyPage
-                          markdownUrl={absoluteUrl(markdownUrl)}
-                          url={absoluteUrl(page.url)}
-                        />
+                    {changelog ? (
+                      <Button asChild size="sm" variant="secondary">
+                        <a href={ROUTES.RSS}>
+                          <RssIcon />
+                          RSS
+                        </a>
+                      </Button>
+                    ) : (
+                      <div className="docs-nav flex items-center gap-2">
+                        <div className="hidden sm:block">
+                          <DocsCopyPage
+                            markdownUrl={absoluteUrl(markdownUrl)}
+                            url={absoluteUrl(page.url)}
+                          />
+                        </div>
+                        <div className="ml-auto flex gap-2">
+                          <DocsShareMenu
+                            title={doc.title}
+                            url={absoluteUrl(page.url)}
+                          />
+                          {neighbours.previous && (
+                            <DocsNavLink
+                              href={neighbours.previous.url}
+                              transitionTypes={["nav-back"]}
+                              className="extend-touch-target size-8 md:size-7"
+                              tooltip={{
+                                icon: <ArrowLeftIcon />,
+                                title: "Previous Page",
+                              }}
+                            >
+                              <span className="sr-only">Previous</span>
+                            </DocsNavLink>
+                          )}
+                          {neighbours.next && (
+                            <DocsNavLink
+                              href={neighbours.next.url}
+                              transitionTypes={["nav-forward"]}
+                              className="extend-touch-target size-8 md:size-7"
+                              tooltip={{
+                                icon: <ArrowRightIcon />,
+                                title: "Next Page",
+                              }}
+                            >
+                              <span className="sr-only">Next</span>
+                            </DocsNavLink>
+                          )}
+                        </div>
                       </div>
-                      <div className="ml-auto flex gap-2">
-                        <DocsShareMenu
-                          title={doc.title}
-                          url={absoluteUrl(page.url)}
-                        />
-                        {neighbours.previous && (
-                          <DocsNavLink
-                            href={neighbours.previous.url}
-                            transitionTypes={["nav-back"]}
-                            className="extend-touch-target size-8 md:size-7"
-                            tooltip={{
-                              icon: <ArrowLeftIcon />,
-                              title: "Previous Page",
-                            }}
-                          >
-                            <span className="sr-only">Previous</span>
-                          </DocsNavLink>
-                        )}
-                        {neighbours.next && (
-                          <DocsNavLink
-                            href={neighbours.next.url}
-                            transitionTypes={["nav-forward"]}
-                            className="extend-touch-target size-8 md:size-7"
-                            tooltip={{
-                              icon: <ArrowRightIcon />,
-                              title: "Next Page",
-                            }}
-                          >
-                            <span className="sr-only">Next</span>
-                          </DocsNavLink>
-                        )}
-                      </div>
-                    </div>
+                    )}
                   </div>
                   {doc.description && (
                     <p className="text-muted-foreground text-[1.05rem] text-balance sm:text-base">
@@ -188,7 +233,11 @@ const Page = async (props: { params: Promise<{ slug?: string[] }> }) => {
                     className="mb-4"
                   />
                 )} */}
-                <MdxContent components={mdxComponents} />
+                {changelog ? (
+                  <ChangelogEntries {...changelog} />
+                ) : (
+                  <MdxContent components={mdxComponents} />
+                )}
               </div>
             </div>
             <div className="mx-auto hidden h-16 w-full max-w-2xl items-center gap-2 px-4 sm:flex md:px-0">
@@ -215,11 +264,7 @@ const Page = async (props: { params: Promise<{ slug?: string[] }> }) => {
           </div>
           <div className="sticky top-[calc(var(--header-height)+1px)] z-30 ml-auto hidden h-[calc(100svh-var(--footer-height)+2rem)] w-72 flex-col gap-4 overflow-hidden overscroll-none pb-8 xl:flex">
             <div className="h-(--top-spacing) shrink-0" />
-            {doc.toc?.length ? (
-              <div className="no-scrollbar overflow-y-auto mx-8 border-b">
-                <DocsTableOfContents toc={doc.toc} />
-              </div>
-            ) : null}
+            <DocsPageToc changelog={changelog} toc={doc.toc} />
             <DocsTocFooter docId={page.path} className="mx-8" />
           </div>
         </div>

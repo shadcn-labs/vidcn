@@ -12,9 +12,10 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { TOP_LEVEL_SECTIONS } from "@/constants/nav";
 import { ROUTES } from "@/constants/routes";
 import { useFeedback } from "@/hooks/use-feedback";
-import { EXCLUDED_SECTIONS, isSkinsFolder } from "@/lib/docs";
+import { EXCLUDED_SECTIONS, isComponentsFolder } from "@/lib/docs";
 import { getAllPagesFromFolder, getPagesFromFolder } from "@/lib/page-tree";
 import { cn } from "@/lib/utils";
 
@@ -146,6 +147,18 @@ export const MobileNav = ({
               ))}
             </div>
           </div>
+          <div className="flex flex-col gap-4">
+            <div className="text-muted-foreground text-sm font-medium">
+              Sections
+            </div>
+            <div className="flex flex-col gap-3">
+              {TOP_LEVEL_SECTIONS.map(({ name, href }) => (
+                <MobileLink key={name} href={href} onOpenChange={setOpen}>
+                  {name}
+                </MobileLink>
+              ))}
+            </div>
+          </div>
           {tree.children.map((item) => {
             if (item.type !== "folder") {
               return null;
@@ -154,9 +167,9 @@ export const MobileNav = ({
               return null;
             }
 
-            const pages = isSkinsFolder(item)
+            const pages = isComponentsFolder(item)
               ? getAllPagesFromFolder(item).filter(
-                  (page) => page.url !== ROUTES.DOCS_SKINS
+                  (page) => page.url !== ROUTES.DOCS_COMPONENTS
                 )
               : getPagesFromFolder(item);
 
