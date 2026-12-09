@@ -29,7 +29,6 @@
 - 👀 **Live previews** — Try each player, theme, and mode in the documentation.
 - 🎨 **Editable source** — Own the controls and styles in your project; Video.js handles playback.
 - 📦 **shadcn CLI or manual install** — Each component page includes both paths and a usage example.
-- 🧩 **Official Video.js skins** — Install Default, Neutral, Compat, and Scaffold from the [official Video.js registry](https://videojs.org/docs/guides/installation/shadcn).
 
 ## Community
 
