@@ -14,7 +14,6 @@ import { createPageMetadata } from "@/seo/metadata";
 export const metadata: Metadata = createPageMetadata({
   description:
     "Support vidcn, an independent shadcn registry for Video.js v10 components. See sponsor tiers, stargazers, and ways to contribute.",
-  ogImage: ROUTES.OG,
   path: ROUTES.SPONSOR,
   title: "Sponsor",
 });

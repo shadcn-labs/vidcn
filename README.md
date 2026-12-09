@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./public/android-chrome-192x192.png" width="96" height="96" alt="vidcn logo" />
+  <img src="./.github/assets/gh.png" alt="vidcn banner" />
 </p>
 
 <h1 align="center">vidcn</h1>
@@ -25,32 +25,23 @@
 
 ## Features
 
-- **React and HTML skins** — Compose React controls with Video.js primitives or mount an HTML player from a client entry.
-- **Live previews** — Try each player, theme, and mode in the documentation.
-- **Editable source** — Own the controls and styles in your project; Video.js handles playback.
-- **shadcn CLI or manual install** — Each component page includes both paths and a usage example.
-
-For Default, Neutral, Compat, and Scaffold, use the [official Video.js registry](https://videojs.org/docs/guides/installation/shadcn).
-
-## Try it locally
-
-Run `pnpm install` and `pnpm dev`, then open [localhost:3000](http://localhost:3000). To install Frame from the local registry, set `@vidcn` under `registries` in the consumer project's `components.json` to `http://localhost:3000/r/{name}.json`, then run:
-
-```bash
-npx shadcn@latest add @vidcn/frame
-```
+- 🎬 **React and HTML skins** — Compose React controls with Video.js primitives or mount an HTML player from a client entry.
+- 👀 **Live previews** — Try each player, theme, and mode in the documentation.
+- 🎨 **Editable source** — Own the controls and styles in your project; Video.js handles playback.
+- 📦 **shadcn CLI or manual install** — Each component page includes both paths and a usage example.
+- 🧩 **Official Video.js skins** — Install Default, Neutral, Compat, and Scaffold from the [official Video.js registry](https://videojs.org/docs/guides/installation/shadcn).
 
 ## Community
 
-Ask questions and share what you've built on [Discord](https://discord.gg/N6G36KhYK4) or in [GitHub Discussions](https://github.com/shadcn-labs/vidcn/discussions).
+The vidcn community lives on [GitHub](https://github.com/shadcn-labs/vidcn/discussions) and [Discord](https://discord.gg/N6G36KhYK4), where you can ask questions, share ideas, and show what you've built.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, registry changes, and pull requests. Use the [issue templates](https://github.com/shadcn-labs/vidcn/issues/new/choose) for bugs and feature requests. By participating, you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) to get the repo running locally and land a change, and use [issues](https://github.com/shadcn-labs/vidcn/issues) and [discussions](https://github.com/shadcn-labs/vidcn/discussions) to collaborate. By participating, you agree to the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
 ## Security
 
-Report security vulnerabilities privately. See [SECURITY.md](SECURITY.md) for reporting instructions.
+Please do not open public issues for security vulnerabilities. Follow [SECURITY.md](./SECURITY.md) and report them privately through GitHub Security Advisories.
 
 ## License
 
@@ -58,18 +49,27 @@ The site code is [MIT](LICENSE). The redistributed skins retain their original A
 
 ## Credits
 
-| Skin        | Framework | Creator                          |
-| ----------- | --------- | -------------------------------- |
-| [Frame]     | React     | Olive Bishop                     |
-| [Field]     | HTML      | Zazzy                            |
-| [Sightline] | React     | Nguyen Van Hung                  |
-| [Tactile]   | HTML      | Dorin Stratan / Promopark Studio |
-
-[Frame]: content/docs/components/frame-skin.mdx
-[Field]: content/docs/components/field-skin.mdx
-[Sightline]: content/docs/components/sightline-skin.mdx
-[Tactile]: content/docs/components/tactile-skin.mdx
+- [Frame](content/docs/components/frame-skin.mdx) by Olive Bishop (React).
+- [Field](content/docs/components/field-skin.mdx) by Zazzy (HTML).
+- [Sightline](content/docs/components/sightline-skin.mdx) by Nguyen Van Hung (React).
+- [Tactile](content/docs/components/tactile-paper-key.mdx) by Dorin Stratan / Promopark Studio (HTML).
 
 ## Contributors
 
 [![Contributors](https://contrib.rocks/image?repo=shadcn-labs/vidcn)](https://github.com/shadcn-labs/vidcn/graphs/contributors)
+
+> Made with [contrib.rocks](https://contrib.rocks)
+
+## Stats
+
+![Stats](https://repobeats.axiom.co/api/embed/5ad84bd0c49f926c2cffc4800feaf06f6669a6fd.svg "Repobeats analytics image")
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=shadcn-labs%2Fvidcn&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=shadcn-labs/vidcn&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=shadcn-labs/vidcn&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=shadcn-labs/vidcn&type=date&legend=top-left" />
+ </picture>
+</a>

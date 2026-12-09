@@ -32,7 +32,7 @@ export const SITE = {
     "video player UI",
   ] as const,
   NAME: "vidcn",
-  OG_IMAGE: `${baseUrl}/og`,
+  OG_IMAGE: `${baseUrl}/og.png`,
   REGISTRY: baseUrl,
   SLUG: "vidcn",
   URL: baseUrl,
