@@ -19,7 +19,7 @@ export const ComponentCode = ({
 }) => (
   <figure
     data-rehype-pretty-code-figure=""
-    className={cn("[&_pre]:max-h-96", className)}
+    className={cn("[&>pre]:max-h-96", className)}
   >
     {title ? (
       <figcaption
