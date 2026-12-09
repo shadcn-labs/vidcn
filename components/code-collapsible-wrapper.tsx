@@ -26,7 +26,7 @@ export const CodeCollapsibleWrapper = ({
       sounds
       open={isOpened}
       onOpenChange={setIsOpened}
-      className={cn("group/collapsible relative -mx-1", className)}
+      className={cn("group/collapsible relative md:-mx-1", className)}
       {...props}
     >
       <div
@@ -48,11 +48,11 @@ export const CodeCollapsibleWrapper = ({
       </div>
       <CollapsibleContent
         forceMount
-        className="relative mt-6 overflow-hidden data-[state=closed]:max-h-64 data-[state=closed]:[content-visibility:auto] [&>figure]:mx-0! [&>figure]:mt-0"
+        className="relative mt-6 overflow-hidden data-[state=closed]:max-h-64 data-[state=closed]:[content-visibility:auto] [&>figure]:mt-0 [&>figure]:md:mx-0!"
       >
         {children}
       </CollapsibleContent>
-      <div className="absolute inset-x-0 bottom-0 flex h-20 items-center justify-center rounded-b-lg bg-linear-to-b from-code/70 to-code group-data-[state=open]/collapsible:hidden">
+      <div className="absolute inset-x-0 -bottom-2 flex h-20 items-center justify-center rounded-b-lg bg-linear-to-b from-code/70 to-code group-data-[state=open]/collapsible:hidden">
         <CollapsibleTrigger asChild>
           <Button variant="outline" size="sm">
             Expand
