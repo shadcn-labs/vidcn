@@ -40,10 +40,7 @@ export const LABS_TEMPLATES = [
 export const LABS_PORTS = [
   { href: "https://shadcn-cssinjs.com", name: "shadcn-cssinjs" },
   { href: "https://www.shadcn-remix.com", name: "shadcn-remix" },
-  {
-    href: "https://github.com/shadcn-labs/shadcn-effect",
-    name: "shadcn-effect",
-  },
+  { href: "https://shadcn-effect.com", name: "shadcn-effect" },
 ] as const satisfies readonly LabsNavLink[];
 
 export const LABS_SKILLS = [
