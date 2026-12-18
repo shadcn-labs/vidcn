@@ -31,7 +31,6 @@ export const LABS_REGISTRIES = [
   { href: "https://www.shadcn-form.com", name: "form-builder" },
   { href: "https://sensory-ui.com", name: "sensory-ui" },
   { href: "https://pinui.xyz", name: "pin-ui" },
-  { href: "https://www.evilbuttons.com", name: "evil-buttons" },
 ] as const satisfies readonly LabsNavLink[];
 
 export const LABS_TEMPLATES = [
@@ -41,7 +40,10 @@ export const LABS_TEMPLATES = [
 export const LABS_PORTS = [
   { href: "https://shadcn-cssinjs.com", name: "shadcn-cssinjs" },
   { href: "https://www.shadcn-remix.com", name: "shadcn-remix" },
-  { href: "https://shadcn-effect.com", name: "shadcn-effect" },
+  {
+    href: "https://github.com/shadcn-labs/shadcn-effect",
+    name: "shadcn-effect",
+  },
 ] as const satisfies readonly LabsNavLink[];
 
 export const LABS_SKILLS = [
