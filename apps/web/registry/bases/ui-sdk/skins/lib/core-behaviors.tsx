@@ -268,22 +268,31 @@ export function CoreControlsGroup(props: ComponentPropsWithoutRef<"div">) {
   );
 }
 
-function formatDurationPhrase(seconds: number): string {
+function formatDurationPhrase(seconds: number, locale?: string): string {
   const total = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
   const hours = Math.floor(total / 3600);
   const minutes = Math.floor((total % 3600) / 60);
   const secs = total % 60;
+  const formatUnit = (value: number, unit: "hour" | "minute" | "second") =>
+    new Intl.NumberFormat(locale, {
+      style: "unit",
+      unit,
+      unitDisplay: "long",
+    }).format(value);
   const parts: string[] = [];
   if (hours > 0) {
-    parts.push(`${hours} ${hours === 1 ? "hour" : "hours"}`);
+    parts.push(formatUnit(hours, "hour"));
   }
   if (minutes > 0) {
-    parts.push(`${minutes} ${minutes === 1 ? "minute" : "minutes"}`);
+    parts.push(formatUnit(minutes, "minute"));
   }
   if (secs > 0 || parts.length === 0) {
-    parts.push(`${secs} ${secs === 1 ? "second" : "seconds"}`);
+    parts.push(formatUnit(secs, "second"));
   }
-  return parts.join(", ");
+  return new Intl.ListFormat(locale, {
+    style: "long",
+    type: "conjunction",
+  }).format(parts);
 }
 
 export interface CoreTimeValueProps
@@ -330,7 +339,7 @@ export function CoreTimeValue({
   const resolvedLabelParams = labelParams
     ? {
         duration: translateText(suffixText, translator, {
-          duration: formatDurationPhrase(Math.abs(state.seconds)),
+          duration: formatDurationPhrase(Math.abs(state.seconds), locale),
         }),
       }
     : undefined;
