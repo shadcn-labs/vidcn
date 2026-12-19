@@ -31,7 +31,6 @@ export const LABS_REGISTRIES = [
   { href: "https://www.shadcn-form.com", name: "form-builder" },
   { href: "https://sensory-ui.com", name: "sensory-ui" },
   { href: "https://pinui.xyz", name: "pin-ui" },
-  { href: "https://www.evilbuttons.com", name: "evil-buttons" },
 ] as const satisfies readonly LabsNavLink[];
 
 export const LABS_TEMPLATES = [
