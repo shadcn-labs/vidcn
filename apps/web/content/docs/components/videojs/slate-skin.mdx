@@ -1,6 +1,6 @@
 ---
 title: Slate
-description: A film-set clapperboard HTML component by Ammar Yasir with clapping sticks, camera timecode, and a board that works as the remote.
+description: A film-set clapperboard player skin with clapping sticks, camera timecode, and chapter scenes.
 ---
 
 <ComponentPreview name="slate" />
@@ -62,13 +62,7 @@ const dispose = mountSlatePlayer(host, {
 // Call dispose() before removing the host.
 ```
 
-The opening slate chalks the `title` and claps when playback starts. Click the sticks to roll or cut, the TAKE counter goes up on every restart, and a closing slate reads “That’s a wrap!” at the end.
-
-Slate loads Archivo, JetBrains Mono, and Permanent Marker from Google Fonts when a player mounts. Pass `fonts: false` to skip the request; the skin falls back to system fonts.
-
 ## Scenes
-
-A `chapters` track splits the film-strip timeline into shots and drives the SCENE cell. Click it to cut to the next scene, Shift-click for the previous one, or use the arrow keys while it has focus.
 
 ```ts
 const dispose = mountSlatePlayer(host, {
@@ -79,8 +73,6 @@ const dispose = mountSlatePlayer(host, {
 
 ## Without Chapters
 
-Without a chapters track the SCENE cell hides and the timeline is one continuous strip.
-
 <ComponentPreview name="slate-no-chapters" />
 
 ```ts
@@ -88,8 +80,6 @@ const dispose = mountSlatePlayer(host, { src: "/film.mp4" });
 ```
 
 ## Accent
-
-Production yellow marks progress and focus. Pass `accent` to restyle it, or set `--media-accent-color` in CSS.
 
 <ComponentPreview name="slate-accent" />
 

@@ -25,8 +25,6 @@ import {
 } from "@ui-sdk/react/toolbar";
 import {
   Container,
-  Hotkey,
-  StatusAnnouncer,
   selectBuffer,
   selectControls,
   selectError,
@@ -48,6 +46,8 @@ import type {
   ReactNode,
   RefObject,
 } from "react";
+
+import { CoreHotkey, CoreStatusAnnouncer } from "../lib/core-behaviors";
 
 import { usePlayer } from "./player";
 import { captureReference } from "./reference-media";
@@ -1118,12 +1118,12 @@ export const OffsetSkin = ({
         </div>
       </div>
 
-      <Hotkey action="togglePaused" keys="Space" />
-      <Hotkey action="toggleMuted" keys="m" />
-      <Hotkey action="toggleFullscreen" keys="f" />
-      <Hotkey action="seekStep" keys="ArrowLeft" value={-5} />
-      <Hotkey action="seekStep" keys="ArrowRight" value={5} />
-      <StatusAnnouncer className="sr-only" />
+      <CoreHotkey action="togglePaused" keys="Space" />
+      <CoreHotkey action="toggleMuted" keys="m" />
+      <CoreHotkey action="toggleFullscreen" keys="f" />
+      <CoreHotkey action="seekStep" keys="ArrowLeft" value={-5} />
+      <CoreHotkey action="seekStep" keys="ArrowRight" value={5} />
+      <CoreStatusAnnouncer className="sr-only" />
       <output aria-atomic="true" aria-live="polite" className="sr-only">
         {announcement}
       </output>

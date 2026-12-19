@@ -1,34 +1,39 @@
 // Adapted for vidcn from Olive Bishop’s FRAME (Apache-2.0). See ATTRIBUTION.txt.
 
-import { Poster as PosterPrimitive } from '@videojs/react';
-import { BufferingIndicator as BufferingIndicatorPrimitive, Controls } from '@videojs/react';
+import {
+  CoreBufferingIndicator,
+  CoreControlsGroup,
+  CorePoster,
+} from '../../../lib/core-behaviors';
 import { SpinnerIcon as SpinnerIconPrimitive } from '../icons';
-import type { ClassValue } from 'clsx';
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
-import { cn, resolveClassName } from '../../resolve-class-name';
+import { cn } from '../../resolve-class-name';
 
-export function Poster({ renderImage }: { renderImage?: PosterPrimitive.ImageProps['render'] } = {}) {
+export function Poster({
+  renderImage,
+}: { renderImage?: (props: ComponentPropsWithoutRef<'img'>) => ReactNode } = {}) {
   return (
-    <PosterPrimitive.Root className={'media-poster'}>
-      <PosterPrimitive.Image render={renderImage} className={'media-poster-image'} />
-    </PosterPrimitive.Root>
+    <CorePoster
+      className={'media-poster'}
+      imageClassName={'media-poster-image'}
+      renderImage={renderImage}
+    />
   );
 }
 
-export function BufferingIndicator({ className }: { className?: ClassValue } = {}) {
+export function BufferingIndicator({ className }: { className?: string } = {}) {
   return (
-    <BufferingIndicatorPrimitive
-      className={(state) => cn('media-buffering-indicator', resolveClassName(className, state))}
-    >
+    <CoreBufferingIndicator className={cn('media-buffering-indicator', className)}>
       <SpinnerIconPrimitive className={'media-buffering-indicator-spinner-icon'} />
-    </BufferingIndicatorPrimitive>
+    </CoreBufferingIndicator>
   );
 }
 
 export function VideoBufferingIndicator() {
   return (
-    <Controls.Group className={'media-buffering-indicator-controls'}>
+    <CoreControlsGroup className={'media-buffering-indicator-controls'}>
       <BufferingIndicator className={'media-buffering-indicator-backdrop'} />
-    </Controls.Group>
+    </CoreControlsGroup>
   );
 }

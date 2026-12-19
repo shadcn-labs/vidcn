@@ -30,12 +30,8 @@ import {
 import type { SliderValueChangeDetails } from "@ui-sdk/react/slider";
 import { Toggle } from "@ui-sdk/react/toggle";
 import {
-  BufferingIndicator,
   Container,
-  Hotkey,
   I18nProvider,
-  StatusAnnouncer,
-  Title,
   isMediaTextTrackCapable,
   useContainer,
   useMedia,
@@ -44,6 +40,13 @@ import { useTranslator } from "@videojs/react/i18n";
 import { clsx } from "clsx";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
+
+import {
+  CoreBufferingIndicator,
+  CoreHotkey,
+  CoreStatusAnnouncer,
+  CoreTitle,
+} from "../lib/core-behaviors";
 
 import "./i18n";
 import { usePlate } from "./player";
@@ -869,7 +872,7 @@ const PlateFrame = ({
             {text("plate")} <span className="pl-plate-number">{number}</span>{" "}
             <span className="pl-dot">·</span>{" "}
           </span>
-          <Title className="pl-media-title" />
+          <CoreTitle className="pl-media-title" />
         </span>
         <span aria-hidden="true" className="pl-status">
           {text("status")} <span className="pl-status-word" />
@@ -882,9 +885,9 @@ const PlateFrame = ({
           <span aria-hidden="true" className="pl-mark pl-mark-tr" />
           <span aria-hidden="true" className="pl-mark pl-mark-bl" />
           <span aria-hidden="true" className="pl-mark pl-mark-br" />
-          <BufferingIndicator className="pl-buffering">
+          <CoreBufferingIndicator className="pl-buffering">
             <span aria-hidden="true" className="pl-spinner" />
-          </BufferingIndicator>
+          </CoreBufferingIndicator>
         </div>
         <ChapterIndex onClose={() => setIndexOpen(false)} open={indexOpen} />
       </div>
@@ -926,20 +929,20 @@ export const PlateSkin = ({
         style={style}
       >
         <PlateFrame number={number}>{children}</PlateFrame>
-        <Hotkey action="togglePaused" keys="Space" />
-        <Hotkey action="togglePaused" keys="k" />
-        <Hotkey action="toggleMuted" keys="m" />
-        <Hotkey action="seekStep" keys="ArrowRight" value={5} />
-        <Hotkey action="seekStep" keys="ArrowLeft" value={-5} />
-        <Hotkey action="seekStep" keys="l" value={SEEK_STEP} />
-        <Hotkey action="seekStep" keys="j" value={-SEEK_STEP} />
-        <Hotkey action="volumeStep" keys="ArrowUp" value={0.05} />
-        <Hotkey action="volumeStep" keys="ArrowDown" value={-0.05} />
-        <Hotkey action="seekToPercent" keys="0-9" />
-        <Hotkey action="toggleFullscreen" keys="f" />
-        <Hotkey action="toggleSubtitles" keys="c" />
-        <Hotkey action="togglePictureInPicture" keys="p" />
-        <StatusAnnouncer className="pl-visually-hidden" />
+        <CoreHotkey action="togglePaused" keys="Space" />
+        <CoreHotkey action="togglePaused" keys="k" />
+        <CoreHotkey action="toggleMuted" keys="m" />
+        <CoreHotkey action="seekStep" keys="ArrowRight" value={5} />
+        <CoreHotkey action="seekStep" keys="ArrowLeft" value={-5} />
+        <CoreHotkey action="seekStep" keys="l" value={SEEK_STEP} />
+        <CoreHotkey action="seekStep" keys="j" value={-SEEK_STEP} />
+        <CoreHotkey action="volumeStep" keys="ArrowUp" value={0.05} />
+        <CoreHotkey action="volumeStep" keys="ArrowDown" value={-0.05} />
+        <CoreHotkey action="seekToPercent" keys="0-9" />
+        <CoreHotkey action="toggleFullscreen" keys="f" />
+        <CoreHotkey action="toggleSubtitles" keys="c" />
+        <CoreHotkey action="togglePictureInPicture" keys="p" />
+        <CoreStatusAnnouncer className="pl-visually-hidden" />
       </Container>
     </I18nProvider>
   );

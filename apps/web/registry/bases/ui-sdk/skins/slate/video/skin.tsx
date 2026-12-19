@@ -36,20 +36,23 @@ import {
   TooltipShortcut,
   TooltipTrigger,
 } from "@ui-sdk/react/tooltip";
-import {
-  BufferingIndicator,
-  Container,
-  Controls,
-  Gesture,
-  Hotkey,
-  StatusAnnouncer,
-  Title,
-  useContainer,
-} from "@videojs/react";
+import { Container, useContainer } from "@videojs/react";
 import type { MediaTextCue } from "@videojs/react";
 import { clsx } from "clsx";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
+
+import {
+  CoreBufferingIndicator,
+  CoreControlsBackdrop,
+  CoreControlsContent,
+  CoreControlsGroup,
+  CoreControlsRoot,
+  CoreGesture,
+  CoreHotkey,
+  CoreStatusAnnouncer,
+  CoreTitle,
+} from "../../lib/core-behaviors";
 
 import {
   CaptionsOffIcon,
@@ -859,26 +862,26 @@ export const SlateSkin = ({
 
       <ErrorDialog />
 
-      <Controls.Root>
-        <Controls.Backdrop className="video-controls-backdrop" />
+      <CoreControlsRoot>
+        <CoreControlsBackdrop className="video-controls-backdrop" />
         <div className="media-buffering-indicator-controls">
-          <BufferingIndicator className="media-buffering-indicator media-buffering-indicator-backdrop">
+          <CoreBufferingIndicator className="media-buffering-indicator media-buffering-indicator-backdrop">
             <SpinnerIcon className="media-buffering-indicator-spinner-icon" />
-          </BufferingIndicator>
+          </CoreBufferingIndicator>
         </div>
-        <Controls.Content className="video-controls-content">
-          <Controls.Group className="video-controls-top">
+        <CoreControlsContent className="video-controls-content">
+          <CoreControlsGroup className="video-controls-top">
             <div aria-hidden="true" className="slate-tally">
               <span className="slate-tally-dot" />
               <span className="slate-tally-rec">Rec</span>
               <span className="slate-tally-stby">Stby</span>
             </div>
-            <Title className="media-title" />
+            <CoreTitle className="media-title" />
             <PipButton />
-          </Controls.Group>
+          </CoreControlsGroup>
 
           <div className="video-controls-buffering">
-            <Controls.Group className="video-controls-center">
+            <CoreControlsGroup className="video-controls-center">
               <CenterSeek seconds={-SEEK_STEP} />
               <PlayButton
                 className="video-controls-center-button video-controls-center-play"
@@ -886,14 +889,14 @@ export const SlateSkin = ({
                 tip={false}
               />
               <CenterSeek seconds={SEEK_STEP} />
-            </Controls.Group>
+            </CoreControlsGroup>
           </div>
 
           <div className="video-controls-bottom video-controls-video-bottom slate-board">
             <Clapper />
             <TimeSlider />
-            <Controls.Group className="video-controls-row">
-              <Controls.Group className="video-controls-group video-controls-start">
+            <CoreControlsGroup className="video-controls-row">
+              <CoreControlsGroup className="video-controls-group video-controls-start">
                 <PlayButton className="slate-play" />
                 <Volume />
                 <div className="slate-cell slate-tc">
@@ -914,38 +917,38 @@ export const SlateSkin = ({
                 {chapters.length > 0 ? <SlateSceneCell /> : null}
                 <SlateSpeedCell />
                 <SlateSoundCell />
-              </Controls.Group>
-              <Controls.Group className="video-controls-group video-controls-end">
+              </CoreControlsGroup>
+              <CoreControlsGroup className="video-controls-group video-controls-end">
                 <CaptionsButton />
                 <SettingsMenu />
                 <FullscreenButton />
-              </Controls.Group>
-            </Controls.Group>
+              </CoreControlsGroup>
+            </CoreControlsGroup>
           </div>
-        </Controls.Content>
-      </Controls.Root>
+        </CoreControlsContent>
+      </CoreControlsRoot>
 
-      <Hotkey action="togglePaused" keys="Space" />
-      <Hotkey action="togglePaused" keys="k" />
-      <Hotkey action="toggleMuted" keys="m" />
-      <Hotkey action="seekStep" keys="ArrowRight" value={5} />
-      <Hotkey action="seekStep" keys="ArrowLeft" value={-5} />
-      <Hotkey action="seekStep" keys="l" value={SEEK_STEP} />
-      <Hotkey action="seekStep" keys="j" value={-SEEK_STEP} />
-      <Hotkey action="volumeStep" keys="ArrowUp" value={0.05} />
-      <Hotkey action="volumeStep" keys="ArrowDown" value={-0.05} />
-      <Hotkey action="seekToPercent" keys="0-9" />
-      <Hotkey action="speedUp" keys=">" />
-      <Hotkey action="speedDown" keys="<" />
-      <Hotkey action="toggleFullscreen" keys="f" />
-      <Hotkey action="toggleSubtitles" keys="c" />
-      <Hotkey action="togglePictureInPicture" keys="i" />
-      <Gesture action="togglePaused" pointer="mouse" region="center" type="tap" />
-      <Gesture action="toggleControls" pointer="touch" type="tap" />
-      <Gesture action="seekStep" region="left" type="doubletap" value={-SEEK_STEP} />
-      <Gesture action="toggleFullscreen" region="center" type="doubletap" />
-      <Gesture action="seekStep" region="right" type="doubletap" value={SEEK_STEP} />
-      <StatusAnnouncer className="media-status-announcer" />
+      <CoreHotkey action="togglePaused" keys="Space" />
+      <CoreHotkey action="togglePaused" keys="k" />
+      <CoreHotkey action="toggleMuted" keys="m" />
+      <CoreHotkey action="seekStep" keys="ArrowRight" value={5} />
+      <CoreHotkey action="seekStep" keys="ArrowLeft" value={-5} />
+      <CoreHotkey action="seekStep" keys="l" value={SEEK_STEP} />
+      <CoreHotkey action="seekStep" keys="j" value={-SEEK_STEP} />
+      <CoreHotkey action="volumeStep" keys="ArrowUp" value={0.05} />
+      <CoreHotkey action="volumeStep" keys="ArrowDown" value={-0.05} />
+      <CoreHotkey action="seekToPercent" keys="0-9" />
+      <CoreHotkey action="speedUp" keys=">" />
+      <CoreHotkey action="speedDown" keys="<" />
+      <CoreHotkey action="toggleFullscreen" keys="f" />
+      <CoreHotkey action="toggleSubtitles" keys="c" />
+      <CoreHotkey action="togglePictureInPicture" keys="i" />
+      <CoreGesture action="togglePaused" pointer="mouse" region="center" type="tap" />
+      <CoreGesture action="toggleControls" pointer="touch" type="tap" />
+      <CoreGesture action="seekStep" region="left" type="doubletap" value={-SEEK_STEP} />
+      <CoreGesture action="toggleFullscreen" region="center" type="doubletap" />
+      <CoreGesture action="seekStep" region="right" type="doubletap" value={SEEK_STEP} />
+      <CoreStatusAnnouncer className="media-status-announcer" />
     </Container>
   );
 };

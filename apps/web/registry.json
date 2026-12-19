@@ -1059,6 +1059,11 @@
           "path": "registry/bases/ui-sdk/skins/frame/video/skin.css",
           "type": "registry:file",
           "target": "@components/vidcn/frame/video/skin.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/lib/core-behaviors.tsx",
+          "type": "registry:lib",
+          "target": "@components/vidcn/lib/core-behaviors.tsx"
         }
       ]
     },
@@ -1165,6 +1170,11 @@
           "path": "registry/bases/ui-sdk/skins/field/tokens.css",
           "type": "registry:file",
           "target": "@components/vidcn/field/tokens.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/lib/core-behaviors.tsx",
+          "type": "registry:lib",
+          "target": "@components/vidcn/lib/core-behaviors.tsx"
         }
       ]
     },
@@ -1270,6 +1280,11 @@
           "path": "registry/bases/ui-sdk/skins/sightline/video/use-practice-loop.ts",
           "type": "registry:component",
           "target": "@components/vidcn/sightline/video/use-practice-loop.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/lib/core-behaviors.tsx",
+          "type": "registry:lib",
+          "target": "@components/vidcn/lib/core-behaviors.tsx"
         }
       ]
     },
@@ -1341,6 +1356,11 @@
           "path": "registry/bases/ui-sdk/skins/tactile/styles/theme.css",
           "type": "registry:file",
           "target": "@components/vidcn/tactile/styles/theme.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/lib/core-behaviors.tsx",
+          "type": "registry:lib",
+          "target": "@components/vidcn/lib/core-behaviors.tsx"
         }
       ]
     },
@@ -1517,6 +1537,11 @@
           "path": "registry/bases/ui-sdk/skins/slate/video/sound.ts",
           "type": "registry:component",
           "target": "@components/vidcn/slate/video/sound.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/lib/core-behaviors.tsx",
+          "type": "registry:lib",
+          "target": "@components/vidcn/lib/core-behaviors.tsx"
         }
       ]
     },
@@ -1628,6 +1653,11 @@
           "path": "registry/bases/ui-sdk/skins/plate/styles/video/theme.css",
           "type": "registry:file",
           "target": "@components/vidcn/plate/styles/video/theme.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/lib/core-behaviors.tsx",
+          "type": "registry:lib",
+          "target": "@components/vidcn/lib/core-behaviors.tsx"
         }
       ]
     },
@@ -1686,6 +1716,11 @@
           "path": "registry/bases/ui-sdk/skins/offset/reference-media.ts",
           "type": "registry:component",
           "target": "@components/vidcn/offset/reference-media.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/lib/core-behaviors.tsx",
+          "type": "registry:lib",
+          "target": "@components/vidcn/lib/core-behaviors.tsx"
         }
       ]
     },

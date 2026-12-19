@@ -22,5 +22,5 @@ export const HtmlComponentPreview = ({ mount }: { mount: MountPlayer }) => {
     }
   }, [mount]);
 
-  return <div ref={hostRef} />;
+  return <div ref={hostRef} className="aspect-video w-full" />;
 };

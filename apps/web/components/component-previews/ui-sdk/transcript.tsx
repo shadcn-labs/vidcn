@@ -11,6 +11,7 @@ export default function TranscriptPreview() {
       <div className="@container">
         <div className="grid gap-3 @2xl:grid-cols-[minmax(0,1fr)_17rem]">
           <PreviewStage
+            className="border border-border"
             tracks={
               <track
                 kind="captions"

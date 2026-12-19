@@ -151,6 +151,7 @@
   }
   html {
     @apply overscroll-y-none scroll-smooth;
+    scrollbar-gutter: stable;
   }
   body {
     --font-sans: var(--font-goeist-sans);

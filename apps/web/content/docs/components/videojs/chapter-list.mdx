@@ -3,8 +3,6 @@ title: Chapter List
 description: A keyboard-navigable chapter list that marks the active chapter and seeks on selection.
 ---
 
-A panel listing the cues of the media's chapters track, with each chapter's title and start time. The playing chapter is marked with `aria-current`, and selecting a chapter seeks to its start. Arrow keys, Home, and End move between chapters. Without a chapters track it shows an empty state.
-
 <ComponentPreview base="videojs" name="chapter-list" />
 
 ## Installation
@@ -44,11 +42,7 @@ npm install @videojs/react@10.6.0
 </TabsContent>
 </CodeTabs>
 
-This is the **Video.js** base, built on Video.js React UI components. The [UI SDK](/docs/components/ui-sdk/chapter-list) base has the same exports and props and installs to the same path.
-
 ## Usage
-
-Place it inside `VideoPlayer` but outside `Container`. It uses your theme tokens (`bg-card`, `text-muted-foreground`, `bg-accent`).
 
 ```tsx
 "use client";
@@ -76,8 +70,7 @@ import { ChapterList } from "@/components/vidcn/ui/chapter-list";
 
 ### ChapterList
 
-| Prop        | Type                        | Default      | Description                              |
-| ----------- | --------------------------- | ------------ | ---------------------------------------- |
-| `className` | `string`                    | —            | Classes for the root element.            |
-| `label`     | `string`                    | `"Chapters"` | Heading and accessible name of the list. |
-| `...props`  | `ComponentProps<"section">` | —            | Forwarded to the root element.           |
+| Prop        | Type     | Default      | Description                              |
+| ----------- | -------- | ------------ | ---------------------------------------- |
+| `className` | `string` | —            | Classes for the root element.            |
+| `label`     | `string` | `"Chapters"` | Heading and accessible name of the list. |

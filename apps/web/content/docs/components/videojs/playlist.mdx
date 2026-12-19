@@ -3,8 +3,6 @@ title: Playlist
 description: A controlled playlist with thumbnails, durations, live progress, and auto-advance.
 ---
 
-A panel listing videos with their poster, title, description, and duration. The active item shows live playback progress. The playlist is controlled: you own the selected id and render the matching source. With `autoAdvance`, it moves to the next item when the media ends and keeps playing; switching items while playing also resumes playback.
-
 <ComponentPreview base="videojs" name="playlist" />
 
 ## Installation
@@ -44,11 +42,7 @@ npm install @videojs/react@10.6.0
 </TabsContent>
 </CodeTabs>
 
-This is the **Video.js** base, built on Video.js React UI components. The [UI SDK](/docs/components/ui-sdk/playlist) base has the same exports and props and installs to the same path.
-
 ## Usage
-
-Place it inside `VideoPlayer` but outside `Container`. It uses your theme tokens (`bg-card`, `text-muted-foreground`, `bg-accent`).
 
 ```tsx
 "use client";
@@ -92,15 +86,14 @@ export function Course() {
 
 ### Playlist
 
-| Prop            | Type                        | Default      | Description                                                  |
-| --------------- | --------------------------- | ------------ | ------------------------------------------------------------ |
-| `items`         | `PlaylistItem[]`            | —            | The videos, in order.                                        |
-| `value`         | `string`                    | —            | Id of the item the player is showing.                        |
-| `onValueChange` | `(id: string) => void`      | —            | Called with the id of the item to show.                      |
-| `autoAdvance`   | `boolean`                   | `true`       | Move to the next item when the media ends, and keep playing. |
-| `className`     | `string`                    | —            | Classes for the root element.                                |
-| `label`         | `string`                    | `"Playlist"` | Heading and accessible name of the playlist.                 |
-| `...props`      | `ComponentProps<"section">` | —            | Forwarded to the root element.                               |
+| Prop            | Type                   | Default      | Description                                                  |
+| --------------- | ---------------------- | ------------ | ------------------------------------------------------------ |
+| `items`         | `PlaylistItem[]`       | —            | The videos, in order.                                        |
+| `value`         | `string`               | —            | Id of the item the player is showing.                        |
+| `onValueChange` | `(id: string) => void` | —            | Called with the id of the item to show.                      |
+| `autoAdvance`   | `boolean`              | `true`       | Move to the next item when the media ends, and keep playing. |
+| `className`     | `string`               | —            | Classes for the root element.                                |
+| `label`         | `string`               | `"Playlist"` | Heading and accessible name of the playlist.                 |
 
 ### PlaylistItem
 

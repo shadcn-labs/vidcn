@@ -3,8 +3,6 @@ title: Volume Control
 description: A mute toggle with a level-aware icon and a horizontal volume slider.
 ---
 
-An in-player control with a mute button whose icon reflects the muted, low, and high volume levels, followed by a horizontal volume slider from 0 to 1. Where the platform refuses volume changes, such as iOS Safari, the slider is hidden and the mute button stays.
-
 <ComponentPreview base="ui-sdk" name="volume-control" />
 
 ## Installation
@@ -44,11 +42,7 @@ npm install @videojs/react@10.6.0 @ui-sdk/react@0.1.0-beta.25 lucide-react
 </TabsContent>
 </CodeTabs>
 
-This is the **UI SDK** base, built on [UI SDK](https://ui-sdk.dev) behaviors and driven by the Video.js player store. The [Video.js](/docs/components/videojs/volume-control) base has the same exports and props and installs to the same path.
-
 ## Usage
-
-Designed to sit over video: it uses light-on-dark styling (`text-white`).
 
 ```tsx
 "use client";
@@ -69,12 +63,3 @@ import { VolumeControl } from "@/components/vidcn/ui/volume-control";
   </Container>
 </VideoPlayer>
 ```
-
-## API
-
-### VolumeControl
-
-| Prop        | Type                    | Default | Description                    |
-| ----------- | ----------------------- | ------- | ------------------------------ |
-| `className` | `string`                | —       | Classes for the root element.  |
-| `...props`  | `ComponentProps<"div">` | —       | Forwarded to the root element. |

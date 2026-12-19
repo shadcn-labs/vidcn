@@ -1,4 +1,4 @@
-import { Controls } from '@videojs/react';
+import { CoreControlsBackdrop } from '../../../lib/core-behaviors';
 import type { ReactNode } from 'react';
 
 import { CaptionsToggle } from './captions-button';
@@ -16,7 +16,7 @@ export function VideoControlsContent({
 }: ControlsSlots & { center?: boolean; live?: boolean; menu?: ReactNode } = {}) {
   return (
     <>
-      <Controls.Backdrop className={'video-controls-backdrop'} />
+      <CoreControlsBackdrop className={'video-controls-backdrop'} />
       <VideoBufferingIndicator />
       <ControlsContent
         captions={!live && <CaptionsToggle />}

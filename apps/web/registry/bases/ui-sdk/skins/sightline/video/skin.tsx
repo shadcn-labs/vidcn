@@ -3,10 +3,12 @@
 import { Button } from "@ui-sdk/react/button";
 import { Collapsible } from "@ui-sdk/react/collapsible";
 import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
-import { Container, Hotkey, StatusAnnouncer } from "@videojs/react";
+import { Container } from "@videojs/react";
 import type { MediaTextCue } from "@videojs/react";
 import { useId, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
+
+import { CoreHotkey, CoreStatusAnnouncer } from "../../lib/core-behaviors";
 
 import { useSightline } from "../player";
 import { ChapterPanel, ChapterTrigger } from "./chapter-list";
@@ -285,7 +287,7 @@ export const VideoSkin = ({
           {loop.message || notice}
         </p>
       </div>
-      <StatusAnnouncer
+      <CoreStatusAnnouncer
         className="sl-sr"
         labels={{
           seekedTo: (time) =>
@@ -294,15 +296,15 @@ export const VideoSkin = ({
               : `${label("Seeked to")} ${formatPoint(time)}`,
         }}
       />
-      <Hotkey action="togglePaused" keys="Space" />
-      <Hotkey action="togglePaused" keys="k" />
-      <Hotkey action="toggleMuted" keys="m" />
-      <Hotkey action="toggleFullscreen" keys="f" />
-      <Hotkey action="toggleSubtitles" keys="c" />
-      <Hotkey action="seekStep" keys="ArrowLeft" value={-5} />
-      <Hotkey action="seekStep" keys="ArrowRight" value={5} />
-      <Hotkey action="volumeStep" keys="ArrowUp" value={0.05} />
-      <Hotkey action="volumeStep" keys="ArrowDown" value={-0.05} />
+      <CoreHotkey action="togglePaused" keys="Space" />
+      <CoreHotkey action="togglePaused" keys="k" />
+      <CoreHotkey action="toggleMuted" keys="m" />
+      <CoreHotkey action="toggleFullscreen" keys="f" />
+      <CoreHotkey action="toggleSubtitles" keys="c" />
+      <CoreHotkey action="seekStep" keys="ArrowLeft" value={-5} />
+      <CoreHotkey action="seekStep" keys="ArrowRight" value={5} />
+      <CoreHotkey action="volumeStep" keys="ArrowUp" value={0.05} />
+      <CoreHotkey action="volumeStep" keys="ArrowDown" value={-0.05} />
     </Container>
   );
 };

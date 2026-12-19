@@ -45,12 +45,15 @@ export default function PlaylistPreview() {
     <VideoPlayer>
       <div className="@container">
         <div className="grid gap-3 @2xl:grid-cols-[minmax(0,1fr)_17rem]">
-          <PreviewStage media={{ poster: active.poster, src: active.src }}>
+          <PreviewStage
+            className="border border-border"
+            media={{ poster: active.poster, src: active.src }}
+          >
             <PreviewPlayButton />
             <SeekBar className="flex-1" />
           </PreviewStage>
           <Playlist
-            className="max-h-80 @2xl:h-0 @2xl:max-h-none @2xl:min-h-full"
+            className="h-80 @2xl:h-0 @2xl:min-h-full"
             items={items}
             onValueChange={setValue}
             value={value}

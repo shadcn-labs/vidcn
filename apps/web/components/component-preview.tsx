@@ -9,9 +9,62 @@ import { DEFAULT_BASE } from "@/registry/bases";
 import type { BaseName } from "@/registry/bases";
 
 const PlayerLoading = () => (
-  <output className="grid aspect-video place-items-center bg-neutral-950 text-sm text-neutral-300">
+  <output className="grid aspect-video place-items-center bg-muted text-sm text-muted-foreground">
     Loading player…
   </output>
+);
+
+const PlateLoading = () => (
+  <div className="flex flex-col gap-3 rounded-xl bg-muted p-3">
+    <output className="grid aspect-video place-items-center text-sm text-muted-foreground">
+      Loading player…
+    </output>
+    <div className="h-36" />
+  </div>
+);
+
+const createPanelLoading = (gridClassName: string, panelClassName: string) =>
+  function PanelLoading() {
+    return (
+      <div className="@container">
+        <div className={gridClassName}>
+          <output className="grid aspect-video place-items-center rounded-xl border border-border bg-muted text-sm text-muted-foreground">
+            Loading player…
+          </output>
+          <div
+            className={cn(
+              "rounded-xl border border-border bg-card",
+              panelClassName
+            )}
+          />
+        </div>
+      </div>
+    );
+  };
+
+const VideojsChapterListLoading = createPanelLoading(
+  "grid gap-4 md:grid-cols-[minmax(0,1fr)_16rem]",
+  "h-64 md:h-auto"
+);
+const UiSdkChapterListLoading = createPanelLoading(
+  "grid gap-3 @2xl:grid-cols-[minmax(0,1fr)_15rem]",
+  "h-72 @2xl:h-0 @2xl:min-h-full"
+);
+const VideojsPlaylistLoading = createPanelLoading(
+  "grid gap-4 md:grid-cols-[minmax(0,1fr)_18rem]",
+  "h-80 md:h-auto"
+);
+const UiSdkPlaylistLoading = createPanelLoading(
+  "grid gap-3 @2xl:grid-cols-[minmax(0,1fr)_17rem]",
+  "h-80 @2xl:h-0 @2xl:min-h-full"
+);
+const VideojsTranscriptLoading = createPanelLoading(
+  "grid gap-4 md:grid-cols-[minmax(0,1fr)_18rem]",
+  "h-72 md:h-auto"
+);
+const UiSdkTranscriptLoading = createPanelLoading(
+  "grid gap-3 @2xl:grid-cols-[minmax(0,1fr)_17rem]",
+  "h-72 @2xl:h-0 @2xl:min-h-full"
 );
 
 const createExample = <State extends string>(
@@ -44,7 +97,11 @@ const createExample = <State extends string>(
 
     return (
       <div ref={ref}>
-        {ready ? <Player state={state} /> : <div className="aspect-video" />}
+        {ready ? (
+          <Player state={state} />
+        ) : (
+          <div className="aspect-video bg-muted" />
+        )}
       </div>
     );
   };
@@ -66,7 +123,7 @@ const OffsetPreview = dynamic(() => import("./component-previews/offset"), {
 });
 
 const PlatePreview = dynamic(() => import("./component-previews/plate"), {
-  loading: PlayerLoading,
+  loading: PlateLoading,
   ssr: false,
 });
 
@@ -102,7 +159,7 @@ const TactilePaperKeyPreview = dynamic(
 const ChapterListPreview = dynamic(
   () => import("./component-previews/videojs/chapter-list"),
   {
-    loading: PlayerLoading,
+    loading: VideojsChapterListLoading,
     ssr: false,
   }
 );
@@ -110,7 +167,7 @@ const ChapterListPreview = dynamic(
 const ChapterListUiSdkPreview = dynamic(
   () => import("./component-previews/ui-sdk/chapter-list"),
   {
-    loading: PlayerLoading,
+    loading: UiSdkChapterListLoading,
     ssr: false,
   }
 );
@@ -134,7 +191,7 @@ const PlaybackSpeedMenuUiSdkPreview = dynamic(
 const PlaylistPreview = dynamic(
   () => import("./component-previews/videojs/playlist"),
   {
-    loading: PlayerLoading,
+    loading: VideojsPlaylistLoading,
     ssr: false,
   }
 );
@@ -142,7 +199,7 @@ const PlaylistPreview = dynamic(
 const PlaylistUiSdkPreview = dynamic(
   () => import("./component-previews/ui-sdk/playlist"),
   {
-    loading: PlayerLoading,
+    loading: UiSdkPlaylistLoading,
     ssr: false,
   }
 );
@@ -166,7 +223,7 @@ const SeekBarUiSdkPreview = dynamic(
 const TranscriptPreview = dynamic(
   () => import("./component-previews/videojs/transcript"),
   {
-    loading: PlayerLoading,
+    loading: VideojsTranscriptLoading,
     ssr: false,
   }
 );
@@ -174,7 +231,7 @@ const TranscriptPreview = dynamic(
 const TranscriptUiSdkPreview = dynamic(
   () => import("./component-previews/ui-sdk/transcript"),
   {
-    loading: PlayerLoading,
+    loading: UiSdkTranscriptLoading,
     ssr: false,
   }
 );
@@ -246,7 +303,7 @@ const SlateSkinUiSdkPreview = dynamic(
 const PlateSkinUiSdkPreview = dynamic(
   () => import("./component-previews/ui-sdk/plate-skin"),
   {
-    loading: PlayerLoading,
+    loading: PlateLoading,
     ssr: false,
   }
 );
@@ -340,6 +397,8 @@ const players: Record<BaseName, Partial<Record<string, ComponentType>>> = {
   },
 };
 
+const PANEL_PREVIEWS = new Set(["chapter-list", "playlist", "transcript"]);
+
 export const ComponentPreview = ({
   base = DEFAULT_BASE,
   name,
@@ -354,10 +413,14 @@ export const ComponentPreview = ({
     throw new Error(`No ${base} preview registered for component: ${name}`);
   }
 
+  const isPanel = PANEL_PREVIEWS.has(name);
+
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl bg-neutral-950 text-white not-first:mt-6",
+        isPanel
+          ? "bg-background text-foreground not-first:mt-6"
+          : "overflow-hidden rounded-xl border border-border bg-muted text-foreground not-first:mt-6",
         className
       )}
     >

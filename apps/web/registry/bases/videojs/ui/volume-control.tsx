@@ -48,7 +48,7 @@ export const VolumeControl = ({ className, ...props }: VolumeControlProps) => {
         <VolumeIcon muted={muted} volume={volume} />
       </MuteButton>
       {canSetVolume ? (
-        <VolumeSlider.Root className="group/slider relative flex h-5 w-24 cursor-pointer touch-none items-center rounded-full outline-none select-none">
+        <VolumeSlider.Root className="group/slider relative flex h-5 w-24 shrink-0 cursor-pointer touch-none items-center rounded-full outline-none select-none">
           <VolumeSlider.Track className="relative h-1 w-full overflow-hidden rounded-full bg-white/25 transition-[height] duration-150 group-data-interactive/slider:h-1.5">
             <VolumeSlider.Fill className="absolute inset-y-0 left-0 w-(--media-slider-fill) rounded-full bg-white" />
           </VolumeSlider.Track>

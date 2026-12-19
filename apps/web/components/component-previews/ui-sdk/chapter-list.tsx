@@ -11,6 +11,7 @@ export default function ChapterListPreview() {
       <div className="@container">
         <div className="grid gap-3 @2xl:grid-cols-[minmax(0,1fr)_15rem]">
           <PreviewStage
+            className="border border-border"
             tracks={
               <track default kind="chapters" src="/preview/chapters.vtt" />
             }
@@ -18,7 +19,7 @@ export default function ChapterListPreview() {
             <PreviewPlayButton />
             <SeekBar className="flex-1" />
           </PreviewStage>
-          <ChapterList className="max-h-72 @2xl:h-0 @2xl:max-h-none @2xl:min-h-full" />
+          <ChapterList className="h-72 @2xl:h-0 @2xl:min-h-full" />
         </div>
       </div>
     </VideoPlayer>

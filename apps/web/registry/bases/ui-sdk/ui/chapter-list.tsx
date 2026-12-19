@@ -87,7 +87,11 @@ export const ChapterList = ({
       )}
       {...props}
     >
-      <div className="border-b px-4 py-3 text-sm font-medium" id={labelId}>
+      <div
+        className="truncate border-b px-4 py-3 text-sm font-medium"
+        id={labelId}
+        title={label}
+      >
         {label}
       </div>
       {cues.length ? (
@@ -99,25 +103,31 @@ export const ChapterList = ({
           onValueChange={seekTo}
           value={active?.id ?? null}
         >
-          {cues.map((cue, index) => (
-            <ListboxItem
-              aria-current={cue === active ? "true" : undefined}
-              className="group/chapter flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm outline-none select-none hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring data-highlighted:bg-accent/60 aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground"
-              key={cue.id}
-              label={cue.text}
-              value={cue.id}
-            >
-              <span className="w-5 shrink-0 text-xs text-muted-foreground tabular-nums">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="min-w-0 flex-1 truncate font-medium">
-                {cue.text}
-              </span>
-              <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
-                {formatTime(cue.startTime)}
-              </span>
-            </ListboxItem>
-          ))}
+          {cues.map((cue, index) => {
+            const title = cue.text.trim() || `Chapter ${index + 1}`;
+            return (
+              <ListboxItem
+                aria-current={cue === active ? "true" : undefined}
+                className="group/chapter flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm outline-none select-none hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring data-highlighted:bg-accent/60 aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground"
+                key={cue.id}
+                label={title}
+                value={cue.id}
+              >
+                <span className="min-w-5 shrink-0 text-xs text-muted-foreground tabular-nums">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span
+                  className="min-w-0 flex-1 truncate font-medium"
+                  title={title}
+                >
+                  {title}
+                </span>
+                <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+                  {formatTime(cue.startTime)}
+                </span>
+              </ListboxItem>
+            );
+          })}
         </Listbox>
       ) : (
         <p className="px-4 py-6 text-center text-sm text-muted-foreground">

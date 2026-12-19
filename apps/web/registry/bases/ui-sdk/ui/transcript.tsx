@@ -135,7 +135,11 @@ export const Transcript = ({
       )}
       {...props}
     >
-      <div className="border-b px-4 py-3 text-sm font-medium" id={labelId}>
+      <div
+        className="truncate border-b px-4 py-3 text-sm font-medium"
+        id={labelId}
+        title={label}
+      >
         {label}
       </div>
       {cues.length ? (
@@ -162,10 +166,12 @@ export const Transcript = ({
                 label={text}
                 value={cue.id}
               >
-                <span className="shrink-0 pt-px text-xs tabular-nums opacity-70">
+                <span className="min-w-10 shrink-0 pt-px text-xs tabular-nums opacity-70">
                   {formatTime(cue.startTime)}
                 </span>
-                <span className="min-w-0 flex-1 leading-relaxed">{text}</span>
+                <span className="min-w-0 flex-1 leading-relaxed [overflow-wrap:anywhere]">
+                  {text || "—"}
+                </span>
               </ListboxItem>
             );
           })}

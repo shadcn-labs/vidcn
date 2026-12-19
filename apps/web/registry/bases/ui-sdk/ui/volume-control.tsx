@@ -23,7 +23,10 @@ export const VolumeControl = ({ className, ...props }: VolumeControlProps) => {
   }
 
   const { muted, setMuted, setVolume, volume, volumeAvailability } = state;
-  const level = muted ? 0 : volume;
+  const safeVolume = Number.isFinite(volume)
+    ? Math.max(0, Math.min(1, volume))
+    : 0;
+  const level = muted ? 0 : safeVolume;
   let Icon = Volume2Icon;
   if (level === 0) {
     Icon = VolumeXIcon;
@@ -56,7 +59,7 @@ export const VolumeControl = ({ className, ...props }: VolumeControlProps) => {
       </Toggle>
       {volumeAvailability !== "unsupported" && (
         <Slider<number>
-          className="w-20"
+          className="w-20 shrink-0"
           format={{ style: "percent" }}
           max={1}
           min={0}

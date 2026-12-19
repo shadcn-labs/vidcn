@@ -68,7 +68,9 @@ export const Playlist = ({
   const mediaDuration = usePlayer((state) => selectTime(state)?.duration ?? 0);
   const progress = usePlayer((state) => {
     const time = selectTime(state);
-    return time?.duration ? Math.min(time.currentTime / time.duration, 1) : 0;
+    return time && Number.isFinite(time.duration) && time.duration > 0
+      ? Math.max(0, Math.min(time.currentTime / time.duration, 1))
+      : 0;
   });
   const activeIndex = items.findIndex((item) => item.id === value);
   const activeSrc = items[activeIndex]?.src;
@@ -122,14 +124,18 @@ export const Playlist = ({
       {...props}
     >
       <div className="flex items-baseline justify-between gap-2 border-b px-4 py-3">
-        <h2 className="text-sm font-semibold" id={headingId}>
+        <h2
+          className="min-w-0 truncate text-sm font-semibold"
+          id={headingId}
+          title={label}
+        >
           {label}
         </h2>
-        {items.length > 0 ? (
-          <span className="text-xs text-muted-foreground tabular-nums">
+        {activeIndex === -1 ? null : (
+          <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
             {activeIndex + 1} / {items.length}
           </span>
-        ) : null}
+        )}
       </div>
       {items.length === 0 ? (
         <p className="px-4 py-6 text-sm text-muted-foreground">
@@ -142,6 +148,7 @@ export const Playlist = ({
         >
           {items.map((item, index) => {
             const active = index === activeIndex;
+            const title = item.title.trim() || "Untitled";
             const duration =
               active && mediaDuration ? mediaDuration : item.duration;
             return (
@@ -172,7 +179,9 @@ export const Playlist = ({
                         }}
                       />
                     ) : null}
-                    {duration ? (
+                    {duration !== undefined &&
+                    Number.isFinite(duration) &&
+                    duration > 0 ? (
                       <span className="absolute right-1 bottom-1 rounded bg-black/75 px-1 text-[10px] font-medium text-white tabular-nums">
                         {formatTime(duration)}
                       </span>
@@ -190,11 +199,14 @@ export const Playlist = ({
                     ) : null}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="line-clamp-2 text-sm font-medium">
-                      {item.title}
+                    <span
+                      className="line-clamp-2 text-sm font-medium [overflow-wrap:anywhere]"
+                      title={title}
+                    >
+                      {title}
                     </span>
                     {item.description ? (
-                      <span className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
+                      <span className="mt-0.5 line-clamp-2 text-xs text-muted-foreground [overflow-wrap:anywhere]">
                         {item.description}
                       </span>
                     ) : null}

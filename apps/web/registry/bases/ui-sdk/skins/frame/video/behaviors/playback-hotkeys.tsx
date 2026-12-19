@@ -1,4 +1,4 @@
-import { Hotkey } from '@videojs/react';
+import { CoreHotkey } from '../../../lib/core-behaviors';
 
 export interface PlaybackHotkeysProps {
   disabled?: boolean | undefined;
@@ -7,20 +7,20 @@ export interface PlaybackHotkeysProps {
 export function PlaybackHotkeys({ disabled = false }: PlaybackHotkeysProps = {}) {
   return (
     <>
-      <Hotkey disabled={disabled} keys="Space" action="togglePaused" />
-      <Hotkey disabled={disabled} keys="k" action="togglePaused" />
-      <Hotkey disabled={disabled} keys="m" action="toggleMuted" />
-      <Hotkey disabled={disabled} keys="ArrowRight" action="seekStep" />
-      <Hotkey disabled={disabled} keys="ArrowLeft" action="seekStep" />
-      <Hotkey disabled={disabled} keys="l" action="seekStep" />
-      <Hotkey disabled={disabled} keys="j" action="seekStep" />
-      <Hotkey disabled={disabled} keys="ArrowUp" action="volumeStep" />
-      <Hotkey disabled={disabled} keys="ArrowDown" action="volumeStep" />
-      <Hotkey disabled={disabled} keys="0-9" action="seekToPercent" />
-      <Hotkey disabled={disabled} keys="Home" action="seekToPercent" value={0} />
-      <Hotkey disabled={disabled} keys="End" action="seekToPercent" value={100} />
-      <Hotkey disabled={disabled} keys=">" action="speedUp" />
-      <Hotkey disabled={disabled} keys="<" action="speedDown" />
+      <CoreHotkey disabled={disabled} keys="Space" action="togglePaused" />
+      <CoreHotkey disabled={disabled} keys="k" action="togglePaused" />
+      <CoreHotkey disabled={disabled} keys="m" action="toggleMuted" />
+      <CoreHotkey disabled={disabled} keys="ArrowRight" action="seekStep" />
+      <CoreHotkey disabled={disabled} keys="ArrowLeft" action="seekStep" />
+      <CoreHotkey disabled={disabled} keys="l" action="seekStep" />
+      <CoreHotkey disabled={disabled} keys="j" action="seekStep" />
+      <CoreHotkey disabled={disabled} keys="ArrowUp" action="volumeStep" />
+      <CoreHotkey disabled={disabled} keys="ArrowDown" action="volumeStep" />
+      <CoreHotkey disabled={disabled} keys="0-9" action="seekToPercent" />
+      <CoreHotkey disabled={disabled} keys="Home" action="seekToPercent" value={0} />
+      <CoreHotkey disabled={disabled} keys="End" action="seekToPercent" value={100} />
+      <CoreHotkey disabled={disabled} keys=">" action="speedUp" />
+      <CoreHotkey disabled={disabled} keys="<" action="speedDown" />
     </>
   );
 }

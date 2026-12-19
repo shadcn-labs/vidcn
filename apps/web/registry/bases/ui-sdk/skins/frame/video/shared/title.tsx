@@ -1,5 +1,5 @@
-import { Title as TitlePrimitive } from '@videojs/react';
+import { CoreTitle } from '../../../lib/core-behaviors';
 
 export function Title() {
-  return <TitlePrimitive className={'media-title'} />;
+  return <CoreTitle className={'media-title'} />;
 }

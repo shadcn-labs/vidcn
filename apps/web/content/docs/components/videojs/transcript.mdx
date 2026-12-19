@@ -3,8 +3,6 @@ title: Transcript
 description: An interactive transcript that highlights the active cue and seeks on selection.
 ---
 
-A panel showing the cues of the media's first captions or subtitles track. If that track is off, it is set to `hidden` so its cues load without drawing captions on screen. The active cue is highlighted and kept in view by scrolling the transcript itself, never the page; selecting a cue seeks to it. Without captions it shows an empty state.
-
 <ComponentPreview base="videojs" name="transcript" />
 
 ## Installation
@@ -44,11 +42,7 @@ npm install @videojs/react@10.6.0
 </TabsContent>
 </CodeTabs>
 
-This is the **Video.js** base, built on Video.js React UI components. The [UI SDK](/docs/components/ui-sdk/transcript) base has the same exports and props and installs to the same path.
-
 ## Usage
-
-Place it inside `VideoPlayer` but outside `Container`. It uses your theme tokens (`bg-card`, `text-muted-foreground`, `bg-accent`).
 
 ```tsx
 "use client";
@@ -81,9 +75,8 @@ import { Transcript } from "@/components/vidcn/ui/transcript";
 
 ### Transcript
 
-| Prop         | Type                        | Default        | Description                                                             |
-| ------------ | --------------------------- | -------------- | ----------------------------------------------------------------------- |
-| `className`  | `string`                    | —              | Classes for the root element. Give it a height so the cue list scrolls. |
-| `label`      | `string`                    | `"Transcript"` | Heading and accessible name of the transcript.                          |
-| `autoScroll` | `boolean`                   | `true`         | Keep the active cue in view by scrolling the transcript.                |
-| `...props`   | `ComponentProps<"section">` | —              | Forwarded to the root element.                                          |
+| Prop         | Type      | Default        | Description                                                             |
+| ------------ | --------- | -------------- | ----------------------------------------------------------------------- |
+| `className`  | `string`  | —              | Classes for the root element. Give it a height so the cue list scrolls. |
+| `label`      | `string`  | `"Transcript"` | Heading and accessible name of the transcript.                          |
+| `autoScroll` | `boolean` | `true`         | Keep the active cue in view by scrolling the transcript.                |

@@ -1,6 +1,11 @@
 // Adapted for vidcn from Olive Bishop’s FRAME (Apache-2.0). See ATTRIBUTION.txt.
 
-import { Time, Controls, BufferingIndicator } from '@videojs/react';
+import {
+  CoreBufferingIndicator,
+  CoreControlsContent,
+  CoreControlsGroup,
+  CoreTimeValue,
+} from '../../../lib/core-behaviors';
 import type { ReactNode } from 'react';
 
 import { cn } from '../../resolve-class-name';
@@ -21,30 +26,30 @@ export function ControlsRow({
   seekForward,
 }: ControlsSlots & { audio?: boolean; live?: boolean; menu?: ReactNode } = {}) {
   return (
-    <Controls.Group className={'video-controls-row'}>
-      <Controls.Group className={cn('video-controls-group', 'video-controls-start')}>
+    <CoreControlsGroup className={'video-controls-row'}>
+      <CoreControlsGroup className={cn('video-controls-group', 'video-controls-start')}>
         {audio ? <AudioPlayButton /> : <PlayButton />}
         {seekBackward}
         {seekForward}
         {live && <LiveButton />}
         {!audio && <VolumePopover />}
         {!live && (
-          <Time.Group className={'media-time-group'}>
-            <Time.Value className={'media-time-toggle'} type="current" toggle />
-            <Time.Value className={'media-time-current-value'} type="current" />
-            <Time.Separator className={'media-time-separator'} />
-            <Time.Value className={'media-time-duration-value'} type="duration" />
-          </Time.Group>
+          <div className={'media-time-group'}>
+            <CoreTimeValue className={'media-time-toggle'} type="current" toggle />
+            <CoreTimeValue className={'media-time-current-value'} type="current" />
+            <span aria-hidden="true" className={'media-time-separator'}>/</span>
+            <CoreTimeValue className={'media-time-duration-value'} type="duration" />
+          </div>
         )}
         {!live && !audio && <ChapterLabel />}
-      </Controls.Group>
+      </CoreControlsGroup>
 
-      <Controls.Group className={'video-controls-group'}>
+      <CoreControlsGroup className={'video-controls-group'}>
         {captions}
         {rate}
         {menu ?? (audio && <VolumePopover />)}
-      </Controls.Group>
-    </Controls.Group>
+      </CoreControlsGroup>
+    </CoreControlsGroup>
   );
 }
 
@@ -71,11 +76,11 @@ export function ControlsContent({
   top,
 }: ControlsSlots & { audio?: boolean; center?: boolean; live?: boolean; menu?: ReactNode; top?: ReactNode } = {}) {
   return (
-    <Controls.Content className={cn('video-controls-content', audio && 'audio-controls-content')}>
-        {top && <Controls.Group className={'video-controls-top'}>{top}</Controls.Group>}
+    <CoreControlsContent className={cn('video-controls-content', audio && 'audio-controls-content')}>
+        {top && <CoreControlsGroup className={'video-controls-top'}>{top}</CoreControlsGroup>}
         {center && (
-          <BufferingIndicator className={'video-controls-buffering'}>
-            <Controls.Group className={'video-controls-center'}>
+          <CoreBufferingIndicator className={'video-controls-buffering'}>
+            <CoreControlsGroup className={'video-controls-center'}>
               {seekBackward}
               <PlayButton
                 className={cn('video-controls-center-button', 'video-controls-center-play')}
@@ -83,8 +88,8 @@ export function ControlsContent({
                 tooltip={false}
               />
               {seekForward}
-            </Controls.Group>
-          </BufferingIndicator>
+            </CoreControlsGroup>
+          </CoreBufferingIndicator>
         )}
         <div
           className={cn(
@@ -104,6 +109,6 @@ export function ControlsContent({
             seekForward={center ? undefined : seekForward}
           />
         </div>
-    </Controls.Content>
+    </CoreControlsContent>
   );
 }
