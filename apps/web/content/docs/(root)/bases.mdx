@@ -5,10 +5,10 @@ description: Pick the primitive layer vidcn skins and media components are built
 
 Every vidcn skin and media component comes in two **bases**. Both read and drive the same [Video.js v10 player store](https://videojs.org/docs/framework/react/reference/components/player) and offer the same options. Choose one base per project.
 
-| Base     | Interaction layer                                                                 | Install name                       | Docs                                              | Source                     |
-| -------- | --------------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------- | -------------------------- |
-| Video.js | Video.js UI components (`TimeSlider`, `VolumeSlider`, `Menu`, …)                  | `@vidcn/<skin>`, `@vidcn/videojs/<name>` | [Components / Video.js](/docs/components/videojs) | `registry/bases/videojs/`  |
-| UI SDK   | [UI SDK](https://ui-sdk.dev) behaviors (`@ui-sdk/react` slider, menu, listbox, …) | `@vidcn/ui-sdk/<name>`             | [Components / UI SDK](/docs/components/ui-sdk)    | `registry/bases/ui-sdk/`   |
+| Base     | Interaction layer                                                                 | Install name                             | Docs                                              | Source                    |
+| -------- | --------------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------- | ------------------------- |
+| Video.js | Video.js UI components (`TimeSlider`, `VolumeSlider`, `Menu`, …)                  | `@vidcn/<skin>`, `@vidcn/videojs/<name>` | [Components / Video.js](/docs/components/videojs) | `registry/bases/videojs/` |
+| UI SDK   | [UI SDK](https://ui-sdk.dev) behaviors (`@ui-sdk/react` slider, menu, listbox, …) | `@vidcn/ui-sdk/<name>`                   | [Components / UI SDK](/docs/components/ui-sdk)    | `registry/bases/ui-sdk/`  |
 
 **Skins** are complete players from the Video.js Skins Design Challenge. The Video.js variants are the original React and HTML skins; the UI SDK variants are React reimplementations that keep each design and rebuild its controls on UI SDK. **Media** components are building blocks for your own player, with the same exports and props in both bases.
 

@@ -399,7 +399,7 @@ const TimeSlider = () => {
 /** Mute key with a hover popover holding the vertical volume fader. */
 const Volume = () => {
   const container = useContainer();
-  const anchor = useRef<HTMLButtonElement>(null);
+  const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null);
   const closeTimer = useRef(0);
   const [open, setOpen] = useState(false);
   const { muted, setMuted, setVolume, volume, volumeAvailability } = useSlate(
@@ -443,7 +443,7 @@ const Volume = () => {
           }
         }}
         pressed={level === 0}
-        ref={anchor}
+        ref={setAnchor}
       >
         <VolumeOffIcon className="media-button-icon media-mute-button-off-icon" />
         <VolumeHighIcon className="media-button-icon media-mute-button-high-icon" />
@@ -453,8 +453,8 @@ const Volume = () => {
           <PopoverContent
             anchor={anchor}
             className="media-popup media-popup-safe-area media-volume-popover-popup"
-            finalFocus={false}
-            initialFocus={false}
+            finalFocus="none"
+            initialFocus="none"
             onPointerEnter={show}
             onPointerLeave={hide}
             side="top"

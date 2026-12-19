@@ -16,7 +16,7 @@ const CLOSE_DELAY = 100;
 
 export function VolumePopover() {
   const container = useContainer();
-  const anchor = useRef<HTMLButtonElement>(null);
+  const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null);
   const timer = useRef(0);
   const [open, setOpen] = useState(false);
   const { muted, setMuted, setVolume, volume, volumeAvailability } = usePlayer((s) => ({
@@ -40,13 +40,13 @@ export function VolumePopover() {
 
   return (
     <div onPointerEnter={() => schedule(true)} onPointerLeave={() => schedule(false)}>
-      <MuteButton onFocus={() => schedule(true)} ref={anchor} />
+      <MuteButton onFocus={() => schedule(true)} ref={setAnchor} />
       <Popover container={container} onOpenChange={setOpen} open={open}>
         <PopoverContent
           anchor={anchor}
           className={cn('media-popup', 'media-popup-safe-area', 'media-volume-popover-popup')}
-          finalFocus={false}
-          initialFocus={false}
+          finalFocus="none"
+          initialFocus="none"
           onPointerEnter={() => schedule(true)}
           onPointerLeave={() => schedule(false)}
           side="top"
