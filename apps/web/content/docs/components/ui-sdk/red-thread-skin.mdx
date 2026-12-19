@@ -5,8 +5,6 @@ description: A React component by Valerio Donfrancesco where the whole player is
 
 <ComponentPreview base="ui-sdk" name="red-thread" />
 
-This is the **UI SDK** variant of the skin: the same canvas drawing, with the controls underneath it built on [UI SDK](https://ui-sdk.dev) behaviors (Slider, Toggle, Button, Dialog) and driven by the Video.js player store. The [Video.js variant](/docs/components/videojs/red-thread-skin) is an HTML component and installs to the same path.
-
 ## Installation
 
 <CodeTabs>
@@ -66,11 +64,7 @@ export function Film() {
 }
 ```
 
-The timeline is the thread: drag it to seek and it rings when released. On pause it folds into the play button, the pull cord in the top corner sets the volume, and the captions and fullscreen icons are drawn from the same string. UI SDK controls lie invisibly under the drawing: the thread is a slider (<kbd>←</kbd> and <kbd>→</kbd> move five seconds, <kbd>Home</kbd> and <kbd>End</kbd> jump to the ends), the cord is a vertical volume slider with a mute toggle on its knob, and play, captions, and fullscreen are a button and toggles. With the player focused, <kbd>Space</kbd> or <kbd>K</kbd> plays, <kbd>M</kbd> mutes, <kbd>C</kbd> toggles captions, <kbd>F</kbd> stretches into fullscreen, <kbd>J</kbd> and <kbd>L</kbd> skip ten seconds, and the number keys jump to that tenth of the film. The animation loop stops when the skin unmounts.
-
 ## Chapters and Captions
-
-Chapters become knots on the thread and their titles show next to the time. Caption lines are written out with a thread drawn under them. A `metadata` track labelled `thumbnails` adds a storyboard preview that hangs from the thread.
 
 ```tsx
 <RedThreadSkin>
@@ -83,8 +77,6 @@ Chapters become knots on the thread and their titles show next to the time. Capt
 ```
 
 ## Thread Color
-
-Pass `accent` to recolor the thread. It sets `--media-accent-color`, which you can also set in CSS together with `--media-border-radius`, `--media-font-family`, and `--media-mono-font-family`.
 
 <ComponentPreview base="ui-sdk" name="red-thread-accent" />
 

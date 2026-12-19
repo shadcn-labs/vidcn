@@ -1,4 +1,4 @@
-import { Hotkey } from '@videojs/react';
+import { CoreHotkey } from '../../../lib/core-behaviors';
 
 import { PlaybackHotkeys } from './playback-hotkeys';
 
@@ -10,9 +10,9 @@ export function VideoHotkeys({ disabled = false }: VideoHotkeysProps = {}) {
   return (
     <>
       <PlaybackHotkeys disabled={disabled} />
-      <Hotkey disabled={disabled} keys="f" action="toggleFullscreen" />
-      <Hotkey disabled={disabled} keys="c" action="toggleSubtitles" />
-      <Hotkey disabled={disabled} keys="i" action="togglePictureInPicture" />
+      <CoreHotkey disabled={disabled} keys="f" action="toggleFullscreen" />
+      <CoreHotkey disabled={disabled} keys="c" action="toggleSubtitles" />
+      <CoreHotkey disabled={disabled} keys="i" action="togglePictureInPicture" />
     </>
   );
 }

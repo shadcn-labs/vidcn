@@ -42,8 +42,6 @@ npm install @videojs/core@10.6.0 @videojs/react@10.6.0 @ui-sdk/react@0.1.0-beta.
 </TabsContent>
 </CodeTabs>
 
-This is the **UI SDK** variant: the seek and volume sliders, Watch/Practice and speed toggle groups, transport buttons, and chapter rail are built on [UI SDK](https://ui-sdk.dev) behaviors and driven by the Video.js player store. The [Video.js variant](/docs/components/videojs/sightline-skin) has the same exports and props and installs to the same path.
-
 ## Usage
 
 ```tsx
@@ -69,8 +67,6 @@ export function Lesson() {
 
 ## Watch Mode
 
-Watch is the default. Use the player's Watch and Practice toggles to switch modes without resetting playback.
-
 <ComponentPreview base="ui-sdk" name="sightline-watch" />
 
 ```tsx
@@ -84,8 +80,6 @@ Watch is the default. Use the player's Watch and Practice toggles to switch mode
 ```
 
 ## Practice Mode
-
-Set `initialMode="practice"` to open with playback speeds and A–B loop controls. Looping requires finite, seekable media. Pass a new `sourceKey` when changing assets.
 
 <ComponentPreview base="ui-sdk" name="sightline-practice" />
 

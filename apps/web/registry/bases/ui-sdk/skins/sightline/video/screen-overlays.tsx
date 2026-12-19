@@ -1,7 +1,8 @@
 "use client";
 
 import { Button } from "@ui-sdk/react/button";
-import { BufferingIndicator } from "@videojs/react";
+
+import { CoreBufferingIndicator } from "../../lib/core-behaviors";
 
 import { useSightline, useSightlineMedia } from "../player";
 import { Icon } from "./icons";
@@ -36,10 +37,10 @@ export const ScreenOverlays = ({ label, looping }: ScreenOverlaysProps) => {
 
   return (
     <>
-      <BufferingIndicator className="sl-loading">
+      <CoreBufferingIndicator className="sl-loading">
         <span className="sl-loader" />
         {label("Loading the moment…")}
-      </BufferingIndicator>
+      </CoreBufferingIndicator>
       {error && (
         <div className="sl-error" role="alert">
           <span className="sl-kicker">SIGHTLINE</span>

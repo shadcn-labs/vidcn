@@ -3,8 +3,6 @@ title: Chapter List
 description: A keyboard-navigable chapter list that marks the active chapter and seeks on selection.
 ---
 
-A panel listing the cues of the media's chapters track, with each chapter's title and start time. The playing chapter is marked with `aria-current`, and selecting a chapter seeks to its start. Arrow keys, Home, and End move between chapters. Without a chapters track it shows an empty state.
-
 <ComponentPreview base="ui-sdk" name="chapter-list" />
 
 ## Installation
@@ -44,11 +42,7 @@ npm install @videojs/react@10.6.0 @ui-sdk/react@0.1.0-beta.25 @ui-sdk/core@0.1.0
 </TabsContent>
 </CodeTabs>
 
-This is the **UI SDK** base, built on [UI SDK](https://ui-sdk.dev) behaviors and driven by the Video.js player store. The [Video.js](/docs/components/videojs/chapter-list) base has the same exports and props and installs to the same path.
-
 ## Usage
-
-Place it inside `VideoPlayer` but outside `Container`. It uses your theme tokens (`bg-card`, `text-muted-foreground`, `bg-accent`).
 
 ```tsx
 "use client";

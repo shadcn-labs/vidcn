@@ -18,13 +18,7 @@ import {
   MenuRadioItem,
   MenuTrigger,
 } from "@ui-sdk/react/menu";
-import {
-  Container,
-  Gesture,
-  Hotkey,
-  StatusAnnouncer,
-  useContainer,
-} from "@videojs/react";
+import { Container, useContainer } from "@videojs/react";
 import { clsx } from "clsx";
 import {
   useCallback,
@@ -35,6 +29,12 @@ import {
   useState,
 } from "react";
 import type { CSSProperties, ReactNode } from "react";
+
+import {
+  CoreGesture,
+  CoreHotkey,
+  CoreStatusAnnouncer,
+} from "../lib/core-behaviors";
 
 import { FieldContext } from "./context";
 import type {
@@ -552,34 +552,34 @@ export const FieldSkin = ({
           </div>
         </div>
 
-        <Hotkey action="togglePaused" keys="Space" />
-        <Hotkey action="togglePaused" keys="k" />
-        <Hotkey action="toggleMuted" keys="m" />
-        <Hotkey action="seekStep" keys="ArrowRight" value={10} />
-        <Hotkey action="seekStep" keys="ArrowLeft" value={-10} />
-        <Hotkey action="seekStep" keys="l" value={10} />
-        <Hotkey action="seekStep" keys="j" value={-10} />
-        <Hotkey action="seekToPercent" keys="0-9" />
-        <Hotkey action="toggleFullscreen" keys="f" />
-        <Hotkey action="toggleSubtitles" keys="c" />
-        <Hotkey action="togglePictureInPicture" keys="p" />
-        <Gesture action="togglePaused" pointer="mouse" region="center" type="tap" />
-        <Gesture action="toggleControls" pointer="touch" type="tap" />
-        <Gesture
+        <CoreHotkey action="togglePaused" keys="Space" />
+        <CoreHotkey action="togglePaused" keys="k" />
+        <CoreHotkey action="toggleMuted" keys="m" />
+        <CoreHotkey action="seekStep" keys="ArrowRight" value={10} />
+        <CoreHotkey action="seekStep" keys="ArrowLeft" value={-10} />
+        <CoreHotkey action="seekStep" keys="l" value={10} />
+        <CoreHotkey action="seekStep" keys="j" value={-10} />
+        <CoreHotkey action="seekToPercent" keys="0-9" />
+        <CoreHotkey action="toggleFullscreen" keys="f" />
+        <CoreHotkey action="toggleSubtitles" keys="c" />
+        <CoreHotkey action="togglePictureInPicture" keys="p" />
+        <CoreGesture action="togglePaused" pointer="mouse" region="center" type="tap" />
+        <CoreGesture action="toggleControls" pointer="touch" type="tap" />
+        <CoreGesture
           action="seekStep"
           pointer="touch"
           region="left"
           type="doubletap"
           value={-10}
         />
-        <Gesture
+        <CoreGesture
           action="seekStep"
           pointer="touch"
           region="right"
           type="doubletap"
           value={10}
         />
-        <StatusAnnouncer className="field-sr" />
+        <CoreStatusAnnouncer className="field-sr" />
         <p aria-live="polite" className="field-sr">
           {message}
         </p>

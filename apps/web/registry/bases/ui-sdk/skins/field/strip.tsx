@@ -18,13 +18,14 @@ import {
   SliderTrack,
 } from "@ui-sdk/react/slider";
 import type { SliderValueChangeDetails } from "@ui-sdk/react/slider";
-import { Thumbnail } from "@videojs/react";
 import { useEffect, useRef, useState } from "react";
 import type {
   CSSProperties,
   KeyboardEvent,
   PointerEvent as ReactPointerEvent,
 } from "react";
+
+import { CoreThumbnail } from "../lib/core-behaviors";
 
 import { formatCounter, formatShort } from "./counter";
 import { useField } from "./player";
@@ -294,7 +295,7 @@ export const Strip = ({
           </div>
           {thumbnails ? (
             <div className="field-scrub-preview">
-              <Thumbnail.Root
+              <CoreThumbnail
                 className="field-scrub-frame"
                 time={hover?.time ?? 0}
               />

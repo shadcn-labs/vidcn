@@ -3,8 +3,6 @@ title: Playback Speed Menu
 description: A playback speed menu that shows the current rate and offers radio choices.
 ---
 
-An in-player menu whose trigger shows the current rate, such as `1×`. The popup lists the rates as radio items; the player's own rates are used unless you pass `rates`, with `[0.5, 0.75, 1, 1.25, 1.5, 2]` as the fallback. The popup renders inside the player container, so it keeps working in fullscreen.
-
 <ComponentPreview base="ui-sdk" name="playback-speed-menu" />
 
 ## Installation
@@ -44,11 +42,7 @@ npm install @videojs/react@10.6.0 @ui-sdk/react@0.1.0-beta.25 lucide-react
 </TabsContent>
 </CodeTabs>
 
-This is the **UI SDK** base, built on [UI SDK](https://ui-sdk.dev) behaviors and driven by the Video.js player store. The [Video.js](/docs/components/videojs/playback-speed-menu) base has the same exports and props and installs to the same path.
-
 ## Usage
-
-Designed to sit over video: it uses light-on-dark styling (`text-white`).
 
 ```tsx
 "use client";

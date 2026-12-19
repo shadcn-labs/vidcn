@@ -1,9 +1,6 @@
 // Adapted for vidcn from Olive Bishop’s FRAME (Apache-2.0). See ATTRIBUTION.txt.
 
-import {
-  StatusIndicator as StatusIndicatorPrimitive,
-  VolumeIndicator as VolumeIndicatorPrimitive,
-} from '@videojs/react';
+import { CoreStatusIndicator, CoreVolumeIndicator } from '../../../lib/core-behaviors';
 import {
   CaptionsOnIcon as CaptionsOnIconPrimitive,
   CaptionsOffIcon as CaptionsOffIconPrimitive,
@@ -38,7 +35,7 @@ export function Indicators({ children }: { children?: ReactNode } = {}) {
 
 function StatusIndicator() {
   return (
-    <StatusIndicatorPrimitive.Root actions={STATUS_ACTIONS} className={cn('media-indicator', 'media-status-indicator')}>
+    <CoreStatusIndicator actions={STATUS_ACTIONS} className={cn('media-indicator', 'media-status-indicator')}>
       <CaptionsOnIconPrimitive
         className={cn('media-status-indicator-icon', 'media-status-indicator-captions-on-icon')}
       />
@@ -53,20 +50,20 @@ function StatusIndicator() {
       />
       <PipEnterIconPrimitive className={cn('media-status-indicator-icon', 'media-status-indicator-pip-enter-icon')} />
       <PipExitIconPrimitive className={cn('media-status-indicator-icon', 'media-status-indicator-pip-exit-icon')} />
-      <StatusIndicatorPrimitive.Value />
-    </StatusIndicatorPrimitive.Root>
+    </CoreStatusIndicator>
   );
 }
 
 function VolumeIndicator() {
   return (
-    <VolumeIndicatorPrimitive.Root className={cn('media-indicator', 'media-volume-indicator')}>
-      <VolumeIndicatorPrimitive.Fill className={'media-volume-indicator-fill'}>
-        <VolumeHighIconPrimitive className={cn('media-volume-indicator-icon', 'media-volume-indicator-high-icon')} />
-        <VolumeLowIconPrimitive className={cn('media-volume-indicator-icon', 'media-volume-indicator-low-icon')} />
-        <VolumeOffIconPrimitive className={cn('media-volume-indicator-icon', 'media-volume-indicator-off-icon')} />
-        <VolumeIndicatorPrimitive.Value className={'media-volume-indicator-value'} />
-      </VolumeIndicatorPrimitive.Fill>
-    </VolumeIndicatorPrimitive.Root>
+    <CoreVolumeIndicator
+      className={cn('media-indicator', 'media-volume-indicator')}
+      fillClassName={'media-volume-indicator-fill'}
+      valueClassName={'media-volume-indicator-value'}
+    >
+      <VolumeHighIconPrimitive className={cn('media-volume-indicator-icon', 'media-volume-indicator-high-icon')} />
+      <VolumeLowIconPrimitive className={cn('media-volume-indicator-icon', 'media-volume-indicator-low-icon')} />
+      <VolumeOffIconPrimitive className={cn('media-volume-indicator-icon', 'media-volume-indicator-off-icon')} />
+    </CoreVolumeIndicator>
   );
 }

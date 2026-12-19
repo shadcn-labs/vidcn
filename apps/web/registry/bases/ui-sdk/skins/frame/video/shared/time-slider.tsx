@@ -4,11 +4,11 @@
 
 import { Slider, SliderControl, SliderThumb, SliderTrack } from '@ui-sdk/react/slider';
 import type { SliderValueChangeDetails } from '@ui-sdk/react/slider';
-import { Thumbnail } from '@videojs/react';
 import { usePlayer } from '@videojs/react/video';
 import { useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 
+import { CoreThumbnail } from '../../../lib/core-behaviors';
 import { cn } from '../../resolve-class-name';
 
 import { attempt, flag } from './button';
@@ -132,7 +132,7 @@ export function TimeSlider({ audio = false }: { audio?: boolean } = {}) {
               className={'media-time-slider-preview'}
               style={{ left: previewX, position: 'absolute', transform: 'translateX(-50%)' }}
             >
-              <Thumbnail.Root className={'media-slider-thumbnail'} time={pointerTime} />
+              <CoreThumbnail className={'media-slider-thumbnail'} time={pointerTime} />
               <div className={cn('media-time-slider-preview-meta', audio && 'media-time-slider-audio-preview-meta')}>
                 <div className={'media-time-slider-preview-label'}>
                   <span className={'media-time-slider-value'}>{formatTime(pointerTime)}</span>

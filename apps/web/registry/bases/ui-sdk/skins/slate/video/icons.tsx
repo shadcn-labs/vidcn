@@ -1,22 +1,5 @@
 import type { ReactNode, SVGProps } from "react";
 
-export {
-  AirPlayEnterIcon,
-  AirPlayExitIcon,
-  CastEnterIcon,
-  CastExitIcon,
-  CheckIcon,
-  ChevronIcon,
-  GearIcon,
-  PipEnterIcon,
-  PipExitIcon,
-  SeekIcon,
-  SpeechIcon,
-  SpeedIcon,
-  SpinnerIcon,
-  SwitchesIcon,
-} from "@videojs/react/icons/scaffold";
-
 type IconProps = SVGProps<SVGSVGElement>;
 
 const STROKE = {
@@ -41,6 +24,67 @@ const Svg = ({
   >
     {children}
   </svg>
+);
+
+export const CheckIcon = (props: IconProps) => (
+  <Svg stroked {...props}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </Svg>
+);
+
+export const ChevronIcon = (props: IconProps) => (
+  <Svg stroked {...props}>
+    <path d="M9 6l6 6-6 6" />
+  </Svg>
+);
+
+export const GearIcon = (props: IconProps) => (
+  <Svg stroked {...props}>
+    <circle cx="12" cy="12" r="3.25" />
+    <path d="M12 3.5v2.25M12 18.25v2.25M3.5 12h2.25M18.25 12h2.25M6 6l1.6 1.6M16.4 16.4L18 18M18 6l-1.6 1.6M7.6 16.4L6 18" />
+  </Svg>
+);
+
+export const PipEnterIcon = (props: IconProps) => (
+  <Svg stroked {...props}>
+    <rect height="15" width="19" x="2.5" y="4.5" />
+    <rect fill="currentColor" height="5" stroke="none" width="7" x="12" y="12" />
+  </Svg>
+);
+
+export const PipExitIcon = (props: IconProps) => (
+  <Svg stroked {...props}>
+    <rect height="15" width="19" x="2.5" y="4.5" />
+    <path d="M14 14l-5-5M9 13V9h4" />
+  </Svg>
+);
+
+export const SeekIcon = (props: IconProps) => (
+  <Svg stroked {...props}>
+    <path d="M5 12a7 7 0 1 0 2.05-4.95" />
+    <path d="M5 4v4.5h4.5" />
+  </Svg>
+);
+
+export const SpeedIcon = (props: IconProps) => (
+  <Svg stroked {...props}>
+    <path d="M4.5 17a8.5 8.5 0 1 1 15 0" />
+    <path d="M12 14l4.5-4.5" />
+  </Svg>
+);
+
+export const SpinnerIcon = (props: IconProps) => (
+  <Svg stroked {...props}>
+    <path d="M12 3.5a8.5 8.5 0 1 1-8.5 8.5" />
+  </Svg>
+);
+
+export const SwitchesIcon = (props: IconProps) => (
+  <Svg stroked {...props}>
+    <path d="M4 8h16M4 16h16" />
+    <circle cx="9" cy="8" fill="currentColor" r="2.25" stroke="none" />
+    <circle cx="15" cy="16" fill="currentColor" r="2.25" stroke="none" />
+  </Svg>
 );
 
 const Speaker = () => (

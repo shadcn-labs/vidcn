@@ -1,5 +1,5 @@
-import { StatusAnnouncer as StatusAnnouncerPrimitive } from '@videojs/react';
+import { CoreStatusAnnouncer } from '../../../lib/core-behaviors';
 
 export function StatusAnnouncer() {
-  return <StatusAnnouncerPrimitive className={'media-status-announcer'} />;
+  return <CoreStatusAnnouncer className={'media-status-announcer'} />;
 }

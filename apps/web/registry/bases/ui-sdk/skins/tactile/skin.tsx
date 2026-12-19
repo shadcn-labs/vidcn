@@ -34,10 +34,12 @@ import {
   TooltipShortcut,
   TooltipTrigger,
 } from "@ui-sdk/react/tooltip";
-import { Container, Hotkey, StatusAnnouncer, useContainer } from "@videojs/react";
+import { Container, useContainer } from "@videojs/react";
 import { clsx } from "clsx";
 import { useRef, useState } from "react";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
+
+import { CoreHotkey, CoreStatusAnnouncer } from "../lib/core-behaviors";
 
 import { attempt, flag, formatRate, formatTime } from "./format";
 import {
@@ -774,16 +776,16 @@ export const TactileSkin = ({
         </div>
         <SettingsMenu corner />
       </div>
-      <Hotkey action="togglePaused" keys="Space" />
-      <Hotkey action="togglePaused" keys="k" />
-      <Hotkey action="toggleMuted" keys="m" />
-      <Hotkey action="toggleFullscreen" keys="f" />
-      <Hotkey action="toggleSubtitles" keys="c" />
-      <Hotkey action="seekStep" keys="ArrowLeft" value={-5} />
-      <Hotkey action="seekStep" keys="ArrowRight" value={5} />
-      <Hotkey action="volumeStep" keys="ArrowUp" value={0.05} />
-      <Hotkey action="volumeStep" keys="ArrowDown" value={-0.05} />
-      <StatusAnnouncer className="tactile-sr-only" />
+      <CoreHotkey action="togglePaused" keys="Space" />
+      <CoreHotkey action="togglePaused" keys="k" />
+      <CoreHotkey action="toggleMuted" keys="m" />
+      <CoreHotkey action="toggleFullscreen" keys="f" />
+      <CoreHotkey action="toggleSubtitles" keys="c" />
+      <CoreHotkey action="seekStep" keys="ArrowLeft" value={-5} />
+      <CoreHotkey action="seekStep" keys="ArrowRight" value={5} />
+      <CoreHotkey action="volumeStep" keys="ArrowUp" value={0.05} />
+      <CoreHotkey action="volumeStep" keys="ArrowDown" value={-0.05} />
+      <CoreStatusAnnouncer className="tactile-sr-only" />
     </Container>
   );
 };

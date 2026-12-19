@@ -5,8 +5,8 @@
 
 import './styles/video/frame.css';
 import './video/skin.css';
-import { Container as ContainerPrimitive, Poster as PosterPrimitive } from '@videojs/react';
-import type { ReactNode } from 'react';
+import { Container as ContainerPrimitive } from '@videojs/react';
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
 import { cn } from './resolve-class-name';
 
@@ -22,7 +22,7 @@ import { Poster } from './video/shared/video-feedback';
 
 export interface FrameSkinProps extends Omit<ContainerPrimitive.Props, 'children'> {
   children?: ReactNode;
-  renderPoster?: PosterPrimitive.ImageProps['render'];
+  renderPoster?: (props: ComponentPropsWithoutRef<'img'>) => ReactNode;
 }
 
 export function FrameSkin({ children, className, renderPoster, ...props }: FrameSkinProps = {}) {

@@ -1,4 +1,4 @@
-import { Controls } from '@videojs/react';
+import { CoreControlsRoot } from '../../lib/core-behaviors';
 
 import { SettingsMenu } from './shared/settings-menu';
 import { VideoControlsContent } from './shared/video-controls';
@@ -6,8 +6,8 @@ import { VideoControlsContent } from './shared/video-controls';
 /** One control bar along the bottom; no centre overlay. Tapping the picture still toggles playback (see gestures). */
 export function VideoControls() {
   return (
-    <Controls.Root>
+    <CoreControlsRoot>
       <VideoControlsContent menu={<SettingsMenu />} />
-    </Controls.Root>
+    </CoreControlsRoot>
   );
 }
