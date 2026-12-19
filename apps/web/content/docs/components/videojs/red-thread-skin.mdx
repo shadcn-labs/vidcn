@@ -60,11 +60,7 @@ const dispose = mountRedThreadPlayer(host, {
 // Call dispose() before removing the host.
 ```
 
-The timeline is the thread: drag it to seek and it rings when released. On pause it folds into the play button, the pull cord in the top corner sets the volume, and the captions and fullscreen icons are drawn from the same string. The real Video.js controls stay underneath for keyboard and screen reader users.
-
 ## Chapters and Captions
-
-Chapters become knots on the thread and their titles show next to the time. Caption lines are written out with a thread drawn under them. A `metadata` track labelled `thumbnails` adds a storyboard preview that hangs from the thread.
 
 ```ts
 const dispose = mountRedThreadPlayer(host, {
@@ -83,8 +79,6 @@ const dispose = mountRedThreadPlayer(host, {
 ```
 
 ## Thread Color
-
-Pass `accent` to recolor the thread. It sets `--media-accent-color`, which you can also set in CSS together with `--media-border-radius`, `--media-font-family`, and `--media-mono-font-family`.
 
 <ComponentPreview name="red-thread-accent" />
 

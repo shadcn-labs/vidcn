@@ -62,10 +62,6 @@ const dispose = mountPlatePlayer(host, {
 // Call dispose() before removing the host.
 ```
 
-Each chapter cue becomes an entry in the index and a numbered mark on the ruler. The index hides when the media has fewer than two chapters.
-
-Plate speaks English, German, French, Spanish, Romanian, Russian, and Arabic, right to left included. It follows the page's `lang`; pass `locale` to pick one.
-
 ```ts
 const dispose = mountPlatePlayer(host, {
   src: "/film.mp4",
@@ -74,11 +70,7 @@ const dispose = mountPlatePlayer(host, {
 });
 ```
 
-The skin uses Newsreader and JetBrains Mono when the page serves them and falls back to Georgia and `ui-monospace` otherwise. Set `--plate-font-serif` and `--plate-font-mono` on the player or an ancestor to use your own fonts.
-
 ## Night
-
-Night is the default theme: a dark plate with a teal accent and a red playhead.
 
 <ComponentPreview name="plate-night" />
 
@@ -92,8 +84,6 @@ const dispose = mountPlatePlayer(host, {
 
 ## Blueprint
 
-White drafting paper with a fine grid, blue ink, and a red playhead.
-
 <ComponentPreview name="plate-blueprint" />
 
 ```ts
@@ -106,8 +96,6 @@ const dispose = mountPlatePlayer(host, {
 
 ## Signal
 
-The night plate with an amber accent and a blue playhead.
-
 <ComponentPreview name="plate-signal" />
 
 ```ts
@@ -119,8 +107,6 @@ const dispose = mountPlatePlayer(host, {
 ```
 
 ## Auto
-
-Auto follows the system color scheme: night when dark, blueprint when light.
 
 <ComponentPreview name="plate-auto" />
 
