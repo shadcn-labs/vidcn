@@ -72,6 +72,11 @@ import type {
   HotkeyOptions,
 } from "@videojs/core/dom";
 import { translateText } from "@videojs/core/i18n";
+import {
+  durationSuffixText,
+  elapsedSuffixText,
+  remainingSuffixText,
+} from "@videojs/core/i18n/text/time";
 import { useContainer, usePlayer } from "@videojs/react";
 import { useLocale, useTranslator } from "@videojs/react/i18n";
 import {
@@ -263,6 +268,24 @@ export function CoreControlsGroup(props: ComponentPropsWithoutRef<"div">) {
   );
 }
 
+function formatDurationPhrase(seconds: number): string {
+  const total = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const secs = total % 60;
+  const parts: string[] = [];
+  if (hours > 0) {
+    parts.push(`${hours} ${hours === 1 ? "hour" : "hours"}`);
+  }
+  if (minutes > 0) {
+    parts.push(`${minutes} ${minutes === 1 ? "minute" : "minutes"}`);
+  }
+  if (secs > 0 || parts.length === 0) {
+    parts.push(`${secs} ${secs === 1 ? "second" : "seconds"}`);
+  }
+  return parts.join(", ");
+}
+
 export interface CoreTimeValueProps
   extends Omit<ComponentPropsWithoutRef<"time">, "children"> {
   label?: string;
@@ -298,6 +321,19 @@ export function CoreTimeValue({
   core.setFormatLocale(locale);
   const state = core.getState();
   const attrs = core.getAttrs(state, defaultType);
+  const labelParams = core.getLabelParams(state);
+  const suffixText = {
+    current: elapsedSuffixText,
+    duration: durationSuffixText,
+    remaining: remainingSuffixText,
+  }[state.type];
+  const resolvedLabelParams = labelParams
+    ? {
+        duration: translateText(suffixText, translator, {
+          duration: formatDurationPhrase(Math.abs(state.seconds)),
+        }),
+      }
+    : undefined;
 
   const toggleType = () => {
     setActiveType((current) => {
@@ -323,7 +359,7 @@ export function CoreTimeValue({
         ariaDescription ? translateText(ariaDescription, translator) : undefined
       }
       aria-disabled={ariaDisabled === "true" ? true : undefined}
-      aria-label={translateText(ariaLabel, translator)}
+      aria-label={translateText(ariaLabel, translator, resolvedLabelParams)}
       dateTime={toggle || state.unavailable ? undefined : state.datetime}
       {...(toggle
         ? {
