@@ -1,0 +1,109 @@
+---
+title: Slate
+description: A film-set clapperboard HTML component by Ammar Yasir with clapping sticks, camera timecode, and a board that works as the remote.
+---
+
+<ComponentPreview name="slate" />
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vidcn/slate
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @videojs/html@10.6.0
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<RegistrySource name="slate" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```ts
+import { mountSlatePlayer } from "@/components/vidcn/slate/slate-player";
+```
+
+```ts
+const host = document.createElement("div");
+document.body.append(host);
+
+const dispose = mountSlatePlayer(host, {
+  src: "/film.mp4",
+  poster: "/film.jpg",
+  title: "Practice film",
+  tracks: [{ kind: "chapters", src: "/chapters.vtt", default: true }],
+});
+
+// Call dispose() before removing the host.
+```
+
+The opening slate chalks the `title` and claps when playback starts. Click the sticks to roll or cut, the TAKE counter goes up on every restart, and a closing slate reads “That’s a wrap!” at the end.
+
+Slate loads Archivo, JetBrains Mono, and Permanent Marker from Google Fonts when a player mounts. Pass `fonts: false` to skip the request; the skin falls back to system fonts.
+
+## Scenes
+
+A `chapters` track splits the film-strip timeline into shots and drives the SCENE cell. Click it to cut to the next scene, Shift-click for the previous one, or use the arrow keys while it has focus.
+
+```ts
+const dispose = mountSlatePlayer(host, {
+  src: "/film.mp4",
+  tracks: [{ kind: "chapters", src: "/chapters.vtt", default: true }],
+});
+```
+
+## Without Chapters
+
+Without a chapters track the SCENE cell hides and the timeline is one continuous strip.
+
+<ComponentPreview name="slate-no-chapters" />
+
+```ts
+const dispose = mountSlatePlayer(host, { src: "/film.mp4" });
+```
+
+## Accent
+
+Production yellow marks progress and focus. Pass `accent` to restyle it, or set `--media-accent-color` in CSS.
+
+<ComponentPreview name="slate-accent" />
+
+```ts
+const dispose = mountSlatePlayer(host, {
+  src: "/film.mp4",
+  accent: "#9be15d",
+});
+```
+
+## Credits
+
+Created by **Ammar Yasir**.
+
+- [Source](https://github.com/Admin-Simboz/slate-videojs-skin)
+- [Demo](https://slate-nine-hazel.vercel.app)
+- [Challenge entry](https://contra.com/community/B3FyAKn1-slate-an-accessible-film-set-inspired-videojs-player)

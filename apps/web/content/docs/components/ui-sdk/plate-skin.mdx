@@ -1,0 +1,125 @@
+---
+title: Plate
+description: Alexandru Trofaniuc’s technical-plate skin with a UI SDK chapter index, ruler timeline, themes, and seven languages.
+---
+
+<ComponentPreview base="ui-sdk" name="plate" />
+
+This is the **UI SDK** variant: the same design rebuilt as React components whose controls use [UI SDK](https://ui-sdk.dev) behaviors and drive the Video.js player store. See the [Video.js variant](/docs/components/videojs/plate-skin) for the original skin.
+
+Set `locale` to `en`, `de`, `fr`, `es`, `ro`, `ru`, or `ar`; without it the labels follow the nearest `lang` attribute. Fonts are not bundled: set `--plate-font-serif` and `--plate-font-mono` to use your own.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vidcn/ui-sdk/plate
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @videojs/react@10.6.0 @videojs/core@10.6.0 @ui-sdk/react@0.1.0-beta.25 @ui-sdk/core@0.1.0-beta.25
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<RegistrySource name="ui-sdk/plate" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client";
+
+import { Video } from "@videojs/react/video";
+import { PlatePlayer, PlateSkin } from "@/components/vidcn/plate";
+```
+
+```tsx
+export function Film() {
+  return (
+    <PlatePlayer>
+      <PlateSkin theme="blueprint">
+        <Video src="/film.mp4" playsInline>
+          <track default kind="chapters" src="/chapters.vtt" />
+        </Video>
+      </PlateSkin>
+    </PlatePlayer>
+  );
+}
+```
+
+## Night
+
+<ComponentPreview base="ui-sdk" name="plate-night" />
+
+```tsx
+<PlatePlayer>
+  <PlateSkin theme="night">
+    <Video src="/film.mp4" playsInline />
+  </PlateSkin>
+</PlatePlayer>
+```
+
+## Blueprint
+
+<ComponentPreview base="ui-sdk" name="plate-blueprint" />
+
+```tsx
+<PlatePlayer>
+  <PlateSkin theme="blueprint">
+    <Video src="/film.mp4" playsInline />
+  </PlateSkin>
+</PlatePlayer>
+```
+
+## Signal
+
+<ComponentPreview base="ui-sdk" name="plate-signal" />
+
+```tsx
+<PlatePlayer>
+  <PlateSkin theme="signal">
+    <Video src="/film.mp4" playsInline />
+  </PlateSkin>
+</PlatePlayer>
+```
+
+## Auto
+
+<ComponentPreview base="ui-sdk" name="plate-auto" />
+
+```tsx
+<PlatePlayer>
+  <PlateSkin theme="auto">
+    <Video src="/film.mp4" playsInline />
+  </PlateSkin>
+</PlatePlayer>
+```
+
+## Credits
+
+Created by **Alexandru Trofaniuc**.
+
+- [Source](https://github.com/alexandru-quickflow/videojs-skin-plate)
+- [Demo](https://plate.quickflow.dev)

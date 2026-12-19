@@ -1,0 +1,80 @@
+---
+title: Seek Bar
+description: A seek bar with current time, buffered and played fill, a draggable thumb, and duration.
+---
+
+An in-player control for scrubbing through on-demand media. It shows the current time and duration on either side of a slider whose track draws the buffered range and the played fill. Arrow keys seek by 5 seconds, Page Up and Page Down by 10, and Home and End jump to the start and end. Live streams and media without a known duration render it disabled.
+
+<ComponentPreview base="videojs" name="seek-bar" />
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vidcn/videojs/seek-bar
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @videojs/react@10.6.0
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<RegistrySource name="videojs/seek-bar" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+This is the **Video.js** base, built on Video.js React UI components. The [UI SDK](/docs/components/ui-sdk/seek-bar) base has the same exports and props and installs to the same path.
+
+## Usage
+
+Designed to sit over video: it uses light-on-dark styling (`text-white`).
+
+```tsx
+"use client";
+
+import { Container } from "@videojs/react";
+import { Video, VideoPlayer } from "@videojs/react/video";
+
+import { SeekBar } from "@/components/vidcn/ui/seek-bar";
+```
+
+```tsx
+<VideoPlayer>
+  <Container className="relative">
+    <Video src="/film.mp4" playsInline />
+    <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 p-3">
+      <SeekBar />
+    </div>
+  </Container>
+</VideoPlayer>
+```
+
+## API
+
+### SeekBar
+
+| Prop        | Type                    | Default | Description                    |
+| ----------- | ----------------------- | ------- | ------------------------------ |
+| `className` | `string`                | —       | Classes for the root element.  |
+| `...props`  | `ComponentProps<"div">` | —       | Forwarded to the root element. |

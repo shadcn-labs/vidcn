@@ -1,0 +1,2686 @@
+/*
+ * Plate: a Video.js skin drawn like the diagram plates on quickflow.dev.
+ * A hairline plate holds the video, a chapter index that is also navigation, a ruler for a timeline and a
+ * caption line of controls. Controls never sit over the picture, so they read the same on any footage.
+ */
+
+/* vidcn: the i18n provider and player elements only provide state; the skin inside them is the box that gets sized. */
+@layer components {
+  .plate-i18n,
+  .plate-player {
+    display: contents;
+  }
+}
+
+@layer base.theme {
+  /*
+   * Public properties. Set any of them on the player or on an ancestor:
+   *   --plate-accent      where you are: the play key, the playing chapter, the status dot
+   *   --plate-on-accent   text on the accent (the play key)
+   *   --plate-playhead    the moving playhead and the played bar
+   *   --plate-ink         behind the plate in fullscreen
+   *   --plate-surface     the plate
+   *   --plate-raised      raised parts (the More panel, the error dialog)
+   *   --plate-print       text and every hairline, mixed down from it
+   *   --plate-font-serif  timecode and chapter titles
+   *   --plate-font-mono   labels and keys
+   *   --plate-radius, --plate-radius-sm
+   *   --plate-number      the plate's number in the head, a string: "02"
+   *   --plate-word-ready, -playing, -paused, -loading, -ended, -error: the status words
+   * Or pick a theme with data-plate-theme="night | blueprint | signal | auto" on the player
+   * or an ancestor. The nearest theme wins, and your properties win over any theme.
+   */
+  .media-skin.pl {
+    /* Each value: your property first, then the nearest theme's, then night. */
+    --pl-ink: var(--plate-ink, var(--pl-t-ink, #04080b));
+    --pl-surface: var(--plate-surface, var(--pl-t-surface, #0c1013));
+    --pl-raised: var(--plate-raised, var(--pl-t-raised, #151a1c));
+    --pl-paper: var(--plate-print, var(--pl-t-print, #e9f2f0));
+    --pl-mute: color-mix(in srgb, var(--pl-paper) var(--pl-t-mute, 70%), transparent);
+    --pl-faint: color-mix(in srgb, var(--pl-paper) var(--pl-t-faint, 56%), transparent);
+    --pl-line: color-mix(in srgb, var(--pl-paper) var(--pl-t-line, 10%), transparent);
+    --pl-line-strong: color-mix(in srgb, var(--pl-paper) var(--pl-t-line-strong, 22%), transparent);
+    --pl-line-soft: color-mix(in srgb, var(--pl-paper) 6%, transparent);
+    /* Slider tracks: at least 3:1 against the surface (WCAG 1.4.11). */
+    --pl-track: color-mix(in srgb, var(--pl-paper) var(--pl-t-track, 40%), transparent);
+    /* Brighter than the track, quieter than the played bar. */
+    --pl-track-buffer: color-mix(in srgb, var(--pl-paper) var(--pl-t-buffer, 50%), transparent);
+
+    /* Two saturated colours: the accent is where you are, the playhead is time moving. */
+    --pl-teal: var(--plate-accent, var(--pl-t-accent, #2bd4bd));
+    --pl-hot: var(--plate-playhead, var(--pl-t-playhead, #ff5f45));
+    --pl-on-teal: var(--plate-on-accent, var(--pl-t-on-accent, #04171a));
+    /* Hover lifts the accent toward the print's opposite: lighter on night, darker on paper. */
+    --pl-teal-hover: color-mix(in srgb, var(--pl-teal), var(--pl-t-lift, white) 25%);
+
+    --pl-serif: var(--plate-font-serif, "Newsreader", Georgia, "Times New Roman", serif);
+    --pl-mono: var(--plate-font-mono, "JetBrains Mono", ui-monospace, "SF Mono", monospace);
+    --pl-label-weight: var(--pl-t-label-weight, 400);
+    --pl-serif-weight: var(--pl-t-serif-weight, 300);
+
+    --pl-radius: var(--plate-radius, 16px);
+    --pl-radius-sm: var(--plate-radius-sm, 10px);
+    --pl-pad: clamp(12px, 2.4cqi, 24px);
+    --pl-gap: clamp(10px, 1.8cqi, 18px);
+    --pl-bezel: clamp(10px, 1.6cqi, 16px);
+    --pl-index-w: clamp(190px, 27cqi, 290px);
+    --pl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --pl-grain: var(--pl-t-grain, 0.18);
+    /* A drafting grid in the accent, off on night (0%). */
+    --pl-grid-ink: color-mix(in srgb, var(--pl-teal) var(--pl-t-grid, 0%), transparent);
+    --pl-grid:
+      linear-gradient(var(--pl-grid-ink) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, var(--pl-grid-ink) 1px, transparent 1px) 0 0 / 24px 24px;
+
+    --media-font-family: var(--pl-mono);
+    --media-accent-color: var(--pl-teal);
+    color-scheme: var(--pl-t-scheme, dark);
+  }
+
+  /*
+   * Themes set private --pl-t-* values on the element that carries data-plate-theme. Custom
+   * properties inherit, so the nearest theme wins, and every theme sets the full list so it
+   * replaces an outer one completely. Your --plate-* properties beat any theme.
+   */
+  [data-plate-theme="night"],
+  [data-plate-theme="signal"],
+  [data-plate-theme="auto"] {
+    --pl-t-ink: #04080b;
+    --pl-t-surface: #0c1013;
+    --pl-t-raised: #151a1c;
+    --pl-t-print: #e9f2f0;
+    --pl-t-accent: #2bd4bd;
+    --pl-t-on-accent: #04171a;
+    --pl-t-playhead: #ff5f45;
+    --pl-t-lift: white;
+    --pl-t-mute: 70%;
+    --pl-t-faint: 56%;
+    --pl-t-line: 10%;
+    --pl-t-line-strong: 22%;
+    --pl-t-track: 40%;
+    --pl-t-buffer: 50%;
+    --pl-t-mute-more: 90%;
+    --pl-t-faint-more: 80%;
+    --pl-t-label-weight: 400;
+    --pl-t-serif-weight: 300;
+    --pl-t-grain: 0.18;
+    --pl-t-grid: 0%;
+    --pl-t-scheme: dark;
+  }
+
+  /* Signal: the night plate with an amber accent and a blue playhead. */
+  [data-plate-theme="signal"] {
+    --pl-t-accent: #ffb020;
+    --pl-t-on-accent: #1d1300;
+    --pl-t-playhead: #4aa8ff;
+  }
+
+  /* Blueprint: white drafting paper, a fine grid, blue ink, a red playhead.
+     Auto uses the same values in a light system theme. */
+  [data-plate-theme="blueprint"] {
+    --pl-t-ink: #e9eef5;
+    --pl-t-surface: #f8fafc;
+    --pl-t-raised: #ffffff;
+    --pl-t-print: #0c2d55;
+    --pl-t-accent: #1d57b8;
+    --pl-t-on-accent: #ffffff;
+    --pl-t-playhead: #c7342a;
+    --pl-t-lift: black;
+    /* On a light ground the same mixes read weaker: raise them back to AA. */
+    --pl-t-mute: 92%;
+    --pl-t-faint: 85%;
+    --pl-t-line: 14%;
+    --pl-t-line-strong: 30%;
+    --pl-t-track: 52%;
+    --pl-t-buffer: 64%;
+    --pl-t-mute-more: 100%;
+    --pl-t-faint-more: 96%;
+    /* Dark print on white reads thinner than light print on dark: one weight up. */
+    --pl-t-label-weight: 500;
+    --pl-t-serif-weight: 400;
+    --pl-t-grain: 0;
+    --pl-t-grid: 4%;
+    --pl-t-scheme: light;
+  }
+
+  @media (prefers-color-scheme: light) {
+    /* Keep in step with blueprint above. */
+    [data-plate-theme="auto"] {
+      --pl-t-ink: #e9eef5;
+      --pl-t-surface: #f8fafc;
+      --pl-t-raised: #ffffff;
+      --pl-t-print: #0c2d55;
+      --pl-t-accent: #1d57b8;
+      --pl-t-on-accent: #ffffff;
+      --pl-t-playhead: #c7342a;
+      --pl-t-lift: black;
+      --pl-t-mute: 92%;
+      --pl-t-faint: 85%;
+      --pl-t-line: 14%;
+      --pl-t-line-strong: 30%;
+      --pl-t-track: 52%;
+      --pl-t-buffer: 64%;
+      --pl-t-mute-more: 100%;
+      --pl-t-faint-more: 96%;
+      --pl-t-label-weight: 500;
+      --pl-t-serif-weight: 400;
+      --pl-t-grain: 0;
+      --pl-t-grid: 4%;
+      --pl-t-scheme: light;
+    }
+  }
+}
+
+@layer base.preferences {
+  /* Higher contrast raises each theme's own mix, so a light theme never gets weaker. */
+  @media (prefers-contrast: more) {
+    .media-skin.pl {
+      --pl-mute: color-mix(in srgb, var(--pl-paper) var(--pl-t-mute-more, 90%), transparent);
+      --pl-faint: color-mix(in srgb, var(--pl-paper) var(--pl-t-faint-more, 80%), transparent);
+      --pl-line: color-mix(in srgb, var(--pl-paper) 35%, transparent);
+      --pl-line-strong: color-mix(in srgb, var(--pl-paper) 55%, transparent);
+    }
+  }
+}
+
+@layer components {
+  @scope (.media-skin.pl) {
+    /* ------------------------------------------------------------------ Container and plate */
+
+    /* Any container ratio works: the plate keeps its own height and sits centred. */
+    :scope {
+      container: pl / inline-size;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: center;
+      width: 100%;
+      min-width: 0;
+      font-family: var(--pl-mono);
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--pl-paper);
+      background: transparent;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pl-plate {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--pl-gap);
+      padding: var(--pl-pad);
+      border: 1px solid var(--pl-line-strong);
+      border-radius: var(--pl-radius);
+      background:
+        radial-gradient(60% 50% at 12% 0%, color-mix(in srgb, var(--pl-teal) 7%, transparent), transparent 70%),
+        radial-gradient(40% 40% at 92% 8%, color-mix(in srgb, var(--pl-hot) 5%, transparent), transparent 70%),
+        var(--pl-grid),
+        var(--pl-surface);
+      isolation: isolate;
+    }
+
+    /* The grain the site lays over its flat areas, so the plate is the same material. */
+    .pl-plate::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: var(--pl-grain);
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    :scope:focus-visible .pl-plate {
+      outline: 2px solid var(--pl-teal);
+      outline-offset: 3px;
+    }
+
+    .pl-label,
+    .pl-head {
+      font-family: var(--pl-mono);
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--pl-faint);
+    }
+
+    /* ------------------------------------------------------------------ Head */
+
+    .pl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+      padding-bottom: calc(var(--pl-gap) * 0.75);
+      border-bottom: 1px solid var(--pl-line);
+    }
+
+    .pl-tag {
+      overflow: hidden;
+      min-width: 0;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--pl-mute);
+    }
+
+    .pl-dot {
+      margin-inline: 4px;
+      color: var(--pl-faint);
+    }
+
+    .pl-media-title:not([data-visible]) {
+      display: inline;
+    }
+
+    .pl-status {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      /* With the letter spacing after "Status", the dot sits as far from both words. */
+      gap: 5px;
+    }
+
+    .pl-status-word {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--pl-mute);
+    }
+
+    .pl-status-word::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pl-line-strong);
+      /* Centred on the capitals rather than on the line box, which includes room for descenders. */
+      translate: 0 -0.07em;
+    }
+
+    .pl-status-word::after {
+      content: var(--plate-word-ready, var(--pl-w-ready));
+    }
+
+    :scope:has(.pl-btn-play[data-started]:not([data-paused])) .pl-status-word {
+      color: var(--pl-teal);
+    }
+
+    :scope:has(.pl-btn-play[data-started]:not([data-paused])) .pl-status-word::before {
+      background: var(--pl-teal);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--pl-teal) 60%, transparent);
+    }
+
+    :scope:is([data-failed], :has(.pl-dialog.pl-dialog[data-open])) .pl-status-word {
+      color: var(--pl-hot);
+    }
+
+    :scope:is([data-failed], :has(.pl-dialog.pl-dialog[data-open])) .pl-status-word::before {
+      background: var(--pl-hot);
+    }
+
+    /* Status words, per language. Every state selector below has the same specificity: later states win. */
+    :scope {
+      --pl-w-ready: "Ready";
+      --pl-w-playing: "Playing";
+      --pl-w-paused: "Paused";
+      --pl-w-loading: "Loading";
+      --pl-w-ended: "Ended";
+      --pl-w-error: "Error";
+      --pl-w-detail: "Detail";
+      --pl-w-vol: "VOL";
+    }
+
+    :scope:lang(de) {
+      --pl-w-ready: "Bereit";
+      --pl-w-playing: "Läuft";
+      --pl-w-paused: "Pause";
+      --pl-w-loading: "Lädt";
+      --pl-w-ended: "Ende";
+      --pl-w-error: "Fehler";
+      --pl-w-detail: "Detail";
+      --pl-w-vol: "LAUTST.";
+    }
+
+    :scope:lang(fr) {
+      --pl-w-ready: "Prêt";
+      --pl-w-playing: "Lecture";
+      --pl-w-paused: "Pause";
+      --pl-w-loading: "Chargement";
+      --pl-w-ended: "Terminé";
+      --pl-w-error: "Erreur";
+      --pl-w-detail: "Détail";
+      --pl-w-vol: "VOL";
+    }
+
+    :scope:lang(es) {
+      --pl-w-ready: "Listo";
+      --pl-w-playing: "Reproduciendo";
+      --pl-w-paused: "Pausa";
+      --pl-w-loading: "Cargando";
+      --pl-w-ended: "Fin";
+      --pl-w-error: "Error";
+      --pl-w-detail: "Detalle";
+      --pl-w-vol: "VOL";
+    }
+
+    :scope:lang(ro) {
+      --pl-w-ready: "Pregătit";
+      --pl-w-playing: "Rulează";
+      --pl-w-paused: "Pauză";
+      --pl-w-loading: "Se încarcă";
+      --pl-w-ended: "Gata";
+      --pl-w-error: "Eroare";
+      --pl-w-detail: "Detaliu";
+      --pl-w-vol: "VOL";
+    }
+
+    :scope:lang(ru) {
+      --pl-w-ready: "Готов";
+      --pl-w-playing: "Идёт";
+      --pl-w-paused: "Пауза";
+      --pl-w-loading: "Загрузка";
+      --pl-w-ended: "Конец";
+      --pl-w-error: "Ошибка";
+      --pl-w-detail: "Деталь";
+      --pl-w-vol: "ГРОМК.";
+    }
+
+    :scope:lang(ar) {
+      --pl-w-ready: "جاهز";
+      --pl-w-playing: "يعمل";
+      --pl-w-paused: "متوقف";
+      --pl-w-loading: "تحميل";
+      --pl-w-ended: "انتهى";
+      --pl-w-error: "خطأ";
+      --pl-w-detail: "تفصيل";
+      --pl-w-vol: "الصوت";
+    }
+
+    :scope:has(.pl-btn-play[data-started]:not([data-paused])) .pl-status-word::after {
+      content: var(--plate-word-playing, var(--pl-w-playing));
+    }
+
+    :scope:has(.pl-btn-play[data-started][data-paused]) .pl-status-word::after {
+      content: var(--plate-word-paused, var(--pl-w-paused));
+    }
+
+    :scope:has(.pl-stage .pl-buffering[data-visible]) .pl-status-word::after {
+      content: var(--plate-word-loading, var(--pl-w-loading));
+    }
+
+    :scope:has(.pl-btn-play[data-started][data-ended]) .pl-status-word::after {
+      content: var(--plate-word-ended, var(--pl-w-ended));
+    }
+
+    :scope:is([data-failed], :has(.pl-dialog.pl-dialog[data-open])) .pl-status-word::after {
+      content: var(--plate-word-error, var(--pl-w-error));
+    }
+
+    /* ------------------------------------------------------------------ Body: stage and index */
+
+    .pl-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--pl-gap);
+      min-width: 0;
+    }
+
+    @container pl (width >= 760px) {
+      .pl-body {
+        grid-template-columns: minmax(0, 1fr) var(--pl-index-w);
+        gap: 0;
+      }
+
+      .pl-body:has(.pl-chapters[hidden]) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* The stage: the picture plus registration marks in its margin, like a drawing ready for print. */
+    .pl-stage {
+      position: relative;
+      min-width: 0;
+      padding: var(--pl-bezel);
+      isolation: isolate;
+    }
+
+    .pl-stage::before {
+      content: "";
+      display: block;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--pl-radius-sm);
+      background: #000;
+    }
+
+    /* The media element (first child) fills the picture area. Custom media such as <mux-video> render with
+       display: contents, so give them a box here. */
+    .pl-stage > :first-child:not(.pl-poster) {
+      position: absolute !important;
+      inset: var(--pl-bezel);
+      z-index: 0;
+      display: block !important;
+      width: auto !important;
+      height: auto !important;
+      overflow: hidden;
+      border-radius: var(--pl-radius-sm);
+    }
+
+    /* vidcn: a native <video> is a replaced element, so auto sizing keeps its intrinsic box; fill the picture area. */
+    .pl-stage > video:first-child:not(.pl-poster) {
+      width: calc(100% - var(--pl-bezel) * 2) !important;
+      height: calc(100% - var(--pl-bezel) * 2) !important;
+    }
+
+    .pl-poster {
+      position: absolute;
+      inset: var(--pl-bezel);
+      z-index: 1;
+      overflow: hidden;
+      border-radius: var(--pl-radius-sm);
+      background: #000;
+    }
+
+    .pl-poster:not([data-visible]) {
+      display: none;
+    }
+
+    .pl-poster > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: var(--media-object-fit, contain);
+    }
+
+    .pl-mark {
+      position: absolute;
+      z-index: 2;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+      border-color: var(--pl-line-strong);
+      border-style: solid;
+      border-width: 0;
+    }
+
+    .pl-mark-tl {
+      top: 2px;
+      left: 2px;
+      border-top-width: 1px;
+      border-left-width: 1px;
+    }
+
+    .pl-mark-tr {
+      top: 2px;
+      right: 2px;
+      border-top-width: 1px;
+      border-right-width: 1px;
+    }
+
+    .pl-mark-bl {
+      bottom: 2px;
+      left: 2px;
+      border-bottom-width: 1px;
+      border-left-width: 1px;
+    }
+
+    .pl-mark-br {
+      right: 2px;
+      bottom: 2px;
+      border-right-width: 1px;
+      border-bottom-width: 1px;
+    }
+
+    /* Centre ticks on each edge, the other half of a registration mark. */
+    .pl-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(var(--pl-line-strong), var(--pl-line-strong)) 50% 0 / 1px 8px no-repeat,
+        linear-gradient(var(--pl-line-strong), var(--pl-line-strong)) 50% 100% / 1px 8px no-repeat,
+        linear-gradient(var(--pl-line-strong), var(--pl-line-strong)) 0 50% / 8px 1px no-repeat,
+        linear-gradient(var(--pl-line-strong), var(--pl-line-strong)) 100% 50% / 8px 1px no-repeat;
+    }
+
+    /* Buffering: a teal arc, nothing over the picture otherwise. */
+    .pl-buffering {
+      position: absolute;
+      inset: var(--pl-bezel);
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      border-radius: var(--pl-radius-sm);
+      background: color-mix(in srgb, var(--pl-ink) 40%, transparent);
+    }
+
+    /* A source that failed isn't loading anything: no arc until Play tries it again. */
+    .pl-buffering:not([data-visible]),
+    :scope[data-failed] .pl-buffering {
+      display: none;
+    }
+
+    .pl-spinner {
+      width: clamp(32px, 6cqi, 48px);
+      aspect-ratio: 1;
+      border: 1.5px solid var(--pl-line-strong);
+      border-top-color: var(--pl-teal);
+      border-radius: 50%;
+      animation: pl-spin 0.9s linear infinite;
+    }
+
+    @keyframes pl-spin {
+      to {
+        rotate: 1turn;
+      }
+    }
+
+    .pl-indicators {
+      position: absolute;
+      inset: var(--pl-bezel);
+      z-index: 4;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      justify-items: center;
+      padding: 12px;
+      pointer-events: none;
+    }
+
+    .pl-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid var(--pl-line-strong);
+      border-radius: 99px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pl-paper);
+      background: color-mix(in srgb, var(--pl-surface) 92%, transparent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pl-volume-indicator,
+    .pl-status-indicator {
+      grid-row: 1;
+      grid-column: 2;
+      align-self: start;
+    }
+
+    .pl-volume-indicator-fill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pl-indicator-label {
+      color: var(--pl-faint);
+    }
+
+    .pl-seek-indicator {
+      grid-row: 1;
+      grid-column: 2;
+    }
+
+    .pl-seek-indicator[data-direction="backward"] {
+      grid-column: 1;
+    }
+
+    .pl-seek-indicator[data-direction="forward"] {
+      grid-column: 3;
+    }
+
+    /* The index: chapters as numbered entries, the current one in teal. */
+    .pl-index {
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      min-width: 0;
+      padding-top: var(--pl-gap);
+      border-top: 1px solid var(--pl-line);
+    }
+
+    .pl-index:has(.pl-chapters[hidden]) {
+      display: none;
+    }
+
+    /* The panel's close key and the Index key in the row only act in fullscreen. Doubled classes
+       outrank the .pl-btn rule further down. */
+    .pl-btn.pl-index-close,
+    .pl-btn.pl-btn-index {
+      display: none;
+    }
+
+    @container pl (width >= 760px) {
+      /* No padding at the foot: a list a few pixels too long would scroll for nothing. When more
+         chapters wait below, the last line fades (chapters.ts sets data-below). */
+      .pl-index {
+        padding: var(--pl-bezel) 0 0 var(--pl-gap);
+        border-top: 0;
+        border-inline-start: 1px solid var(--pl-line);
+        margin-inline-start: var(--pl-gap);
+        /* The picture sets the row's height; a long index scrolls inside it instead of stretching it. */
+        contain: size;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--pl-line-strong) transparent;
+      }
+
+      :scope:not(:fullscreen, [data-fullscreen]) .pl-index[data-below] {
+        mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+      }
+    }
+
+    .pl-chapters {
+      display: block;
+      min-width: 0;
+    }
+
+    .pl-chapter-list {
+      display: grid;
+      gap: 2px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    @container pl (width < 760px) {
+      /* Narrow: a horizontal strip of entries, scrolled sideways. */
+      .pl-chapter-list {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+      }
+
+      /* While more chips wait past the edge, the last visible one fades out, so the strip
+         reads as one that scrolls. At the end, nothing fades. */
+      .pl-chapter-list[data-more] {
+        mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+      }
+
+      .pl-chapter-list[data-more]:dir(rtl) {
+        mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+      }
+
+      .pl-chapter-list::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* A mouse has no swipe: give it a thin scrollbar. Chromium and Safari draw it from the
+         ::-webkit-scrollbar rules (setting scrollbar-width there would switch them off and bring
+         back the arrow buttons); Firefox from scrollbar-width. */
+      @media (pointer: fine) {
+        @supports not selector(::-webkit-scrollbar) {
+          .pl-chapter-list {
+            scrollbar-width: thin;
+            scrollbar-color: var(--pl-line-strong) transparent;
+          }
+        }
+
+        @supports selector(::-webkit-scrollbar) {
+          /* Both reset: the theme sets scrollbar-color on the player, and any colour here would
+             make Chromium ignore the ::-webkit-scrollbar rules below. */
+          .pl-chapter-list {
+            scrollbar-width: auto;
+            scrollbar-color: auto;
+          }
+        }
+
+        .pl-chapter-list::-webkit-scrollbar-button {
+          display: none;
+        }
+
+        .pl-chapter-list::-webkit-scrollbar {
+          display: block;
+          height: 4px;
+        }
+
+        .pl-chapter-list::-webkit-scrollbar-thumb {
+          border-radius: 4px;
+          background: var(--pl-line-strong);
+        }
+      }
+
+      /* A chip is never wider than the strip: a long name ends in an ellipsis (its full text stays
+         the button's name), so the playing chip can always be scrolled fully into view. */
+      .pl-chapter-list > li {
+        flex: 0 0 auto;
+        max-width: 100%;
+        scroll-snap-align: start;
+      }
+
+      .pl-chapter-list > li > .pl-chapter {
+        max-width: 100%;
+      }
+    }
+
+    .pl-chapter {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: baseline;
+      /* No row gap: the frame below the name spaces itself, so it can fold away to nothing. */
+      gap: 0 12px;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px 8px 16px;
+      border: 0;
+      border-radius: var(--pl-radius-sm);
+      font: inherit;
+      text-align: start;
+      color: var(--pl-mute);
+      background: transparent;
+      cursor: pointer;
+      transition:
+        color var(--media-duration-fast) ease-out,
+        background-color var(--media-duration-fast) ease-out;
+    }
+
+    .pl-chapter::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 4px;
+      /* Level with the name, the first line, whatever sits under it. */
+      top: calc(8px + 0.6lh);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: transparent;
+      translate: 0 -50%;
+      transition: background-color var(--media-duration-fast) ease-out;
+    }
+
+    .pl-chapter-num {
+      font-family: var(--pl-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--pl-faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* In the index column a long name (a domain) wraps instead of being cut. */
+    .pl-chapter-title {
+      min-width: 0;
+      font-family: var(--pl-serif);
+      font-weight: var(--pl-serif-weight, 300);
+      font-size: clamp(17px, 2.1cqi, 22px);
+      line-height: 1.2;
+      letter-spacing: -0.005em;
+      overflow-wrap: break-word;
+    }
+
+    /* A Latin name in a right-to-left index still lines up on the index's start edge. */
+    .pl-chapter:dir(rtl) .pl-chapter-title {
+      text-align: right;
+    }
+
+    @container pl (width < 760px) {
+      /* A chip: border, tint and colour mark the playing one, so no dot, and even padding. */
+      .pl-chapter {
+        width: auto;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border: 1px solid var(--pl-line);
+      }
+
+      .pl-chapter::before {
+        display: none;
+      }
+
+      .pl-chapter-num {
+        line-height: 1;
+      }
+
+      .pl-chapter-title {
+        font-size: 16px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    /* Each chapter's frame from the storyboard, under its name in the index column. Video.js scales
+       the tile to these widths. Left out in the strip, and when the index has more than five chapters. */
+    .pl-chapter-thumb {
+      grid-column: 2;
+      display: block;
+      min-width: 96px;
+      max-width: 96px;
+      /* chapters.ts counts on this space when it fits the index. */
+      margin-top: 18px;
+      overflow: hidden;
+      border-radius: 3px;
+      box-shadow: 0 0 0 1px var(--pl-line-strong);
+      opacity: 0.78;
+      transition:
+        opacity var(--media-duration-fast) ease-out,
+        box-shadow var(--media-duration-fast) ease-out;
+    }
+
+    /* A frame that moves to another chapter, or arrives late, opens and folds instead of jumping.
+       From the index's first layout on (chapters.ts marks it settled). */
+    @media (prefers-reduced-motion: no-preference) {
+      .pl-index[data-settled] .pl-chapter-thumb {
+        transition:
+          opacity var(--media-duration-fast) ease-out,
+          box-shadow var(--media-duration-fast) ease-out,
+          height 200ms ease-out,
+          margin-top 200ms ease-out;
+      }
+    }
+
+    /* Folded: no frame for this time (a source without a storyboard), or a tight index keeps only the
+       playing chapter's. The height beats the size Video.js writes on the element. */
+    .pl-chapter-thumb[data-hidden],
+    .pl-index[data-tight] .pl-chapter:not([data-active]) .pl-chapter-thumb {
+      height: 0 !important;
+      margin-top: 0;
+      /* Beats the playing chapter's ring, which would draw a line where no frame is. */
+      box-shadow: none !important;
+      opacity: 0;
+    }
+
+    /* Until Video.js has cut the frame out of the storyboard it shows the whole sheet, a strip as tall
+       as the plate. Hold a 16:9 box and keep the picture out until Video.js sizes the element
+       (its inline height), then fade it in. */
+    .pl-chapter-thumb:not([style*="height"]) {
+      height: 52px;
+    }
+
+    .pl-chapter-thumb::part(image) {
+      opacity: 0;
+      transition: opacity var(--media-duration-fast) ease-out;
+    }
+
+    .pl-chapter-thumb[style*="height"]:not([data-loading], [data-error])::part(image) {
+      opacity: 1;
+    }
+
+    .pl-chapter:is([data-active], :hover, :focus-visible) .pl-chapter-thumb {
+      opacity: 1;
+    }
+
+    .pl-chapter[data-active] .pl-chapter-thumb {
+      box-shadow: 0 0 0 1px var(--pl-teal);
+    }
+
+    .pl-chapter-list:has(> li:nth-child(6)) .pl-chapter-thumb {
+      display: none;
+    }
+
+    @container pl (width < 760px) {
+      .pl-chapter-thumb {
+        display: none;
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pl-chapter:hover {
+        color: var(--pl-paper);
+        background: var(--pl-line-soft);
+      }
+    }
+
+    .pl-chapter:focus-visible {
+      outline: 2px solid var(--pl-teal);
+      /* Inside the button: the index scrolls, and would cut a ring drawn outside it. */
+      outline-offset: -2px;
+    }
+
+    .pl-chapter[data-active] {
+      color: var(--pl-teal);
+    }
+
+    .pl-chapter[data-active] .pl-chapter-num {
+      color: var(--pl-teal);
+    }
+
+    .pl-chapter[data-active]::before {
+      background: var(--pl-teal);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--pl-teal) 70%, transparent);
+    }
+
+    @container pl (width < 760px) {
+      .pl-chapter[data-active] {
+        border-color: color-mix(in srgb, var(--pl-teal) 45%, transparent);
+        background: color-mix(in srgb, var(--pl-teal) 8%, transparent);
+      }
+    }
+
+    /* ------------------------------------------------------------------ The ruler (seek) */
+
+    .pl-ruler {
+      min-width: 0;
+      padding-top: 18px;
+      direction: ltr;
+    }
+
+    .pl-time-slider {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 40px;
+      min-width: 0;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    /* Minor ticks every 7px and a taller one every 10%, like a printed rule. */
+    .pl-time-slider::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 6px;
+      height: 12px;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(90deg, var(--pl-line-strong) 0 1px, transparent 1px 10%) 0 0 / calc(100% + 1px) 12px no-repeat,
+        repeating-linear-gradient(90deg, var(--pl-line) 0 1px, transparent 1px 7px) 0 5px / 100% 7px no-repeat;
+    }
+
+    .pl-time-slider[data-disabled] {
+      cursor: default;
+      opacity: 0.55;
+    }
+
+    .pl-ruler-marks {
+      position: absolute;
+      inset-inline: 0;
+      top: -18px;
+      height: 18px;
+      pointer-events: none;
+    }
+
+    .pl-ruler-mark {
+      position: absolute;
+      left: var(--pl-at);
+      top: 0;
+      font-size: 11px;
+      line-height: 14px;
+      letter-spacing: 0.04em;
+      color: var(--pl-faint);
+      translate: -50% 0;
+      font-variant-numeric: tabular-nums;
+      transition: color var(--media-duration-fast) ease-out;
+    }
+
+    .pl-ruler-mark:first-child {
+      translate: 0 0;
+    }
+
+    /* The chapter tick that runs from the number down through the rule. */
+    .pl-ruler-mark::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 16px;
+      width: 1px;
+      height: 22px;
+      background: var(--pl-line-strong);
+    }
+
+    .pl-ruler-mark:first-child::after {
+      left: 0;
+    }
+
+    .pl-ruler-mark[data-active] {
+      color: var(--pl-teal);
+    }
+
+    .pl-ruler-mark[data-active]::after {
+      background: color-mix(in srgb, var(--pl-teal) 60%, transparent);
+    }
+
+    .pl-time-slider-chapters {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      translate: 0 8px;
+    }
+
+    .pl-time-slider-chapter {
+      --pl-chapter-gap: 2px;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      clip-path: inset(0 calc(100% - var(--media-slider-chapter-end, 100%)) 0 var(--media-slider-chapter-start, 0%));
+    }
+
+    .pl-time-slider-track {
+      position: absolute;
+      inset-inline: 0;
+      height: 3px;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--pl-track);
+      transition: height var(--media-duration-fast) var(--pl-ease);
+    }
+
+    .pl-time-slider:is([data-pointing], [data-dragging]) .pl-time-slider-track {
+      height: 5px;
+    }
+
+    .pl-time-slider-buffer,
+    .pl-time-slider-fill {
+      position: absolute;
+      inset-block: 0;
+      left: calc(var(--media-slider-chapter-start, 0%) + var(--pl-chapter-gap));
+    }
+
+    .pl-time-slider-buffer {
+      right: max(
+        calc(100% - var(--media-slider-buffer, 0%)),
+        calc(100% - var(--media-slider-chapter-end, 100%) + var(--pl-chapter-gap))
+      );
+      background: var(--pl-track-buffer);
+    }
+
+    .pl-time-slider-fill {
+      right: max(
+        calc(100% - var(--media-slider-fill, 0%)),
+        calc(100% - var(--media-slider-chapter-end, 100%) + var(--pl-chapter-gap))
+      );
+      background: var(--pl-hot);
+    }
+
+    .pl-time-slider[data-dragging] .pl-time-slider-fill {
+      right: max(
+        calc(100% - var(--media-slider-pointer, 0%)),
+        calc(100% - var(--media-slider-chapter-end, 100%) + var(--pl-chapter-gap))
+      );
+    }
+
+    /* The playhead: a hot vertical line through the rule, with a dot on the track. */
+    .pl-time-slider-thumb {
+      position: absolute;
+      top: calc(50% - 4px);
+      left: var(--media-slider-fill, 0%);
+      width: 14px;
+      height: 40px;
+      transform: translate(-50%, -50%);
+      outline: none;
+      border-radius: 4px;
+    }
+
+    .pl-time-slider-thumb::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 6px;
+      width: 2px;
+      background: var(--pl-hot);
+      translate: -50% 0;
+    }
+
+    .pl-time-slider-thumb::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      /* Centred on the track, which sits 8px below the slider's middle. */
+      bottom: 3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--pl-hot);
+      box-shadow: 0 0 0 3px var(--pl-surface), 0 0 12px color-mix(in srgb, var(--pl-hot) 55%, transparent);
+      translate: -50% 0;
+      transition: scale var(--media-duration-fast) var(--pl-ease);
+    }
+
+    .pl-time-slider[data-dragging] .pl-time-slider-thumb {
+      left: var(--media-slider-pointer);
+    }
+
+    .pl-time-slider[data-dragging] .pl-time-slider-thumb::after {
+      scale: 1.25;
+    }
+
+    .pl-time-slider-thumb:focus-visible {
+      outline: 2px solid var(--pl-teal);
+      outline-offset: 2px;
+    }
+
+    /*
+     * The preview, drawn as a detail on a technical plate: "Detail" and the time above, the
+     * storyboard frame inside four crop marks, the chapter's name under it in the serif, and a
+     * leader line down to the point on the ruler it shows.
+     */
+    .pl-time-slider-preview {
+      --pl-detail-mark: color-mix(in srgb, var(--pl-paper) 55%, transparent);
+      bottom: calc(100% + 22px);
+      z-index: 30;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+      width: min-content;
+      min-width: 140px;
+      max-width: min(260px, 60cqi);
+      padding: 8px 8px 9px;
+      background: var(--pl-surface);
+      box-shadow: 0 0 0 1px var(--pl-line), 0 14px 30px rgb(0 0 0 / 0.4);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity var(--media-duration-fast) ease-out;
+    }
+
+    /* The leader: a hairline in the accent from the detail to the ruler, ending in a dot. */
+    .pl-time-slider-preview::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(var(--pl-teal), var(--pl-teal)) top / 1px calc(100% - 5px) no-repeat,
+        radial-gradient(circle, var(--pl-teal) 2.5px, transparent 3px) bottom / 7px 7px no-repeat;
+      width: 7px;
+      translate: -50% 0;
+    }
+
+    .pl-time-slider[data-pointing] .pl-time-slider-preview,
+    .pl-time-slider[data-dragging] .pl-time-slider-preview {
+      opacity: 1;
+    }
+
+    .pl-time-slider[data-disabled] .pl-time-slider-preview {
+      display: none;
+    }
+
+    @media (pointer: coarse) {
+      .pl-time-slider[data-pointing]:not([data-dragging]) .pl-time-slider-preview {
+        opacity: 0;
+      }
+    }
+
+    /* The frame, inside crop marks like the picture's own. */
+    .pl-detail-frame {
+      order: 2;
+      display: grid;
+      place-items: center;
+      padding: 5px;
+      background:
+        linear-gradient(var(--pl-detail-mark), var(--pl-detail-mark)) top left / 9px 1px no-repeat,
+        linear-gradient(var(--pl-detail-mark), var(--pl-detail-mark)) top left / 1px 9px no-repeat,
+        linear-gradient(var(--pl-detail-mark), var(--pl-detail-mark)) top right / 9px 1px no-repeat,
+        linear-gradient(var(--pl-detail-mark), var(--pl-detail-mark)) top right / 1px 9px no-repeat,
+        linear-gradient(var(--pl-detail-mark), var(--pl-detail-mark)) bottom left / 9px 1px no-repeat,
+        linear-gradient(var(--pl-detail-mark), var(--pl-detail-mark)) bottom left / 1px 9px no-repeat,
+        linear-gradient(var(--pl-detail-mark), var(--pl-detail-mark)) bottom right / 9px 1px no-repeat,
+        linear-gradient(var(--pl-detail-mark), var(--pl-detail-mark)) bottom right / 1px 9px no-repeat;
+    }
+
+    /* Video.js scales the storyboard tile to fit these, so the detail draws it larger. */
+    .pl-slider-thumbnail {
+      display: block;
+      min-width: 176px;
+      max-width: min(224px, 50cqi);
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .pl-slider-thumbnail-image {
+      display: block;
+    }
+
+    /* The label's two parts go above and below the frame. */
+    .pl-time-slider-preview-label {
+      display: contents;
+    }
+
+    /* "Detail" and the time, as the head of the detail. */
+    .pl-time-slider-value {
+      order: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-inline: 2px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--pl-paper);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .pl-time-slider-value::before {
+      content: var(--plate-word-detail, var(--pl-w-detail, "Detail"));
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--pl-faint);
+    }
+
+    .pl-time-slider-chapter-title {
+      order: 3;
+      display: -webkit-box;
+      max-width: 100%;
+      overflow: hidden;
+      padding-inline: 2px;
+      font-family: var(--pl-serif);
+      font-style: italic;
+      font-weight: var(--pl-serif-weight, 300);
+      font-size: 15px;
+      line-height: 1.2;
+      color: var(--pl-paper);
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+    }
+
+    .pl-time-slider-chapter-title:empty {
+      display: none;
+    }
+
+    /* It draws itself in: the frame settles from a slightly smaller detail. */
+    @media (prefers-reduced-motion: no-preference) {
+      .pl-time-slider-preview {
+        transform-origin: 50% 100%;
+        scale: 0.96;
+        transition:
+          opacity var(--media-duration-fast) ease-out,
+          scale var(--media-duration-fast) var(--pl-ease);
+      }
+
+      .pl-time-slider[data-pointing] .pl-time-slider-preview,
+      .pl-time-slider[data-dragging] .pl-time-slider-preview {
+        scale: 1;
+      }
+    }
+
+    /* ------------------------------------------------------------------ Foot: timecode and a caption line of controls */
+
+    .pl-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 20px;
+      min-width: 0;
+    }
+
+    @container pl (width >= 1000px) {
+      .pl-foot {
+        flex-wrap: nowrap;
+      }
+
+      .pl-time {
+        flex: none;
+      }
+
+      .pl-controls {
+        flex: 1 1 auto;
+      }
+    }
+
+    .pl-time {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25em;
+      font-family: var(--pl-serif);
+      font-style: italic;
+      font-weight: var(--pl-serif-weight, 300);
+      font-size: clamp(28px, 4.4cqi, 48px);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .pl-time-current {
+      display: inline-flex;
+      align-items: center;
+      /* The italic 7 is wider than the other figures, tabular or not: a box as wide as the widest time
+         under ten minutes (7:07, 3.7 zeros) keeps the keys after it from moving as the 7s come and go. */
+      min-width: calc(3.7ch + 12px);
+      min-height: 44px;
+      margin: -6px -6px;
+      padding: 0 6px;
+      color: var(--pl-paper);
+      cursor: pointer;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .pl-time-current:focus-visible {
+      outline: 2px solid var(--pl-teal);
+      outline-offset: 2px;
+    }
+
+    .pl-time-current:is([data-disabled], [data-unavailable]) {
+      cursor: default;
+      opacity: 0.6;
+    }
+
+    .pl-time-sep,
+    .pl-time-duration {
+      color: var(--pl-faint);
+    }
+
+    .pl-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      /* Three groups: playback, volume, display. Tight inside a group, a hairline between. */
+      gap: 2px;
+      min-width: 0;
+      /* When the foot wraps, the keys move to a row of their own instead of folding in two. */
+      flex: 1 1 auto;
+    }
+
+    .pl-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 8px;
+      border-radius: var(--pl-radius-sm);
+      font-family: var(--pl-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pl-mute);
+      cursor: pointer;
+      user-select: none;
+      outline: none;
+      transition:
+        color var(--media-duration-fast) ease-out,
+        background-color var(--media-duration-fast) ease-out;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pl-btn:hover {
+        color: var(--pl-paper);
+        background: var(--pl-line-soft);
+      }
+    }
+
+    .pl-btn:active {
+      color: var(--pl-paper);
+      background: var(--pl-line);
+    }
+
+    .pl-btn:focus-visible {
+      outline: 2px solid var(--pl-teal);
+      outline-offset: 2px;
+    }
+
+    .pl-btn-text {
+      display: grid;
+      /* Stacked words (Mute and Unmute) share the longest one's width; centre the shorter. */
+      justify-items: center;
+    }
+
+    .pl-btn-text > * {
+      grid-area: 1 / 1;
+    }
+
+    /* The play key is the one solid shape on the plate. */
+    .pl-btn-play {
+      padding-inline: 14px 16px;
+      color: var(--pl-on-teal);
+      background: var(--pl-teal);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pl-btn-play:hover {
+        color: var(--pl-on-teal);
+        background: var(--pl-teal-hover);
+      }
+    }
+
+    .pl-btn-play:active {
+      color: var(--pl-on-teal);
+      background: color-mix(in srgb, var(--pl-teal), black 12%);
+    }
+
+    .pl-btn-glyph {
+      display: grid;
+      width: 14px;
+      height: 14px;
+    }
+
+    .pl-icon {
+      grid-area: 1 / 1;
+      width: 100%;
+      height: 100%;
+    }
+
+    .pl-btn-play .pl-play-pause,
+    .pl-btn-play .pl-play-restart,
+    .pl-btn-play:not([data-paused]) .pl-play-play,
+    .pl-btn-play[data-ended] .pl-play-play {
+      visibility: hidden;
+    }
+
+    .pl-btn-play:not([data-paused]):not([data-ended]) .pl-play-pause,
+    .pl-btn-play[data-ended] .pl-play-restart {
+      visibility: visible;
+    }
+
+    /* Play and Pause share a width so the key holds still while playing; Replay, often the
+       longest word, takes its space only at the end. */
+    .pl-btn-play:not([data-ended]) .pl-play-restart,
+    .pl-btn-play[data-ended] :is(.pl-play-play, .pl-play-pause) {
+      display: none;
+    }
+
+    /* Fullscreen rearranges the plate anyway, so the key takes only the word it shows. */
+    .pl-btn-full .pl-full-exit,
+    .pl-btn-full[data-fullscreen] .pl-full-enter {
+      display: none;
+    }
+
+    .pl-btn-full[data-fullscreen] .pl-full-exit {
+      display: block;
+    }
+
+    /* A control the media or the browser cannot use (no captions, no fullscreen on iOS) is left out. */
+    .pl-btn:is([data-availability="unavailable"], [data-availability="unsupported"], [data-hidden], [hidden]) {
+      display: none;
+    }
+
+    .pl-btn-mute .pl-mute-off,
+    .pl-btn-mute[data-muted] .pl-mute-on {
+      visibility: hidden;
+    }
+
+    .pl-btn-mute[data-muted] .pl-mute-off {
+      visibility: visible;
+    }
+
+    .pl-btn-mute[data-muted] {
+      color: var(--pl-hot);
+    }
+
+    .pl-btn-seek {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pl-sep {
+      width: 1px;
+      height: 18px;
+      margin-inline: 12px;
+      background: var(--pl-line-strong);
+    }
+
+    /* The solid key gets a little air before the seek keys. */
+    .pl-btn-play {
+      margin-inline-end: 6px;
+    }
+
+    /* Audio on the row only on the widest players; elsewhere it waits in More's menu on phones. */
+    @container pl (width < 1680px) {
+      .pl-controls > .pl-btn-audio,
+      .pl-btn-audio-menu {
+        display: none !important;
+      }
+    }
+
+    /* The captions key names its track only where the row has room for it. */
+    @container pl (width < 1500px) {
+      .pl-btn-captions .pl-btn-value {
+        display: none;
+      }
+    }
+
+    /* Below the widest players the row is full: Mute, Quality and Captions become their glyphs, as
+       on phones. Quality and Captions keep their words for screen readers; Mute is named by Video.js. */
+    .pl-captions-glyph,
+    .pl-quality-glyph {
+      display: none;
+    }
+
+    @container pl (600px <= width < 1680px) {
+      .pl-btn-mute .pl-only-narrow,
+      .pl-captions-glyph,
+      .pl-quality-glyph {
+        display: grid;
+        width: 18px;
+        height: 18px;
+      }
+
+      .pl-btn-mute .pl-btn-text {
+        display: none;
+      }
+
+      .pl-btn-mute .pl-mute-off,
+      .pl-btn-mute[data-muted] .pl-mute-on {
+        visibility: hidden;
+      }
+
+      .pl-btn-mute[data-muted] .pl-mute-off {
+        visibility: visible;
+      }
+
+      .pl-btn-captions .pl-btn-text,
+      .pl-btn-quality .pl-btn-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .pl-btn-mute,
+      .pl-btn-captions,
+      .pl-btn-quality {
+        padding-inline: 0;
+        color: var(--pl-paper);
+      }
+    }
+
+    /* Just above phones, a long Play word (Воспроизвести) leaves no room for More: Play is its glyph. */
+    @container pl (600px <= width < 680px) {
+      .pl-controls > .pl-btn-play .pl-btn-text {
+        display: none;
+      }
+    }
+
+    /* Below 1120px Speed shows only its rate; the word stays in its name. */
+    @container pl (600px <= width < 1120px) {
+      .pl-controls > .pl-btn-rate .pl-btn-text media-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+
+    /* Audio is a choice only with two tracks or more: with one, the key and More's page leave. */
+    .pl-btn-audio:has(+ .pl-btn-audio-menu media-audio-track-radio-group:not(:has(media-menu-radio-item + media-menu-radio-item))),
+    .pl-menu-page[data-page="audio"]:has(+ [data-page-for="audio"] media-audio-track-radio-group:not(:has(media-menu-radio-item + media-menu-radio-item))) {
+      display: none;
+    }
+
+    /* Captions on: the key turns the accent and gets a short underline, from the menu's own state. */
+    .pl-btn-captions:has(+ .pl-btn-captions-menu media-captions-radio-group[data-active]) {
+      color: var(--pl-teal);
+    }
+
+    .pl-btn-captions:has(+ .pl-btn-captions-menu media-captions-radio-group[data-active])::after {
+      content: "";
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      width: 14px;
+      height: 1.5px;
+      background: var(--pl-teal);
+      translate: -50% 0;
+    }
+
+    /* Volume: the mute key plus a slider that stays folded until the pointer rests on the key or
+       focus reaches the slider, then opens to the right. A plain line, filled to the level, with a
+       round knob. Touch screens can't hover, so there it stays open. */
+    .pl-volume {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .pl-volume-slider {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 0;
+      height: 44px;
+      margin-inline: 0;
+      opacity: 0;
+      cursor: pointer;
+      touch-action: none;
+      direction: ltr;
+    }
+
+    .pl-volume:is(:hover, :has(:focus-visible)) .pl-volume-slider,
+    .pl-volume-slider[data-dragging] {
+      /* Room for the knob at the line's ends. */
+      width: clamp(52px, 6cqi, 72px);
+      margin-inline: 8px 10px;
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      .pl-volume-slider {
+        width: clamp(52px, 6cqi, 72px);
+        margin-inline: 8px 10px;
+        opacity: 1;
+      }
+    }
+
+    /* The free space of the row sits after the volume, as on most players: playback and volume on
+       one side, display keys on the other. The slider opens into that space, so nothing before it
+       moves under the pointer. The space parts the groups, so no hairline there. */
+    .pl-volume {
+      margin-inline-end: auto;
+    }
+
+    .pl-volume + .pl-sep {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .pl-volume-slider {
+        transition:
+          width var(--media-duration-fast, 150ms) ease-out,
+          margin var(--media-duration-fast, 150ms) ease-out,
+          opacity var(--media-duration-fast, 150ms) ease-out;
+      }
+    }
+
+    .pl-volume-track {
+      position: absolute;
+      inset-inline: 0;
+      top: 50%;
+      height: 3px;
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--pl-track);
+      translate: 0 -50%;
+    }
+
+    .pl-volume-fill {
+      position: absolute;
+      inset-block: 0;
+      left: 0;
+      width: var(--media-slider-fill, 0%);
+      background: var(--pl-paper);
+    }
+
+    .pl-volume-thumb {
+      position: absolute;
+      top: 50%;
+      left: var(--media-slider-fill, 0%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--pl-paper);
+      transform: translate(-50%, -50%);
+      outline: none;
+    }
+
+    .pl-volume-thumb:focus-visible {
+      outline: 2px solid var(--pl-teal);
+      outline-offset: 3px;
+    }
+
+    /* ------------------------------------------------------------------ Small players */
+
+    .pl-only-narrow {
+      display: none;
+    }
+
+    .pl-visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* Under 600px the timecode and four icon keys share one row: play, mute, fullscreen and
+       More, a menu with a page each for speed, quality, captions and audio. */
+    @container pl (width < 600px) {
+      /* One row when it fits; on the narrowest players the keys drop under the timecode
+         as a whole, never one by one past the edge. */
+      .pl-foot {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+      }
+
+      .pl-controls {
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+        gap: 2px;
+        margin-inline-start: auto;
+      }
+
+      .pl-controls > :is(.pl-btn-seek, .pl-btn-rate, .pl-btn-captions, .pl-btn-audio, .pl-sep),
+      .pl-rate-menu,
+      .pl-btn-captions-menu,
+      .pl-btn-audio-menu,
+      .pl-volume-slider {
+        display: none;
+      }
+
+      .pl-only-narrow {
+        display: grid;
+      }
+
+      .pl-btn-play .pl-btn-text,
+      .pl-btn-mute .pl-btn-text,
+      .pl-btn-full .pl-btn-text {
+        display: none;
+      }
+
+      .pl-btn-play {
+        padding-inline: 0;
+        margin-inline-end: 4px;
+      }
+
+      .pl-btn-mute,
+      .pl-btn-full,
+      .pl-btn-more {
+        padding-inline: 0;
+        color: var(--pl-paper);
+      }
+
+      .pl-btn-mute .pl-btn-glyph,
+      .pl-btn-full .pl-btn-glyph,
+      .pl-btn-more .pl-btn-glyph {
+        width: 18px;
+        height: 18px;
+      }
+
+      .pl-btn-mute .pl-mute-off,
+      .pl-btn-mute[data-muted] .pl-mute-on {
+        visibility: hidden;
+      }
+
+      .pl-btn-full .pl-btn-glyph .pl-full-exit,
+      .pl-btn-full[data-fullscreen] .pl-btn-glyph .pl-full-enter {
+        display: block;
+        visibility: hidden;
+      }
+
+      .pl-btn-full[data-fullscreen] .pl-btn-glyph .pl-full-exit {
+        visibility: visible;
+      }
+    }
+
+    /* Between 600 and 760px the volume slider would be too short to use; the Mute key and
+       the Up and Down arrows still set the volume. */
+    @container pl (600px <= width < 760px) {
+      .pl-volume-slider {
+        display: none;
+      }
+    }
+
+    /* The narrowest players can't fit the timecode and the keys on one row: the keys take their own,
+       starting with Play like every wider row, and the head keeps the status word without its label. */
+    @container pl (width < 480px) {
+      .pl-controls {
+        flex-basis: 100%;
+        margin-inline-start: 0;
+      }
+    }
+
+    @container pl (width < 420px) {
+      .pl-status > media-text {
+        display: none;
+      }
+    }
+
+    /* Below 1000px the keys always take a row of their own, under the timecode. Left to wrap on its
+       own, the row would fold only when the volume slider opens, and move Mute from under the pointer. */
+    @container pl (600px <= width < 1000px) {
+      .pl-controls {
+        flex-basis: 100%;
+      }
+    }
+
+    /* More beyond phones: it keeps what the row has no room for, Quality below 1120px and Audio
+       below 1680px, and shows only when one of those is there to choose. Speed and Captions are on
+       the row from 600px, so their pages leave. From 1680px everything is on the row. */
+    @container pl (600px <= width < 1120px) {
+      .pl-overflow:has(.pl-menu-page[data-page="quality"]:not([hidden])) .pl-btn-more,
+      .pl-overflow:has([data-page-for="audio"] media-menu-radio-item + media-menu-radio-item) .pl-btn-more {
+        display: grid;
+      }
+    }
+
+    @container pl (1120px <= width < 1680px) {
+      .pl-overflow:has([data-page-for="audio"] media-menu-radio-item + media-menu-radio-item) .pl-btn-more {
+        display: grid;
+      }
+
+      .pl-more .pl-menu-page[data-page="quality"] {
+        display: none;
+      }
+    }
+
+    @container pl (width >= 600px) {
+      .pl-more .pl-menu-page:is([data-page="speed"], [data-page="captions"]) {
+        display: none;
+      }
+
+      .pl-btn-more {
+        padding-inline: 0;
+        color: var(--pl-paper);
+      }
+
+      .pl-btn-more .pl-btn-glyph {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    @container pl (width >= 1680px) {
+      .pl-more {
+        display: none !important;
+      }
+    }
+
+    /* The More menu: one page of settings, each opening its own page in the same plate. */
+    .pl-overflow {
+      display: contents;
+    }
+
+    .pl-more {
+      min-width: 240px;
+    }
+
+    /* A page shows alone: the open one, or the first page while none is. */
+    .pl-more .pl-menu-content[data-submenu]:not([data-open]),
+    .pl-more .pl-menu-content[data-child-open] > :not(.pl-menu-content[data-open]) {
+      display: none;
+    }
+
+    .pl-menu-hint {
+      display: inline-flex;
+      white-space: nowrap;
+      align-items: center;
+      gap: 8px;
+      margin-inline-start: auto;
+    }
+
+    .pl-menu-chevron {
+      font-size: 14px;
+      line-height: 1;
+      color: var(--pl-faint);
+    }
+
+    .pl-menu-chevron:where(:dir(rtl)) {
+      scale: -1 1;
+    }
+
+    /* Setting items and the back item: no tick, which marks a choice. */
+    .pl-menu-page::before,
+    .pl-menu-back::before {
+      display: none;
+    }
+
+    .pl-menu-back {
+      gap: 8px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--pl-line);
+      border-radius: 0;
+      color: var(--pl-paper);
+    }
+
+    /* ------------------------------------------------------------------ Menus: Quality, Speed, More */
+
+    /* The value a menu key carries (the rate, the rendition), in the quieter grey. */
+    .pl-btn-value {
+      color: var(--pl-faint);
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .pl-btn-value:empty {
+      display: none;
+    }
+
+    .pl-quality-value {
+      color: var(--pl-faint);
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pl-quality-value:empty {
+      display: none;
+    }
+
+    /* The rendition in the key only when the row has room for it; the menu always shows it. */
+    @container pl (width < 1680px) {
+      .pl-btn-captions .pl-btn-value,
+      .pl-quality-value {
+        display: none;
+      }
+    }
+
+    /* Until the row is that wide, Fullscreen is its corner glyph, as on phones. Its name stays. */
+    @container pl (600px <= width < 1680px) {
+      .pl-btn-full .pl-only-narrow {
+        display: grid;
+      }
+
+      .pl-btn-full .pl-btn-text {
+        display: none;
+      }
+
+      .pl-btn-full {
+        padding-inline: 0;
+        color: var(--pl-paper);
+      }
+
+      .pl-btn-full .pl-btn-glyph {
+        width: 18px;
+        height: 18px;
+      }
+
+      .pl-btn-full .pl-btn-glyph .pl-full-exit,
+      .pl-btn-full[data-fullscreen] .pl-btn-glyph .pl-full-enter {
+        display: block;
+        visibility: hidden;
+      }
+
+      .pl-btn-full[data-fullscreen] .pl-btn-glyph .pl-full-exit {
+        visibility: visible;
+      }
+    }
+
+    /* A rendition list is a choice made rarely: below 1120px, where the row is full, it is left to Auto. */
+    @container pl (width < 1120px) {
+      .pl-controls > .pl-btn-quality,
+      .pl-quality-menu {
+        display: none !important;
+      }
+    }
+
+    /* The menu: a small plate like More, one row per rendition. */
+    .pl-menu {
+      /* As wide as its longest label, up to a limit; a long track name ends in an ellipsis. */
+      width: max-content;
+      min-width: 168px;
+      max-width: min(320px, calc(100vw - 24px));
+      /* A long page (eight rates) scrolls instead of climbing past the player on a phone. */
+      max-height: min(70svh, 340px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 6px;
+      border: 1px solid var(--pl-line-strong);
+      border-radius: var(--pl-radius-sm);
+      background: var(--pl-surface);
+      box-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+      color: var(--pl-paper);
+    }
+
+    .pl-menu-content,
+    .pl-menu-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pl-menu-item {
+      text-align: start;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+      padding-inline: 12px 14px;
+      border-radius: calc(var(--pl-radius-sm) - 4px);
+      font-family: var(--pl-mono);
+      font-size: 11px;
+      font-weight: var(--pl-label-weight, 400);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pl-mute);
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* A ruler tick marks the rendition in use, in the accent. */
+    .pl-menu-item::before {
+      content: "";
+      flex: none;
+      width: 2px;
+      height: 14px;
+      background: var(--pl-line-strong);
+    }
+
+    .pl-menu-item [data-part="label"] {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pl-menu-item[aria-checked="true"] {
+      color: var(--pl-paper);
+    }
+
+    .pl-menu-item[aria-checked="true"]::before {
+      background: var(--pl-teal);
+    }
+
+    .pl-menu-item[data-highlighted] {
+      background: var(--pl-line-soft);
+      color: var(--pl-paper);
+    }
+
+    .pl-menu-item:focus-visible {
+      outline: 2px solid var(--pl-teal);
+      outline-offset: -2px;
+    }
+
+    .pl-menu-tier {
+      margin-inline-start: auto;
+      color: var(--pl-faint);
+      letter-spacing: 0.08em;
+    }
+
+    /* The bitrate Video.js adds when two renditions share a height, after the tier. */
+    .pl-menu-tier + .pl-menu-tier {
+      margin-inline-start: 8px;
+    }
+
+    .pl-menu-tier[hidden] {
+      display: none;
+    }
+
+    /* ------------------------------------------------------------------ Picture-in-picture and tooltips */
+
+    /* PiP has no short word, so it is a glyph key, named in its tooltip. */
+    .pl-btn-pip,
+    .pl-btn-glyph-key {
+      padding-inline: 0;
+      color: var(--pl-paper);
+    }
+
+    .pl-btn-glyph-key[data-airplay-state="connected"],
+    .pl-btn-glyph-key[data-cast-state="connected"] {
+      color: var(--pl-teal);
+    }
+
+    :is(.pl-btn-pip, .pl-btn-glyph-key) .pl-btn-glyph {
+      width: 18px;
+      height: 18px;
+    }
+
+    .pl-btn-pip[data-pip] {
+      color: var(--pl-teal);
+    }
+
+    /* Phones play picture-in-picture from their own controls; the row keeps its four keys, plus
+       AirPlay or Cast when a device is there to receive. */
+    @container pl (width < 600px) {
+      .pl-controls > .pl-btn-pip {
+        display: none;
+      }
+    }
+
+    /* Tooltips: the key's name and its shortcut, as a small label above it. */
+    .pl-tooltip {
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      padding: 6px 10px;
+      border: 1px solid var(--pl-line-strong);
+      border-radius: calc(var(--pl-radius-sm) - 4px);
+      background: var(--pl-surface);
+      box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
+      font-family: var(--pl-mono);
+      font-size: 11px;
+      font-weight: var(--pl-label-weight, 400);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--pl-paper);
+      pointer-events: none;
+      translate: 0 -8px;
+    }
+
+    .pl-tooltip:is([data-open], :popover-open) {
+      display: flex;
+    }
+
+    .pl-tooltip-key {
+      padding: 1px 6px;
+      border: 1px solid var(--pl-line-strong);
+      border-radius: 4px;
+      color: var(--pl-mute);
+      text-transform: none;
+    }
+
+    .pl-tooltip-key:empty {
+      display: none;
+    }
+
+    /* ------------------------------------------------------------------ Error dialog */
+
+    .pl-dialog-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      border-radius: var(--pl-radius);
+      background: color-mix(in srgb, var(--pl-ink) 80%, transparent);
+    }
+
+    .pl-dialog-backdrop:not([data-open]) {
+      display: none;
+    }
+
+    .pl-dialog {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 50;
+      display: grid;
+      gap: 10px;
+      width: min(380px, calc(100% - 32px));
+      max-height: calc(100% - 32px);
+      overflow: auto;
+      padding: 20px;
+      border: 1px solid var(--pl-line-strong);
+      border-radius: var(--pl-radius);
+      background: var(--pl-raised);
+      color: var(--pl-paper);
+      transform: translate(-50%, -50%);
+      outline: none;
+    }
+
+    .pl-dialog:not([data-open]) {
+      display: none;
+    }
+
+    .pl-dialog:focus-visible {
+      outline: 2px solid var(--pl-teal);
+      outline-offset: 3px;
+    }
+
+    .pl-dialog-code {
+      color: var(--pl-hot);
+    }
+
+    .pl-dialog-title {
+      font-family: var(--pl-serif);
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .pl-dialog-hint {
+      font-family: var(--pl-serif);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--pl-mute);
+    }
+
+    /* The media's own message is for a bug report: small, in mono, after the plain sentence. */
+    .pl-dialog-description {
+      font-family: var(--pl-mono);
+      font-size: 11px;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+      color: var(--pl-faint);
+    }
+
+    .pl-dialog-close {
+      justify-self: end;
+      border: 1px solid var(--pl-line-strong);
+    }
+
+    /* ------------------------------------------------------------------ Fullscreen */
+
+    /* Fullscreen is the picture, edge to edge. The head, the ruler and the keys lie over it on a
+       shade and fade out while the video plays and nobody moves (Video.js removes
+       data-controls-visible); a pointer, a key or a tap brings them back. The index becomes a panel
+       the Index key opens over the side of the picture. */
+    :scope:is(:fullscreen, [data-fullscreen]) {
+      --pl-bezel: 0px;
+      /* The height the ruler and the keys take at the foot of the screen. */
+      --pl-fs-controls: 150px;
+      /* Captions climb over the ruler and keys while they show. */
+      --media-caption-controls-y: calc(var(--pl-fs-controls) * -1);
+      width: 100%;
+      height: 100%;
+      grid-template-rows: minmax(0, 1fr);
+      align-content: stretch;
+      background: #000;
+    }
+
+    @container pl (width < 1000px) {
+      :scope:is(:fullscreen, [data-fullscreen]) {
+        --pl-fs-controls: 200px;
+      }
+    }
+
+    :scope:is(:fullscreen, [data-fullscreen]) .pl-plate {
+      grid-template-rows: auto minmax(0, 1fr) auto auto;
+      height: 100%;
+      overflow: hidden;
+      border: 0;
+      border-radius: 0;
+      background: #000;
+    }
+
+    :scope:is(:fullscreen, [data-fullscreen]) .pl-plate::after {
+      display: none;
+    }
+
+    /* The shade under the ruler and the keys. */
+    :scope:is(:fullscreen, [data-fullscreen]) .pl-plate::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      z-index: 1;
+      height: min(400px, 60%);
+      pointer-events: none;
+      background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--pl-ink) 88%, transparent));
+      transition: opacity 200ms ease-out;
+    }
+
+    /* The picture fills the screen behind everything. */
+    :scope:is(:fullscreen, [data-fullscreen]) .pl-body {
+      position: absolute;
+      inset: 0;
+      display: block;
+    }
+
+    :scope:is(:fullscreen, [data-fullscreen]) .pl-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      padding: 0;
+    }
+
+    :scope:is(:fullscreen, [data-fullscreen]) .pl-stage::before,
+    :scope:is(:fullscreen, [data-fullscreen]) .pl-stage::after,
+    :scope:is(:fullscreen, [data-fullscreen]) .pl-mark {
+      display: none;
+    }
+
+    :scope:is(:fullscreen, [data-fullscreen]) :is(.pl-stage > :first-child:not(.pl-poster), .pl-poster, .pl-buffering) {
+      border-radius: 0;
+    }
+
+    :scope:is(:fullscreen, [data-fullscreen]) :is(.pl-head, .pl-ruler, .pl-foot) {
+      position: relative;
+      z-index: 2;
+      transition: opacity 200ms ease-out;
+    }
+
+    :scope:is(:fullscreen, [data-fullscreen]) .pl-head {
+      grid-row: 1;
+      margin: calc(var(--pl-pad) * -1) calc(var(--pl-pad) * -1) 0;
+      padding: var(--pl-pad) var(--pl-pad) 40px;
+      border-bottom: 0;
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--pl-ink) 85%, transparent), transparent);
+    }
+
+    /* Over bright footage the shade alone is not enough for small type. */
+    :scope:is(:fullscreen, [data-fullscreen]) :is(.pl-head, .pl-time, .pl-ruler-mark) {
+      text-shadow: 0 0 6px var(--pl-ink), 0 1px 2px var(--pl-ink);
+    }
+
+    :scope:is(:fullscreen, [data-fullscreen]) .pl-ruler {
+      grid-row: 3;
+    }
+
+    :scope:is(:fullscreen, [data-fullscreen]) .pl-foot {
+      grid-row: 4;
+    }
+
+    /* Idle: the overlay fades and lets the pointer through. It stays while the index is open or a
+       key has keyboard focus. Only opacity: hiding it outright would blur the focused key and take
+       the hotkeys with it. */
+    :scope:is(:fullscreen, [data-fullscreen]):not([data-controls-visible]):not(:has(.pl-index[data-open], :focus-visible)) {
+      cursor: none;
+    }
+
+    :scope:is(:fullscreen, [data-fullscreen]):not([data-controls-visible]):not(:has(.pl-index[data-open], :focus-visible)) :is(.pl-head, .pl-ruler, .pl-foot),
+    :scope:is(:fullscreen, [data-fullscreen]):not([data-controls-visible]):not(:has(.pl-index[data-open], :focus-visible)) .pl-plate::before {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* While the overlay is held, captions keep clear of it (Video.js lifts them only while it shows the controls). */
+    :scope:is(:fullscreen, [data-fullscreen]):has(.pl-index[data-open], :focus-visible) {
+      --media-caption-track-y: var(--media-caption-controls-y);
+    }
+
+    /* The index: a panel over the side of the picture, opened by the Index key. It stops above the
+       ruler, so the keys (Exit among them) stay in reach. */
+    :scope:is(:fullscreen, [data-fullscreen]) .pl-index {
+      position: absolute;
+      inset-block: 0 var(--pl-fs-controls);
+      inset-inline: auto 0;
+      z-index: 3;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      align-content: start;
+      gap: 16px 12px;
+      width: min(420px, 42%);
+      margin: 0;
+      padding: var(--pl-pad);
+      border: 0;
+      border-inline-start: 1px solid var(--pl-line-strong);
+      border-block-end: 1px solid var(--pl-line-strong);
+      border-end-start-radius: var(--pl-radius-sm);
+      background: color-mix(in srgb, var(--pl-surface) 94%, transparent);
+      backdrop-filter: blur(14px);
+      contain: size;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      translate: 100% 0;
+      visibility: hidden;
+      transition:
+        translate 250ms var(--pl-ease),
+        visibility 0s linear 250ms;
+    }
+
+    :scope:is(:fullscreen, [data-fullscreen]) .pl-index:dir(rtl) {
+      translate: -100% 0;
+    }
+
+    :scope:is(:fullscreen, [data-fullscreen]) .pl-index[data-open] {
+      translate: 0 0;
+      visibility: visible;
+      transition:
+        translate 250ms var(--pl-ease),
+        visibility 0s linear 0s;
+    }
+
+    :scope:is(:fullscreen, [data-fullscreen]) .pl-index .pl-chapters {
+      grid-column: 1 / -1;
+    }
+
+    :scope:is(:fullscreen, [data-fullscreen]) .pl-index-close {
+      display: inline-flex;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    /* The Index key: in fullscreen, when there are chapters to list. */
+    :scope:is(:fullscreen, [data-fullscreen]):not([data-index="none"]) .pl-plate:has(.pl-chapters:not([hidden])) .pl-btn-index {
+      display: inline-flex;
+    }
+
+    .pl-btn-index[aria-expanded="true"] {
+      color: var(--pl-paper);
+      background: var(--pl-line-soft);
+    }
+
+    /* Narrow fullscreen (a phone held upright): no room for a side panel, so the index opens as a band
+       above the keys, the chapter strip small players already have. It rises into place. */
+    @container pl (width < 760px) {
+      :scope:is(:fullscreen, [data-fullscreen]) :is(.pl-index, .pl-index:dir(rtl)) {
+        inset-block: auto var(--pl-fs-controls);
+        inset-inline: 0;
+        width: auto;
+        padding: 12px var(--pl-pad);
+        border: 0;
+        border-block: 1px solid var(--pl-line-strong);
+        border-radius: 0;
+        contain: none;
+        overflow: visible;
+        opacity: 0;
+        translate: 0 12px;
+        transition:
+          translate 250ms var(--pl-ease),
+          opacity 250ms var(--pl-ease),
+          visibility 0s linear 250ms;
+      }
+
+      :scope:is(:fullscreen, [data-fullscreen]) .pl-index[data-open] {
+        opacity: 1;
+        translate: 0 0;
+        transition:
+          translate 250ms var(--pl-ease),
+          opacity 250ms var(--pl-ease),
+          visibility 0s linear 0s;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :scope:is(:fullscreen, [data-fullscreen]) .pl-index,
+      :scope:is(:fullscreen, [data-fullscreen]) .pl-index[data-open] {
+        transition: none;
+      }
+    }
+
+    /* Arabic is joined script: letter-spacing breaks the joins, so the spaced capitals of the
+       mono labels go plain. */
+    :scope:lang(ar) :is(.pl-head, .pl-label, .pl-btn-text, .pl-indicator, .pl-tooltip, .pl-menu-item) {
+      font-family: system-ui, "Noto Sans Arabic", "Segoe UI", sans-serif;
+    }
+
+    :scope:lang(ar) :is(.pl-head, .pl-label, .pl-btn, .pl-indicator, .pl-chapter-num) {
+      letter-spacing: 0;
+    }
+
+    /* The mono labels and keys take the theme's label weight. */
+    :is(.pl-head, .pl-label, .pl-btn, .pl-ruler-mark, .pl-chapter-num, .pl-indicator) {
+      font-weight: var(--pl-label-weight, 400);
+    }
+
+    /* ------------------------------------------------------------------ Options on the player */
+
+    /* The plate's number, from --plate-number. */
+    .pl-plate-number::before {
+      content: var(--plate-number, "01");
+    }
+
+    /* data-head="none": no head line. */
+    :scope[data-head="none"] .pl-head {
+      display: none;
+    }
+
+    /* data-index="none": no chapter index (the ruler still marks the chapters). */
+    :scope[data-index="none"] .pl-index {
+      display: none;
+    }
+
+    :scope[data-index="none"] .pl-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* data-index="start": the index column before the picture instead of after it. */
+    @container pl (width >= 760px) {
+      :scope[data-index="start"] .pl-body {
+        grid-template-columns: var(--pl-index-w) minmax(0, 1fr);
+      }
+
+      :scope[data-index="start"] .pl-index {
+        order: -1;
+        padding: var(--pl-bezel) var(--pl-gap) 0 0;
+        border-inline-start: 0;
+        border-inline-end: 1px solid var(--pl-line);
+        margin-inline: 0 var(--pl-gap);
+      }
+    }
+
+    /* data-ruler="sparse": only the tall tick every tenth, no minor ticks. */
+    :scope[data-ruler="sparse"] .pl-time-slider::before {
+      background: repeating-linear-gradient(90deg, var(--pl-line-strong) 0 1px, transparent 1px 10%) 0 0 / calc(100% + 1px) 12px no-repeat;
+    }
+
+    /* ------------------------------------------------------------------ Captions */
+
+    /* For a <video> in the page. A media element with its own shadow root keeps its captions there. */
+    video::cue {
+      font-family: var(--pl-mono);
+      font-size: 0.9em;
+      line-height: 1.45;
+      /* Captions sit on the picture, so they stay light on dark in every theme. */
+      color: #e9f2f0;
+      background: rgb(4 8 11 / 0.82);
+    }
+
+    /* ------------------------------------------------------------------ Misc */
+
+    .pl-status-announcer {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* ------------------------------------------------------------------ Scrollbars */
+
+    /* Menus, the index and the error dialog scroll behind a hairline, like the chapter strip.
+       Chromium and Safari draw it from the ::-webkit-scrollbar rules, which they ignore while
+       scrollbar-width or scrollbar-color is set, so both are reset there; Firefox keeps its thin one. */
+    @supports selector(::-webkit-scrollbar) {
+      .pl-menu,
+      .pl-index,
+      .pl-dialog {
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+      }
+    }
+
+    .pl-menu::-webkit-scrollbar,
+    .pl-index::-webkit-scrollbar,
+    .pl-dialog::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+
+    .pl-menu::-webkit-scrollbar-button,
+    .pl-index::-webkit-scrollbar-button,
+    .pl-dialog::-webkit-scrollbar-button {
+      display: none;
+    }
+
+    .pl-menu::-webkit-scrollbar-track,
+    .pl-index::-webkit-scrollbar-track,
+    .pl-dialog::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .pl-menu::-webkit-scrollbar-thumb,
+    .pl-index::-webkit-scrollbar-thumb,
+    .pl-dialog::-webkit-scrollbar-thumb {
+      border-radius: 4px;
+      background: var(--pl-line-strong);
+    }
+
+    /* ------------------------------------------------------------------ Preferences */
+
+    @media (prefers-reduced-motion: reduce) {
+      /* No spinning: a slow fade still says something is loading. */
+      .pl-spinner {
+        animation: pl-breathe 1.8s ease-in-out infinite alternate;
+      }
+    }
+
+    @keyframes pl-breathe {
+      from {
+        opacity: 0.35;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .pl-plate::after {
+        display: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .pl-plate,
+      .pl-btn,
+      .pl-chapter,
+      .pl-dialog,
+      .pl-menu,
+      .pl-tooltip,
+      .pl-time-slider-preview {
+        border: 1px solid CanvasText;
+      }
+
+      /* The tick that marks a menu's choice, and the ruler's ticks, keep their shapes in system colours. */
+      .pl-menu-item::before,
+      .pl-time-slider::before {
+        forced-color-adjust: none;
+      }
+
+      .pl-menu-item::before {
+        background: GrayText;
+      }
+
+      .pl-menu-item[aria-checked="true"]::before {
+        background: Highlight;
+      }
+
+      .pl-menu-item[data-highlighted] {
+        outline: 1px solid Highlight;
+        outline-offset: -1px;
+      }
+
+      :scope {
+        --pl-line: GrayText;
+        --pl-line-strong: GrayText;
+      }
+
+      .pl-plate::after {
+        display: none;
+      }
+
+      .pl-btn:focus-visible,
+      .pl-chapter:focus-visible,
+      .pl-time-slider-thumb:focus-visible,
+      .pl-volume-thumb:focus-visible,
+      .pl-time-current:focus-visible {
+        outline: 3px solid Highlight;
+      }
+
+      .pl-chapter[data-active] {
+        forced-color-adjust: none;
+        color: Highlight;
+      }
+
+      .pl-time-slider-fill,
+      .pl-volume-fill,
+      .pl-volume-thumb,
+      .pl-time-slider-thumb::before,
+      .pl-time-slider-thumb::after {
+        forced-color-adjust: none;
+        background: Highlight;
+      }
+
+      /* Keep the length of each slider visible: system colours drop the track backgrounds. */
+      .pl-time-slider-track,
+      .pl-volume-track {
+        forced-color-adjust: none;
+        background: GrayText;
+      }
+
+      .pl-time-slider-buffer {
+        forced-color-adjust: none;
+        background: CanvasText;
+      }
+
+      .pl-ruler-mark[data-active] {
+        forced-color-adjust: none;
+        color: Highlight;
+      }
+
+      .pl-status-word::before {
+        forced-color-adjust: none;
+        background: CanvasText;
+      }
+    }
+  }
+}

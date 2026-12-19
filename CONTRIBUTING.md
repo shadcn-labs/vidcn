@@ -20,11 +20,13 @@ Open [localhost:3000](http://localhost:3000) for the showcase or [localhost:3000
 
 ## Building and changing the registry
 
-`pnpm build` generates the registry and builds the Next.js site. Set `SITE_URL` to the deployment origin when hosting outside Vercel.
+vidcn is a pnpm + Turborepo monorepo. The docs site and registry live in [`apps/web`](apps/web); root scripts (`pnpm dev`, `pnpm build`, `pnpm registry:build`, `pnpm typecheck`) run through Turborepo. `pnpm build` generates the registry and builds the Next.js site. Set `SITE_URL` to the deployment origin when hosting outside Vercel.
 
-- Change installable source under `registry/components/` and update [`registry.json`](registry.json) when adding files or dependencies. Preserve relative imports as they will appear in the installed files.
+- Change installable source under `apps/web/registry/bases/` and update [`apps/web/registry.json`](apps/web/registry.json) when adding files or dependencies. Preserve relative imports as they will appear in the installed files.
+  - `registry/bases/videojs/skins/` holds the original challenge skins and `registry/bases/ui-sdk/skins/` their UI SDK variants (React, same design and options), documented under `content/docs/components/<base>/` with a `-skin` suffix.
+  - `registry/bases/videojs/ui/` and `registry/bases/ui-sdk/ui/` hold the same UI components built on Video.js UI and on [UI SDK](https://ui-sdk.dev). Keep both bases in sync: same file names, exports, and props. Items are named `<base>/<name>` with the same install target, and each base has its own docs folder under `content/docs/components/<base>/`, linked by the base switcher.
 - Keep the upstream license, attribution, and notices with the source. For new skins, include a link to the original source and verify that its license permits redistribution. Do not bundle demo media or fonts without permission.
-- Run `pnpm registry:build` after registry changes. It generates `public/r/*.json`; don't edit those files by hand.
+- Run `pnpm registry:build` after registry changes. It generates `apps/web/public/r/**/*.json`; don't edit those files by hand.
 - In a separate shadcn-configured app, point `@vidcn` at `http://localhost:3000/r/{name}.json` in `components.json` and run the install command from the component page. Update the docs and try the relevant live examples when behavior changes.
 
 ## Checks

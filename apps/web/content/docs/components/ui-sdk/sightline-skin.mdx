@@ -1,0 +1,111 @@
+---
+title: Sightline
+description: A React component by Ng Van Hung with a separate playback rail, chapter navigation, and A–B practice loops.
+---
+
+<ComponentPreview base="ui-sdk" name="sightline" />
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vidcn/ui-sdk/sightline
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @videojs/core@10.6.0 @videojs/react@10.6.0 @ui-sdk/react@0.1.0-beta.25 @ui-sdk/core@0.1.0-beta.25
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<RegistrySource name="ui-sdk/sightline" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+This is the **UI SDK** variant: the seek and volume sliders, Watch/Practice and speed toggle groups, transport buttons, and chapter rail are built on [UI SDK](https://ui-sdk.dev) behaviors and driven by the Video.js player store. The [Video.js variant](/docs/components/videojs/sightline-skin) has the same exports and props and installs to the same path.
+
+## Usage
+
+```tsx
+"use client";
+
+import { Video } from "@videojs/react/video";
+import { SightlinePlayer, SightlineSkin } from "@/components/vidcn/sightline";
+```
+
+```tsx
+export function Lesson() {
+  return (
+    <SightlinePlayer>
+      <SightlineSkin title="Practice film" sourceKey="film-01">
+        <Video src="/film.mp4" playsInline>
+          <track kind="chapters" src="/chapters.vtt" default />
+        </Video>
+      </SightlineSkin>
+    </SightlinePlayer>
+  );
+}
+```
+
+## Watch Mode
+
+Watch is the default. Use the player's Watch and Practice toggles to switch modes without resetting playback.
+
+<ComponentPreview base="ui-sdk" name="sightline-watch" />
+
+```tsx
+<SightlinePlayer>
+  <SightlineSkin initialMode="watch" sourceKey="film-01" title="Practice film">
+    <Video src="/film.mp4" playsInline>
+      <track default kind="chapters" src="/chapters.vtt" />
+    </Video>
+  </SightlineSkin>
+</SightlinePlayer>
+```
+
+## Practice Mode
+
+Set `initialMode="practice"` to open with playback speeds and A–B loop controls. Looping requires finite, seekable media. Pass a new `sourceKey` when changing assets.
+
+<ComponentPreview base="ui-sdk" name="sightline-practice" />
+
+```tsx
+<SightlinePlayer>
+  <SightlineSkin
+    initialMode="practice"
+    sourceKey="film-01"
+    title="Practice film"
+  >
+    <Video src="/film.mp4" playsInline>
+      <track default kind="chapters" src="/chapters.vtt" />
+    </Video>
+  </SightlineSkin>
+</SightlinePlayer>
+```
+
+## Credits
+
+Created by **Ng Van Hung**.
+
+- [Source](https://github.com/ngvanhung90/sightline-videojs-v10)
+- [Demo](https://sightline-player.ng-van-hung90.chatgpt.site)

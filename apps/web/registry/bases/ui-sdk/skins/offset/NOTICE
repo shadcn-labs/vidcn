@@ -1,0 +1,16 @@
+OFFSET — Two moments. One frame.
+Created by Chizzydev for the Video.js Skins Design Challenge.
+Source: https://github.com/chizzydev/offset-videojs-skin/tree/373895c4612014e5098c2fbebb4411e0980c05dd/src
+Original skin source is licensed under Apache-2.0; see LICENSE.
+
+vidcn changes: a UI SDK reimplementation of the skin's controls. The play,
+fullscreen, pin, repin, and clear buttons use UI SDK Button and Toolbar; mute
+and the pin/clear switch use UI SDK Toggle; the Wipe/Duo/Onion switch is a UI
+SDK ToggleGroup inside a Toolbar; the playback position, the reference marker,
+the wipe divider, and the wipe and reference opacity ranges are UI SDK Sliders;
+the media error dialog is a UI SDK Dialog kept inside the player. Player state
+and actions still come from the Video.js 10.6.0 player store. Every style rule
+is scoped to .offset-player and adapted to the new markup; R and Escape respond
+only when focus is inside the player; initialMode ('wipe' | 'duo' | 'onion') and
+initialReference props open on a comparison view with a pinned reference. No
+demo site, app shell, or footage is distributed in this port.

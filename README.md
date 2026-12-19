@@ -17,15 +17,16 @@
 </p>
 
 <p align="center">
-  <a href="./content/docs/(root)/index.mdx">Get Started</a> ·
-  <a href="./content/docs/(root)/installation.mdx">Installation</a> ·
-  <a href="./content/docs/components/index.mdx">Components</a> ·
-  <a href="./content/docs/(root)/registry.mdx">Registry</a>
+  <a href="./apps/web/content/docs/(root)/index.mdx">Get Started</a> ·
+  <a href="./apps/web/content/docs/(root)/installation.mdx">Installation</a> ·
+  <a href="./apps/web/content/docs/components/index.mdx">Components</a> ·
+  <a href="./apps/web/content/docs/(root)/registry.mdx">Registry</a>
 </p>
 
 ## Features
 
 - 🎬 **React and HTML skins** — Compose React controls with Video.js primitives or mount an HTML player from a client entry.
+- 🧩 **Two bases** — Every skin and media component (seek bar, volume, speed menu, chapters, transcript, playlist) ships on Video.js UI or [UI SDK](https://ui-sdk.dev).
 - 👀 **Live previews** — Try each player, theme, and mode in the documentation.
 - 🎨 **Editable source** — Own the controls and styles in your project; Video.js handles playback.
 - 📦 **shadcn CLI or manual install** — Each component page includes both paths and a usage example.
@@ -48,10 +49,14 @@ The site code is [MIT](LICENSE). The redistributed skins retain their original A
 
 ## Credits
 
-- [Frame](content/docs/components/frame-skin.mdx) by Olive Bishop (React).
-- [Field](content/docs/components/field-skin.mdx) by Zazzy (HTML).
-- [Sightline](content/docs/components/sightline-skin.mdx) by Nguyen Van Hung (React).
-- [Tactile](content/docs/components/tactile-paper-key.mdx) by Dorin Stratan / Promopark Studio (HTML).
+- [Frame](apps/web/content/docs/components/videojs/frame-skin.mdx) by Olive Bishop (React).
+- [Field](apps/web/content/docs/components/videojs/field-skin.mdx) by Zazzy (HTML).
+- [Sightline](apps/web/content/docs/components/videojs/sightline-skin.mdx) by Nguyen Van Hung (React).
+- [Tactile](apps/web/content/docs/components/videojs/tactile-skin.mdx) by Dorin Stratan / Promopark Studio (HTML).
+- [Red Thread](apps/web/content/docs/components/videojs/red-thread-skin.mdx) by Valerio Donfrancesco (HTML).
+- [Slate](apps/web/content/docs/components/videojs/slate-skin.mdx) by Ammar Yasir (HTML).
+- [Plate](apps/web/content/docs/components/videojs/plate-skin.mdx) by Alexandru Trofaniuc / Quick Flow (HTML).
+- [Offset](apps/web/content/docs/components/videojs/offset-skin.mdx) by Chizzydev (React).
 
 ## Contributors
 

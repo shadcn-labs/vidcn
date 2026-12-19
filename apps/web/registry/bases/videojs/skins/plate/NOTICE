@@ -1,0 +1,60 @@
+Plate
+Created by Alexandru Trofaniuc / Quick Flow (quickflow.dev) for the Video.js Skins Design Challenge.
+Source: https://github.com/alexandru-quickflow/videojs-skin-plate/tree/90ad4275081c1f9c1231cf81535ad9cfa4ae21a2/src
+Challenge entry: https://contra.com/community/PKykejOz-plate-diagram-inspired-videojs-skin-with-chapters
+Original skin source is licensed under Apache-2.0; see LICENSE.
+
+Upstream NOTICE:
+
+  Plate, a Video.js skin
+  Copyright 2026 Alexandru Trofaniuc, Quick Flow (quickflow.dev)
+
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+  This skin bundles or loads the following third-party work:
+
+  - Video.js v10 (@videojs/html, @videojs/core and related packages)
+    Apache License 2.0. https://github.com/videojs/v10
+  - Newsreader, by Production Type
+    SIL Open Font License 1.1. Served through @fontsource/newsreader.
+  - JetBrains Mono, by JetBrains
+    SIL Open Font License 1.1. Served through @fontsource/jetbrains-mono.
+  - Phosphor Icons, by Phosphor Icons
+    MIT License. Served through @phosphor-icons/core.
+  - @videojs/mux-video and hls.js, used by the embed build
+    Apache License 2.0.
+
+vidcn changes: updated from @videojs/html 10.3.0 to 10.6.0; packaged the markup as a
+TypeScript template with a native video in the media slot; added a browser mount with
+theme, locale, title and chapters options and full cleanup for React page lifecycles;
+limited the shared Video.js scaffold style rules to Plate players. The embed build, Mux
+media element, workbench, fonts and footage are not distributed in this port: Plate's
+font stacks fall back to Georgia and ui-monospace unless the host serves Newsreader and
+JetBrains Mono.
+
+The play, pause, replay, volume, muted, fullscreen, more, picture-in-picture, AirPlay,
+cast, captions and quality glyphs are Phosphor Icons 2.1.1 paths, inlined in
+video/icons.ts from @phosphor-icons/core.
+https://github.com/phosphor-icons/core/blob/main/LICENSE
+
+MIT License
+
+Copyright (c) 2023 Phosphor Icons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

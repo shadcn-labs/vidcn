@@ -1,0 +1,135 @@
+---
+title: Field
+description: Zazzy’s field-recorder skin with UI SDK keys, a tape counter, and a thumb-wheel for volume.
+---
+
+<ComponentPreview base="ui-sdk" name="field" />
+
+This is the **UI SDK** variant: the same design rebuilt as React components whose controls use [UI SDK](https://ui-sdk.dev) behaviors and drive the Video.js player store. See the [Video.js variant](/docs/components/videojs/field-skin) for the original skin.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vidcn/ui-sdk/field
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @videojs/react@10.6.0 @videojs/core@10.6.0 @ui-sdk/react@0.1.0-beta.25 @ui-sdk/core@0.1.0-beta.25
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<RegistrySource name="ui-sdk/field" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client";
+
+import { Video } from "@videojs/react/video";
+import { FieldPlayer, FieldSkin } from "@/components/vidcn/field";
+```
+
+```tsx
+export function Film() {
+  return (
+    <FieldPlayer>
+      <FieldSkin title="Film" theme="ink">
+        <Video src="/film.mp4" playsInline>
+          <track default kind="chapters" src="/chapters.vtt" />
+        </Video>
+      </FieldSkin>
+    </FieldPlayer>
+  );
+}
+```
+
+## Putty
+
+<ComponentPreview base="ui-sdk" name="field-putty" />
+
+```tsx
+<FieldPlayer>
+  <FieldSkin theme="putty">
+    <Video src="/film.mp4" playsInline />
+  </FieldSkin>
+</FieldPlayer>
+```
+
+## Ink
+
+<ComponentPreview base="ui-sdk" name="field-ink" />
+
+```tsx
+<FieldPlayer>
+  <FieldSkin theme="ink">
+    <Video src="/film.mp4" playsInline />
+  </FieldSkin>
+</FieldPlayer>
+```
+
+## Liquid
+
+<ComponentPreview base="ui-sdk" name="field-liquid" />
+
+```tsx
+<FieldPlayer>
+  <FieldSkin theme="liquid">
+    <Video src="/film.mp4" playsInline />
+  </FieldSkin>
+</FieldPlayer>
+```
+
+## Holiday Snow
+
+<ComponentPreview base="ui-sdk" name="field-holiday-snow" />
+
+```tsx
+<FieldPlayer>
+  <FieldSkin theme="holiday-snow">
+    <Video src="/film.mp4" playsInline />
+  </FieldSkin>
+</FieldPlayer>
+```
+
+## Holiday Pine
+
+<ComponentPreview base="ui-sdk" name="field-holiday-pine" />
+
+```tsx
+<FieldPlayer>
+  <FieldSkin theme="holiday-pine">
+    <Video src="/film.mp4" playsInline />
+  </FieldSkin>
+</FieldPlayer>
+```
+
+## Credits
+
+Created by **Zazzy**.
+
+- [Source](https://github.com/zazzygfx/field-skin)
+- [Demo](https://field-skin.netlify.app)

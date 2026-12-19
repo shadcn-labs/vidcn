@@ -1,0 +1,22 @@
+{
+  "title": "Video.js",
+  "pages": [
+    "index",
+    "---Skins---",
+    "frame-skin",
+    "field-skin",
+    "sightline-skin",
+    "tactile-skin",
+    "red-thread-skin",
+    "slate-skin",
+    "plate-skin",
+    "offset-skin",
+    "---Media---",
+    "seek-bar",
+    "volume-control",
+    "playback-speed-menu",
+    "chapter-list",
+    "transcript",
+    "playlist"
+  ]
+}

@@ -1,0 +1,1577 @@
+/* SIGHTLINE Guide Deck — surfaces, two meaningful rails, one accent. */
+.sightline {
+  --sl-accent: var(--media-accent-color, #d9ef9b);
+  --sl-accent-ink: var(--media-accent-text-color, #182019);
+  --sl-bg: #171d1b;
+  --sl-panel: #222b26;
+  --sl-text: #f2f3e9;
+  --sl-muted: #b8c2b8;
+  --sl-line: #4b574e;
+  --sl-motion: 150ms;
+  --sl-radius: var(--media-border-radius, 16px);
+  display: block;
+  position: relative;
+  container: sightline / inline-size;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #4b574e;
+  border-radius: var(--sl-radius);
+  color: var(--sl-text);
+  background: var(--sl-bg);
+  font: 400 14px/1.4 var(--media-font-family, "Segoe UI", system-ui, sans-serif);
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+  text-align: start;
+}
+.sightline *,
+.sightline *::before,
+.sightline *::after {
+  box-sizing: border-box;
+}
+.sightline button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 7px;
+  padding: 8px 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sightline button:disabled,
+.sightline button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.sightline :focus-visible,
+.sightline .sl-thumb:has(:focus-visible),
+.sightline .sl-volume-thumb:has(:focus-visible) {
+  outline: 2px solid var(--sl-accent);
+  outline-offset: 3px;
+  z-index: 5;
+}
+/* UI SDK sliders focus a visually hidden native range inside the thumb; the thumb draws the ring. */
+.sightline .sl-thumb :focus-visible,
+.sightline .sl-volume-thumb :focus-visible {
+  outline: none;
+}
+/* The Collapsible root around the rails and the chapter panel adds no box. */
+.sl-chapter-scope {
+  display: contents;
+}
+.sightline svg {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+.sightline .sl-icon {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  position: relative;
+}
+.sl-screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #0b110f;
+}
+.sl-screen video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(56svh, 720px);
+  object-fit: contain;
+}
+.sl-screen video::cue {
+  background: #101810f2;
+  color: #fff;
+  font:
+    500 19px/1.5 "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+.sl-deck {
+  padding: 18px 24px 0;
+}
+.sl-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 44px;
+  margin-bottom: 7px;
+}
+.sl-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.sl-title > div {
+  min-width: 0;
+}
+.sl-title strong {
+  display: block;
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.sl-title div > span {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--sl-muted);
+}
+.sl-brand-rails {
+  display: flex;
+  width: 22px;
+  height: 26px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 0 22px;
+}
+.sl-brand-rails i {
+  height: 3px;
+  background: var(--sl-accent);
+}
+.sl-brand-rails i:last-child {
+  width: 70%;
+}
+.sl-mode {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 3px;
+  gap: 3px;
+  border: 1px solid var(--sl-line);
+  border-radius: 10px;
+  background: #111713;
+}
+.sl-mode button {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  padding: 8px 14px;
+  color: var(--sl-muted);
+  font-size: 12px;
+  transition:
+    background var(--sl-motion),
+    color var(--sl-motion);
+}
+.sl-mode button[aria-pressed="true"] {
+  color: var(--sl-accent-ink);
+  background: var(--sl-accent);
+}
+.sl-mode button > span {
+  font-size: 16px;
+}
+.sl-rails {
+  position: relative;
+  padding: 0 6px;
+}
+.sl-rail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--sl-muted);
+  font-size: 10px;
+  letter-spacing: 0.055em;
+  padding-top: 7px;
+}
+.sl-rail-name {
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.sl-timeline {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 36px;
+  touch-action: none;
+  cursor: pointer;
+}
+.sl-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background: #67756a;
+  border-radius: 3px;
+}
+.sl-buffer,
+.sl-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: inherit;
+}
+.sl-buffer {
+  width: var(--media-slider-buffer);
+  background: #9ba99d;
+}
+.sl-fill {
+  background: var(--sl-accent);
+}
+/* Position and edge alignment come from the UI SDK thumb's inline style. */
+.sl-thumb {
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--sl-bg);
+  border-radius: 50%;
+  background: var(--sl-accent);
+  box-shadow: 0 0 0 1px var(--sl-accent);
+}
+.sl-preview {
+  display: none;
+  position: absolute;
+  bottom: 34px;
+  inset-inline-start: var(--media-slider-pointer);
+  transform: translateX(-50%);
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #8e9d8c;
+  border-radius: 7px;
+  background: #0c130e;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.sl-preview[data-visible] {
+  display: flex;
+}
+.sl-guide {
+  position: relative;
+  height: 9px;
+  margin: 1px 0 4px;
+}
+.sl-guide-base {
+  position: absolute;
+  inset: 0;
+  border-bottom: 1px solid #b1bdaa;
+}
+.sl-guide-segment {
+  position: absolute;
+  top: 0;
+  height: 6px;
+  border-inline-end: 4px solid var(--sl-bg);
+  background: #4f6051;
+}
+.sl-guide-segment.is-current {
+  background: #b7c9ab;
+}
+.sl-loop-range {
+  position: absolute;
+  top: 0;
+  height: 8px;
+  background: var(--sl-accent);
+  border: 1px solid var(--sl-accent);
+}
+.sl-point {
+  position: absolute;
+  top: -5px;
+  width: 18px;
+  font-size: 10px;
+  line-height: 19px;
+  font-weight: 750;
+  text-align: center;
+  border-radius: 3px;
+  background: var(--sl-accent);
+  color: var(--sl-accent-ink);
+  z-index: 1;
+}
+.sl-point-b {
+  transform: translateX(-100%);
+}
+.sl-guide-meta {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sightline .sl-chapter-trigger {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: start;
+  padding: 6px 0;
+}
+.sl-step-number {
+  color: var(--sl-accent);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  min-width: 24px;
+}
+.sl-step-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sl-step-copy > span {
+  color: var(--sl-muted);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sl-step-copy strong {
+  font-weight: 500;
+  font-size: 12px;
+}
+.sl-chapter-trigger svg {
+  width: 18px;
+  height: 18px;
+  margin-inline-start: 6px;
+  color: var(--sl-muted);
+}
+.sl-open-word,
+.sl-guide-hint {
+  color: var(--sl-muted);
+  font-size: 10px;
+}
+.sl-loop-summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: end;
+  font-size: 11px;
+}
+.sl-loop-summary b,
+.sl-loop-summary small {
+  display: block;
+}
+.sl-loop-summary b {
+  font-weight: 500;
+  color: var(--sl-accent);
+}
+.sl-loop-summary small {
+  color: var(--sl-muted);
+  font-size: 10px;
+  margin-top: 2px;
+}
+.sightline .sl-loop-summary button {
+  border: 1px solid #7b8e72;
+  font-size: 11px;
+  padding: 8px 12px;
+}
+.sl-chapters {
+  margin: 4px 0 14px;
+  border: 1px solid #62705e;
+  border-radius: 9px;
+  background: #202a22;
+  overflow: hidden;
+  animation: sl-reveal var(--sl-motion) ease-out;
+}
+.sl-chapter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-start: 14px;
+  color: var(--sl-muted);
+  font-size: 11px;
+  border-bottom: 1px solid #465345;
+}
+.sl-chapter-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  margin: 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  outline: none;
+}
+.sl-chapter-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 10px 14px;
+  border-inline-end: 1px solid #465345;
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+}
+.sl-chapter-index {
+  color: #b9c7ad;
+  font-size: 10px;
+}
+.sl-chapters strong {
+  font-weight: 500;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.sl-chapter-time {
+  margin-inline-start: auto;
+  color: var(--sl-muted);
+  font-size: 10px;
+}
+.sl-chapter-option[aria-current="true"] {
+  box-shadow: inset 0 -2px var(--sl-accent);
+  background: #303c2c;
+}
+.sl-empty {
+  margin: 0;
+  padding: 16px;
+  color: var(--sl-muted);
+  font-size: 12px;
+}
+.sl-transport {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 54px;
+  border-top: 1px solid #475345;
+  padding: 5px 0;
+}
+.sightline .sl-play {
+  border-radius: 50%;
+  color: var(--sl-accent-ink);
+  background: var(--sl-accent);
+  margin-inline-end: 3px;
+}
+.sl-back > span {
+  position: relative;
+  font-size: 28px;
+  line-height: 1;
+}
+.sl-back small {
+  position: absolute;
+  top: 10px;
+  left: 7px;
+  font-size: 9px;
+}
+.sl-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.sl-time-divider {
+  color: #92a08c;
+}
+.sl-spacer {
+  flex: 1;
+  min-width: 0;
+}
+.sl-volume {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.sl-volume-slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 64px;
+  height: 44px;
+}
+.sl-volume-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.sl-volume-track {
+  position: relative;
+  height: 3px;
+  background: #71806e;
+  width: 100%;
+}
+.sl-volume-fill {
+  background: var(--sl-accent);
+}
+.sl-volume-thumb {
+  width: 8px;
+  height: 8px;
+  background: var(--sl-accent);
+  border-radius: 50%;
+}
+.sl-active-dot {
+  display: none;
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  bottom: 3px;
+  border-radius: 50%;
+  background: var(--sl-accent);
+}
+.sl-cc[data-active] .sl-active-dot,
+.sl-cc[aria-pressed="true"] .sl-active-dot {
+  display: block;
+}
+.sl-practice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 12px 0 14px;
+  border-top: 1px solid #475345;
+  animation: sl-reveal var(--sl-motion) ease-out;
+}
+.sl-practice-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-inline-end: auto;
+}
+.sl-practice-label > span:last-child {
+  font-size: 10px;
+  color: var(--sl-muted);
+}
+.sl-kicker {
+  color: var(--sl-accent);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sl-rates {
+  display: flex;
+  gap: 3px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.sl-rates button {
+  min-width: 44px;
+  font-size: 12px;
+  padding-inline: 9px;
+}
+.sl-rates button[aria-pressed="true"] {
+  background: var(--sl-accent);
+  color: var(--sl-accent-ink);
+}
+.sl-loop-buttons {
+  display: flex;
+  gap: 6px;
+}
+.sl-loop-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #63765b;
+  padding: 7px 11px;
+  white-space: nowrap;
+  font-size: 11px;
+}
+.sl-loop-buttons b {
+  width: 18px;
+  border: 1px solid #a1b48f;
+  border-radius: 3px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.sl-loop-buttons .sl-reset {
+  border-color: transparent;
+  color: var(--sl-muted);
+}
+.sl-reset svg {
+  width: 19px;
+  height: 19px;
+}
+.sl-loop-note {
+  width: 100%;
+  margin: 0;
+  color: var(--sl-muted);
+  font-size: 11px;
+}
+.sl-footnote {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid #475345;
+  color: var(--sl-muted);
+  font-size: 9px;
+  padding: 11px 0 13px;
+}
+.sl-footnote > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #d5dfcb;
+  letter-spacing: 0.15em;
+}
+.sl-tiny-rails {
+  color: var(--sl-accent);
+}
+.sl-loading,
+.sl-error,
+.sl-ended {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  background: #101811ed;
+  color: #f4f6ef;
+}
+.sl-loading {
+  display: none;
+  pointer-events: none;
+  font-size: 13px;
+}
+.sl-loading[data-visible] {
+  display: flex;
+}
+.sl-loader {
+  width: 32px;
+  height: 3px;
+  background: var(--sl-accent);
+  animation: sl-breathe 1s ease-in-out infinite alternate;
+}
+.sl-error h3 {
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 500;
+  margin: 0;
+}
+.sl-error p {
+  color: #c6d1bf;
+  margin: 0;
+}
+.sl-error button,
+.sightline .sl-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #9fb18a;
+}
+.sl-ended > span {
+  font-size: 20px;
+}
+.sl-sr {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.sightline:fullscreen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+}
+.sightline:fullscreen .sl-screen {
+  flex: 1;
+  min-height: 0;
+}
+.sightline:fullscreen .sl-screen video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  max-height: none;
+  min-height: 0;
+}
+.sightline:fullscreen .sl-deck {
+  flex: 0 0 auto;
+}
+@keyframes sl-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sl-breathe {
+  to {
+    opacity: 0.35;
+    transform: scaleX(0.5);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .sightline button:enabled:where(:not([aria-disabled="true"])):hover,
+  .sl-chapter-option:hover,
+  .sl-chapter-option[data-highlighted] {
+    background: #ffffff10;
+  }
+  .sightline button.sl-play:enabled:hover,
+  .sl-mode button[aria-pressed="true"]:hover,
+  .sl-rates button[aria-pressed="true"]:hover {
+    background: var(--sl-accent);
+    filter: brightness(0.95);
+  }
+}
+@container sightline (width < 900px) {
+  .sl-practice-label {
+    display: none;
+  }
+  .sl-practice {
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+  .sl-loop-buttons button {
+    padding-inline: 9px;
+  }
+}
+@container sightline (width < 620px) {
+  .sl-deck {
+    padding: 12px 14px 0;
+  }
+  .sl-context {
+    gap: 10px;
+    margin-bottom: 1px;
+  }
+  .sl-title strong {
+    font-size: 14px;
+  }
+  .sl-title div > span {
+    font-size: 10px;
+  }
+  .sl-brand-rails {
+    display: none;
+  }
+  .sl-mode button {
+    min-width: 65px;
+    padding: 7px 11px;
+  }
+  .sl-mode button > span {
+    display: none;
+  }
+  .sl-open-word,
+  .sl-rail-heading,
+  .sl-guide-hint {
+    display: none;
+  }
+  .sl-timeline {
+    height: 44px;
+  }
+  .sl-guide-meta {
+    min-height: 44px;
+  }
+  .sl-chapter-trigger svg {
+    margin-inline-start: 0;
+  }
+  .sl-loop-summary {
+    gap: 7px;
+  }
+  .sightline .sl-loop-summary button {
+    padding: 7px 8px;
+    font-size: 10px;
+  }
+  .sl-loop-summary b {
+    font-size: 10px;
+  }
+  .sl-step-copy strong {
+    font-size: 11px;
+  }
+  .sl-chapter-list {
+    display: block;
+    max-height: min(30svh, 220px);
+  }
+  .sl-chapter-option {
+    min-height: 48px;
+    border-bottom: 1px solid #465345;
+    border-inline-end: 0;
+  }
+  .sl-transport {
+    gap: 3px;
+  }
+  .sl-volume-slider {
+    display: none;
+  }
+  .sl-practice {
+    padding: 2px 0 4px;
+    gap: 4px;
+  }
+  .sl-rates {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .sl-rates button {
+    flex: 1;
+  }
+  .sl-loop-buttons {
+    width: 100%;
+    gap: 5px;
+  }
+  .sl-loop-buttons button {
+    flex: 1;
+  }
+  .sl-footnote {
+    padding: 9px 0;
+    font-size: 8px;
+  }
+  .sl-screen video {
+    max-height: 50svh;
+  }
+}
+@container sightline (width < 410px) {
+  .sl-deck {
+    padding: 8px 10px 0;
+  }
+  .sl-title div > span {
+    display: none;
+  }
+  .sl-mode {
+    padding: 2px;
+  }
+  .sl-mode button {
+    min-width: 61px;
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+  .sl-context {
+    gap: 5px;
+  }
+  .sl-back {
+    display: none !important;
+  }
+  .sl-time {
+    gap: 5px;
+    font-size: 11px;
+  }
+  .sl-step-number {
+    font-size: 16px;
+    min-width: 20px;
+  }
+  .sl-step-copy strong {
+    max-width: 120px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  .sl-step-copy > span {
+    font-size: 8px;
+  }
+  .sl-guide-meta {
+    gap: 6px;
+  }
+  .sl-guide-meta:has(.sl-loop-summary) .sl-step-copy strong {
+    max-width: 82px;
+  }
+  .sl-guide-meta:has(.sl-loop-summary) .sl-chapter-trigger svg {
+    display: none;
+  }
+  .sl-transport {
+    min-height: 49px;
+    padding: 2px 0;
+  }
+  .sl-footnote {
+    display: none;
+  }
+  .sl-screen video {
+    max-height: 50svh;
+  }
+  .sl-loop-summary small {
+    font-size: 9px;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .sl-screen video {
+    max-height: 40svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sightline {
+    --sl-motion: 0ms;
+  }
+  .sightline *,
+  .sightline *::before,
+  .sightline *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  .sightline {
+    --sl-bg: Canvas;
+    --sl-panel: Canvas;
+    --sl-text: CanvasText;
+    --sl-muted: CanvasText;
+    --sl-line: ButtonBorder;
+    --sl-accent: Highlight;
+    --sl-accent-ink: HighlightText;
+    border-color: CanvasText;
+  }
+  .sightline button {
+    border: 1px solid ButtonBorder;
+  }
+  .sl-track,
+  .sl-guide-base,
+  .sl-guide-segment {
+    border: 1px solid CanvasText;
+  }
+  .sl-thumb,
+  .sl-fill,
+  .sl-loop-range {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .sightline .sl-mode button[aria-pressed="true"],
+  .sightline .sl-rates button[aria-pressed="true"],
+  .sightline .sl-play,
+  .sightline .sl-point {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+  .sightline button.sl-play:enabled:hover {
+    background: Highlight;
+    color: HighlightText;
+    filter: none;
+  }
+  .sl-chapters [aria-current="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+
+@media (max-height: 600px) and (orientation: portrait) {
+  .sl-screen video {
+    max-height: 43svh;
+  }
+}
+
+@media (min-width: 1600px) {
+  .sightline:fullscreen .sl-deck {
+    padding: 18px 34px 0;
+  }
+  .sightline:fullscreen .sl-title strong {
+    font-size: 20px;
+  }
+  .sightline:fullscreen .sl-title div > span {
+    font-size: 13px;
+  }
+  .sightline:fullscreen .sl-mode button,
+  .sightline:fullscreen .sl-rates button {
+    font-size: 16px;
+    min-width: 62px;
+  }
+  .sightline:fullscreen .sl-mode button {
+    min-width: 102px;
+  }
+  .sightline:fullscreen .sl-time {
+    font-size: 16px;
+  }
+  .sightline:fullscreen .sl-step-copy strong {
+    font-size: 16px;
+  }
+  .sightline:fullscreen .sl-step-copy > span,
+  .sightline:fullscreen .sl-open-word {
+    font-size: 11px;
+  }
+  .sightline:fullscreen .sl-loop-summary,
+  .sightline:fullscreen .sl-loop-summary b {
+    font-size: 15px;
+  }
+  .sightline:fullscreen .sl-loop-summary small {
+    font-size: 12px;
+  }
+  .sightline:fullscreen .sl-loop-summary button,
+  .sightline:fullscreen .sl-loop-buttons button {
+    font-size: 14px;
+  }
+  .sightline:fullscreen .sl-chapters strong {
+    font-size: 15px;
+  }
+  .sightline:fullscreen .sl-screen video::cue {
+    font-size: 24px;
+  }
+}
+
+/* Compact practice is deliberate disclosure: one clear entry, shared stop action. */
+.sl-practice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+.sightline .sl-tools-trigger {
+  display: none;
+}
+@container sightline (width < 620px) {
+  .sl-practice {
+    display: block;
+  }
+  /* Keep native captions legible without covering a portrait lesson's lower diagrams. */
+  .sl-screen video::cue {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .sightline .sl-tools-trigger {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 2px;
+    text-align: start;
+    font-size: 12px;
+  }
+  .sl-tools-trigger > span:first-of-type {
+    margin-inline-end: auto;
+  }
+  .sl-tools-trigger svg {
+    width: 19px;
+    height: 19px;
+    color: var(--sl-accent);
+  }
+  .sl-tools-trigger b {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--sl-accent);
+  }
+  .sl-practice-actions {
+    display: none;
+    width: 100%;
+    gap: 4px;
+    padding-top: 4px;
+  }
+  .sl-practice[data-tools-open] .sl-practice-actions {
+    display: flex;
+  }
+  .sl-screen video {
+    max-height: 60svh;
+  }
+}
+@media (max-height: 600px) and (orientation: portrait) {
+  .sl-screen video {
+    max-height: 53svh;
+  }
+}
+
+/* ROUND1: two aligned rails; chapter structure and bounded repeat are the identity. */
+.sl-deck {
+  padding-top: 16px;
+}
+.sl-context {
+  margin-bottom: 10px;
+}
+.sl-title strong {
+  font-size: 18px;
+  letter-spacing: -0.025em;
+}
+.sl-title div > span {
+  font-size: 12px;
+}
+.sl-mode button {
+  font-size: 14px;
+}
+.sl-rails {
+  padding: 0;
+}
+.sl-playback-rail,
+.sl-guide-rail {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+}
+.sl-rail-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.sl-rail-detail {
+  color: var(--sl-muted);
+  font-size: 12px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.sl-timeline {
+  height: 44px;
+}
+.sl-track {
+  height: 4px;
+  background: #536057;
+}
+.sl-thumb {
+  width: 14px;
+  height: 14px;
+}
+.sl-guide-rail {
+  min-height: 48px;
+}
+.sl-guide {
+  height: 20px;
+  margin: 10px 0;
+}
+.sl-guide-base {
+  border: 1px solid #667565;
+  border-radius: 2px;
+  background: #1d261f;
+}
+.sl-guide[data-state="empty"] .sl-guide-base {
+  border-style: dashed;
+  background: transparent;
+}
+.sl-guide-segment {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  padding-inline-start: 8px;
+  overflow: hidden;
+  border-inline-end: 4px solid var(--sl-bg);
+  background: #354337;
+  box-shadow: inset 0 -1px #73836f;
+  color: #d9e0d1;
+  transition:
+    background var(--sl-motion),
+    color var(--sl-motion);
+}
+.sl-guide-index {
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 500;
+}
+.sl-guide-segment.is-current {
+  background: #a9bf91;
+  color: #182019;
+  box-shadow: inset 0 -3px var(--sl-accent);
+}
+.sl-guide-segment.is-current .sl-guide-index {
+  font-weight: 750;
+}
+.sl-loop-range {
+  top: -3px;
+  height: 26px;
+  border: 2px solid var(--sl-accent);
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    135deg,
+    #d9ef9b18 0 3px,
+    #111a11cc 3px 7px
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+.sl-loop-progress {
+  display: block;
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  height: 4px;
+  max-width: 100%;
+  background: var(--sl-accent);
+}
+.sl-point {
+  top: -8px;
+  width: 18px;
+  line-height: 18px;
+  font-size: 12px;
+  font-weight: 750;
+  border-radius: 2px;
+  z-index: 3;
+}
+.sl-point-a {
+  border-inline-start: 2px solid currentColor;
+}
+.sl-point-b {
+  top: 10px;
+  border-inline-end: 2px solid currentColor;
+}
+.sl-guide-meta {
+  min-height: 62px;
+  gap: 16px;
+}
+.sl-step-number {
+  font-size: 24px;
+  min-width: 30px;
+}
+.sl-step-copy > span {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.sl-step-copy strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.sl-open-word {
+  font-size: 12px;
+}
+.sl-loop-summary {
+  gap: 14px;
+  font-size: 13px;
+}
+.sl-loop-summary small {
+  font-size: 12px;
+}
+.sightline .sl-loop-summary button {
+  font-size: 13px;
+  min-height: 44px;
+  border: 1px solid var(--sl-accent);
+  color: var(--sl-text);
+  background: #273223;
+}
+.sl-chapters {
+  margin-top: 2px;
+}
+.sl-chapter-heading,
+.sl-chapter-index,
+.sl-chapter-time {
+  font-size: 12px;
+}
+.sl-chapters strong {
+  font-size: 14px;
+}
+.sl-transport {
+  min-height: 58px;
+  border-top: 1px solid var(--sl-line);
+}
+.sl-time {
+  font-size: 14px;
+}
+.sl-practice {
+  padding: 10px 0 12px;
+  border-top: 0;
+}
+.sl-kicker {
+  font-size: 12px;
+  letter-spacing: 0.07em;
+}
+.sl-practice-label > span:last-child {
+  font-size: 12px;
+}
+.sl-rates button {
+  font-size: 14px;
+}
+.sl-loop-buttons button {
+  font-size: 13px;
+}
+.sl-loop-buttons b {
+  font-size: 12px;
+}
+.sl-loop-note {
+  font-size: 12px;
+}
+.sl-feedback {
+  margin: 0;
+  padding: 0 0 12px;
+  color: var(--sl-accent);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.sl-feedback:empty {
+  display: none;
+}
+.sl-footnote {
+  display: none;
+}
+
+@container sightline (width < 900px) {
+  .sl-practice-actions {
+    flex: 1;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+}
+@container sightline (width < 620px) {
+  .sl-deck {
+    padding: 12px 14px 0;
+  }
+  .sl-context {
+    margin-bottom: 6px;
+    align-items: center;
+  }
+  .sl-title strong {
+    font-size: 16px;
+  }
+  .sl-title div > span {
+    font-size: 12px;
+  }
+  .sl-mode button {
+    font-size: 12px;
+  }
+  .sl-playback-rail,
+  .sl-guide-rail {
+    grid-template-columns: 62px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+  .sl-rail-label,
+  .sl-rail-detail {
+    font-size: 12px;
+  }
+  .sl-guide-rail {
+    min-height: 44px;
+  }
+  .sl-guide-segment {
+    padding-inline-start: 4px;
+    border-inline-end-width: 3px;
+  }
+  .sl-guide-meta {
+    min-height: 56px;
+    gap: 10px;
+  }
+  .sl-step-number {
+    font-size: 20px;
+    min-width: 24px;
+  }
+  .sl-step-copy > span {
+    font-size: 12px;
+  }
+  .sl-step-copy strong {
+    font-size: 13px;
+  }
+  .sl-loop-summary {
+    gap: 8px;
+  }
+  .sl-loop-summary b,
+  .sl-loop-summary small {
+    font-size: 12px;
+  }
+  .sightline .sl-loop-summary button {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  .sl-transport {
+    min-height: 54px;
+  }
+  .sl-time {
+    font-size: 12px;
+  }
+  .sl-practice {
+    padding: 2px 0 8px;
+  }
+  .sightline .sl-tools-trigger {
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .sl-tools-trigger b {
+    font-size: 12px;
+  }
+  .sl-practice-actions {
+    gap: 6px;
+  }
+  .sl-loop-buttons button {
+    min-width: 0;
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+  .sl-feedback {
+    font-size: 12px;
+    padding-bottom: 10px;
+  }
+}
+@container sightline (width < 410px) {
+  .sl-deck {
+    padding: 8px 10px 0;
+  }
+  .sl-context {
+    gap: 8px;
+  }
+  .sl-title {
+    flex: 1;
+  }
+  .sl-title strong {
+    font-size: 14px;
+  }
+  .sl-mode button {
+    min-width: 58px;
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .sl-playback-rail,
+  .sl-guide-rail {
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+  .sl-guide-meta {
+    flex-wrap: wrap;
+    gap: 0 8px;
+    padding: 4px 0;
+  }
+  .sightline .sl-chapter-trigger {
+    flex: 1 1 150px;
+  }
+  .sl-step-copy strong {
+    max-width: 160px;
+  }
+  .sl-guide-meta:has(.sl-loop-summary) .sl-step-copy strong {
+    max-width: 160px;
+  }
+  .sl-loop-summary {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    padding: 4px 0;
+    text-align: start;
+  }
+  .sl-loop-summary > span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+  }
+  .sl-loop-summary small {
+    margin: 0;
+  }
+  .sl-time {
+    gap: 4px;
+    font-size: 12px;
+  }
+}
+@media (forced-colors: active) {
+  .sl-guide-base {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+  .sl-guide-segment {
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+    border-block: 1px solid CanvasText;
+    border-inline-end-color: Canvas;
+  }
+  .sl-guide-segment.is-current {
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: inset 0 -3px Highlight;
+    outline: 1px solid Highlight;
+    outline-offset: -2px;
+  }
+  .sl-loop-range {
+    background: Canvas;
+    border: 2px solid Highlight;
+    forced-color-adjust: none;
+  }
+  .sl-loop-progress {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .sightline .sl-loop-summary button {
+    color: ButtonText;
+    background: ButtonFace;
+    border-color: ButtonText;
+  }
+  .sl-feedback {
+    color: CanvasText;
+  }
+}
+
+/* Competitive round2: exact interval wins over chapter fill; separate A/B flags. */
+.sl-guide {
+  margin-block: 22px;
+}
+.sl-guide[data-state="loop"] .sl-guide-segment.is-current {
+  background: #354337;
+  color: #d9e0d1;
+  box-shadow: none;
+}
+.sl-loop-range {
+  background: repeating-linear-gradient(
+    135deg,
+    #171d1b 0 4px,
+    color-mix(in srgb, var(--sl-accent) 32%, #171d1b) 4px 7px
+  );
+}
+.sl-point {
+  width: 22px;
+  line-height: 20px;
+  font-size: 13px;
+}
+.sl-point-a {
+  top: -25px;
+}
+.sl-point-b {
+  top: 26px;
+}
+.sl-point::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 8px;
+  background: var(--sl-accent);
+}
+.sl-point-a::after {
+  inset-inline-start: 0;
+  top: 100%;
+}
+.sl-point-b::after {
+  inset-inline-end: 0;
+  bottom: 100%;
+}
+.sightline[data-mode="watch"] .sl-guide:not([data-state="loop"]) {
+  height: 8px;
+  margin-block: 14px;
+}
+.sightline[data-mode="watch"]
+  .sl-guide:not([data-state="loop"])
+  .sl-guide-segment {
+  height: 8px;
+}
+.sightline[data-mode="watch"]
+  .sl-guide:not([data-state="loop"])
+  .sl-guide-index {
+  display: none;
+}
+@media (forced-colors: active) {
+  .sl-guide[data-state="loop"] .sl-guide-segment.is-current {
+    background: Canvas;
+    color: CanvasText;
+    outline: none;
+    box-shadow: none;
+  }
+  .sl-loop-range {
+    background: Canvas;
+    border-color: Highlight;
+  }
+  .sl-point::after {
+    background: Highlight;
+  }
+}
+
+@container sightline (width >= 1100px) {
+  .sl-rail-label,
+  .sl-rail-detail,
+  .sl-guide-index {
+    font-size: 14px;
+  }
+  .sl-step-copy strong,
+  .sl-mode button,
+  .sl-rates button,
+  .sl-loop-buttons button,
+  .sl-time {
+    font-size: 16px;
+  }
+  .sl-step-copy > span,
+  .sl-loop-summary,
+  .sl-loop-summary small {
+    font-size: 13px;
+  }
+  .sl-chapters strong {
+    font-size: 15px;
+  }
+}

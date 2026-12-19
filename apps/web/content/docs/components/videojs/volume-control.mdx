@@ -1,0 +1,80 @@
+---
+title: Volume Control
+description: A mute toggle with a level-aware icon and a horizontal volume slider.
+---
+
+An in-player control with a mute button whose icon reflects the muted, low, and high volume levels, followed by a horizontal volume slider from 0 to 1. Where the platform refuses volume changes, such as iOS Safari, the slider is hidden and the mute button stays.
+
+<ComponentPreview base="videojs" name="volume-control" />
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vidcn/videojs/volume-control
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @videojs/react@10.6.0 lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<RegistrySource name="videojs/volume-control" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+This is the **Video.js** base, built on Video.js React UI components. The [UI SDK](/docs/components/ui-sdk/volume-control) base has the same exports and props and installs to the same path.
+
+## Usage
+
+Designed to sit over video: it uses light-on-dark styling (`text-white`).
+
+```tsx
+"use client";
+
+import { Container } from "@videojs/react";
+import { Video, VideoPlayer } from "@videojs/react/video";
+
+import { VolumeControl } from "@/components/vidcn/ui/volume-control";
+```
+
+```tsx
+<VideoPlayer>
+  <Container className="relative">
+    <Video src="/film.mp4" playsInline />
+    <div className="absolute bottom-0 left-0 p-3">
+      <VolumeControl />
+    </div>
+  </Container>
+</VideoPlayer>
+```
+
+## API
+
+### VolumeControl
+
+| Prop        | Type                    | Default | Description                    |
+| ----------- | ----------------------- | ------- | ------------------------------ |
+| `className` | `string`                | —       | Classes for the root element.  |
+| `...props`  | `ComponentProps<"div">` | —       | Forwarded to the root element. |

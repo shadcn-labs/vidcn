@@ -1,0 +1,2033 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "vidcn",
+  "homepage": "https://github.com/shadcn-labs/vidcn",
+  "items": [
+    {
+      "name": "frame",
+      "type": "registry:component",
+      "title": "Frame",
+      "description": "White-on-ink chapter controls for an editorial video player.",
+      "author": "Olive Bishop <https://github.com/olivebishop/frame>",
+      "categories": ["video", "videojs", "component"],
+      "dependencies": [
+        "@videojs/core@10.6.0",
+        "@videojs/react@10.6.0",
+        "clsx@^2.1.1"
+      ],
+      "meta": {
+        "base": "videojs",
+        "kind": "skin",
+        "credit": "Olive Bishop",
+        "framework": "React",
+        "license": "Apache-2.0",
+        "source": "https://github.com/olivebishop/frame",
+        "submission": "https://contra.com/community/l5dVEr33-frame-an-editorial-skin-and-publication"
+      },
+      "files": [
+        {
+          "path": "registry/bases/videojs/skins/frame/ATTRIBUTION.txt",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/ATTRIBUTION.txt"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/LICENSE",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/LICENSE"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/frame-skin.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/frame-skin.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/resolve-class-name.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/resolve-class-name.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/styles/base.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/styles/themes/frame.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/styles/themes/frame.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/styles/themes/preferences.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/styles/themes/preferences.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/styles/themes/theme.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/styles/themes/theme.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/styles/video/base.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/styles/video/base.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/styles/video/captions.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/styles/video/captions.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/styles/video/frame.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/styles/video/frame.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/styles/video/theme.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/styles/video/theme.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/behaviors/gestures.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/behaviors/gestures.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/behaviors/hotkeys.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/behaviors/hotkeys.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/behaviors/playback-hotkeys.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/behaviors/playback-hotkeys.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/controls.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/controls.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/icons.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/airplay-button.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/airplay-button.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/button.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/button.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/captions-button.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/captions-button.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/chapter-index.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/chapter-index.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/chapter-label.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/chapter-label.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/controls.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/controls.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/error-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/error-dialog.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/indicators.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/indicators.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/live-button.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/live-button.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/menu-item.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/menu-item.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/mute-button.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/mute-button.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/play-button.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/play-button.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/screen-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/screen-controls.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/seek-indicator.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/seek-indicator.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/settings-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/settings-menu.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/status-announcer.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/status-announcer.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/time-slider.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/time-slider.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/title-card.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/title-card.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/title.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/title.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/tooltip.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/tooltip.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/video-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/video-controls.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/video-feedback.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/video-feedback.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/shared/volume-popover.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/volume-popover.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/frame/video/skin.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/video/skin.css"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:component",
+      "title": "Field",
+      "description": "A field recorder with tactile keys, a tape counter, and a thumb-wheel for volume.",
+      "author": "Zazzy <https://github.com/zazzygfx/field-skin>",
+      "categories": ["video", "videojs", "component"],
+      "dependencies": ["@videojs/html@10.6.0"],
+      "meta": {
+        "base": "videojs",
+        "kind": "skin",
+        "credit": "Zazzy",
+        "framework": "HTML",
+        "license": "Apache-2.0",
+        "source": "https://github.com/zazzygfx/field-skin",
+        "submission": "https://contra.com/community/zRNIgRSB-field-a-field-recorder-inspired-videojs-player"
+      },
+      "files": [
+        {
+          "path": "registry/bases/videojs/skins/field/LICENSE",
+          "type": "registry:file",
+          "target": "@components/vidcn/field/LICENSE"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/NOTICE",
+          "type": "registry:file",
+          "target": "@components/vidcn/field/NOTICE"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/bubble.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/bubble.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/counter.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/counter.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/field-player.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/field-player.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/field.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/field/field.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/field.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/field.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/icons.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/field/icons.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/markup.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/markup.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/pip.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/pip.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/scope.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/scope.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/scrub.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/scrub.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/sounds.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/sounds.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/speed.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/speed.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/states.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/states.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/theme.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/theme.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/tokens.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/field/tokens.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/field/volume.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/volume.ts"
+        }
+      ]
+    },
+    {
+      "name": "sightline",
+      "type": "registry:component",
+      "title": "Sightline",
+      "description": "A chapter rail and A\u2013B loop for focused watching and practice.",
+      "author": "Nguyen Van Hung <https://github.com/ngvanhung90/sightline-videojs-v10>",
+      "categories": ["video", "videojs", "component"],
+      "dependencies": ["@videojs/core@10.6.0", "@videojs/react@10.6.0"],
+      "meta": {
+        "base": "videojs",
+        "kind": "skin",
+        "credit": "Nguyen Van Hung",
+        "framework": "React",
+        "license": "Apache-2.0",
+        "source": "https://github.com/ngvanhung90/sightline-videojs-v10",
+        "submission": "https://contra.com/community/UTpczOTl-sightline-video-player-with-practice-controls"
+      },
+      "files": [
+        {
+          "path": "registry/bases/videojs/skins/sightline/LICENSE",
+          "type": "registry:file",
+          "target": "@components/vidcn/sightline/LICENSE"
+        },
+        {
+          "path": "registry/bases/videojs/skins/sightline/NOTICE",
+          "type": "registry:file",
+          "target": "@components/vidcn/sightline/NOTICE"
+        },
+        {
+          "path": "registry/bases/videojs/skins/sightline/index.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/index.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/sightline/player.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/player.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/sightline/video/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/video/icons.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/sightline/video/skin.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/sightline/video/skin.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/sightline/video/skin.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/video/skin.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/sightline/video/use-practice-loop.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/video/use-practice-loop.ts"
+        }
+      ]
+    },
+    {
+      "name": "tactile",
+      "type": "registry:component",
+      "title": "Tactile",
+      "description": "An off-picture control dock with pressable keys, three glazes, and a hardware-style state display.",
+      "author": "Dorin Stratan / Promopark Studio <https://github.com/promoparkllc/tactile-paper-key>",
+      "categories": ["video", "videojs", "component"],
+      "dependencies": ["@videojs/html@10.6.0"],
+      "meta": {
+        "base": "videojs",
+        "kind": "skin",
+        "credit": "Dorin Stratan / Promopark Studio",
+        "framework": "HTML",
+        "license": "Apache-2.0",
+        "source": "https://github.com/promoparkllc/tactile-paper-key",
+        "submission": "https://contra.com/community/o0VJksoR-tactile-paper-key-a-pressable-videojs"
+      },
+      "files": [
+        {
+          "path": "registry/bases/videojs/skins/tactile-paper-key/LICENSE",
+          "type": "registry:file",
+          "target": "@components/vidcn/tactile/LICENSE"
+        },
+        {
+          "path": "registry/bases/videojs/skins/tactile-paper-key/NOTICE",
+          "type": "registry:file",
+          "target": "@components/vidcn/tactile/NOTICE"
+        },
+        {
+          "path": "registry/bases/videojs/skins/tactile-paper-key/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/tactile/styles/base.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/tactile-paper-key/styles/themes/preferences.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/tactile/styles/themes/preferences.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/tactile-paper-key/styles/themes/tactile.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/tactile/styles/themes/tactile.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/tactile-paper-key/styles/themes/theme.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/tactile/styles/themes/theme.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/tactile-paper-key/styles/video/base.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/tactile/styles/video/base.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/tactile-paper-key/styles/video/captions.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/tactile/styles/video/captions.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/tactile-paper-key/styles/video/tactile.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/tactile/styles/video/tactile.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/tactile-paper-key/styles/video/theme.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/tactile/styles/video/theme.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/tactile-paper-key/tactile-paper-key-player.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/tactile/tactile-paper-key-player.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/tactile-paper-key/video/skin-template.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/tactile/video/skin-template.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/tactile-paper-key/video/skin.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/tactile/video/skin.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/tactile-paper-key/video/skin.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/tactile/video/skin.ts"
+        }
+      ]
+    },
+    {
+      "name": "red-thread",
+      "type": "registry:component",
+      "title": "Red Thread",
+      "description": "A canvas-drawn player where the timeline is a pluckable thread that folds into the play button, with a pull-cord volume control.",
+      "author": "Valerio Donfrancesco <https://github.com/valeriodon/red-thread-skin>",
+      "categories": ["video", "videojs", "component"],
+      "dependencies": ["@videojs/html@10.6.0"],
+      "meta": {
+        "base": "videojs",
+        "kind": "skin",
+        "credit": "Valerio Donfrancesco",
+        "framework": "HTML",
+        "license": "Apache-2.0",
+        "source": "https://github.com/valeriodon/red-thread-skin",
+        "submission": "https://contra.com/community/ENUTFb4Y-red-thread-a-string-based-videojs-player"
+      },
+      "files": [
+        {
+          "path": "registry/bases/videojs/skins/red-thread/LICENSE",
+          "type": "registry:file",
+          "target": "@components/vidcn/red-thread/LICENSE"
+        },
+        {
+          "path": "registry/bases/videojs/skins/red-thread/NOTICE",
+          "type": "registry:file",
+          "target": "@components/vidcn/red-thread/NOTICE"
+        },
+        {
+          "path": "registry/bases/videojs/skins/red-thread/red-thread-player.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/red-thread/red-thread-player.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/red-thread/video/red-thread.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/red-thread/video/red-thread.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/red-thread/video/skin-template.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/red-thread/video/skin-template.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/red-thread/video/skin.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/red-thread/video/skin.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/red-thread/video/skin.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/red-thread/video/skin.ts"
+        }
+      ]
+    },
+    {
+      "name": "slate",
+      "type": "registry:component",
+      "title": "Slate",
+      "description": "A film-set clapperboard with clapping sticks, camera timecode, a take counter, and a board that works as the remote.",
+      "author": "Ammar Yasir <https://github.com/Admin-Simboz/slate-videojs-skin>",
+      "categories": ["video", "videojs", "component"],
+      "dependencies": ["@videojs/html@10.6.0"],
+      "meta": {
+        "base": "videojs",
+        "kind": "skin",
+        "credit": "Ammar Yasir",
+        "framework": "HTML",
+        "license": "Apache-2.0",
+        "source": "https://github.com/Admin-Simboz/slate-videojs-skin",
+        "submission": "https://contra.com/community/B3FyAKn1-slate-an-accessible-film-set-inspired-videojs-player"
+      },
+      "files": [
+        {
+          "path": "registry/bases/videojs/skins/slate/LICENSE",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/LICENSE"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/NOTICE",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/NOTICE"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/slate-player.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/slate/slate-player.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/styles/base.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/styles/themes/preferences.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/styles/themes/preferences.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/styles/themes/slate.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/styles/themes/slate.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/styles/themes/theme.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/styles/themes/theme.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/styles/video/base.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/styles/video/base.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/styles/video/captions.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/styles/video/captions.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/styles/video/slate.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/styles/video/slate.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/styles/video/theme.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/styles/video/theme.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/video/skin-template.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/slate/video/skin-template.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/video/skin.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/video/skin.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/video/skin.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/slate/video/skin.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/video/slate-clapper.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/slate/video/slate-clapper.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/video/slate-scene.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/slate/video/slate-scene.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/video/slate-sound.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/slate/video/slate-sound.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/video/slate-speed.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/slate/video/slate-speed.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/video/slate-take.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/slate/video/slate-take.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/video/slate-timecode.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/slate/video/slate-timecode.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/slate/video/slate.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/video/slate.css"
+        }
+      ]
+    },
+    {
+      "name": "plate",
+      "type": "registry:component",
+      "title": "Plate",
+      "description": "A player drawn like a technical plate, with a chapter index, a ruler timeline, three themes, and seven languages.",
+      "author": "Alexandru Trofaniuc / Quick Flow <https://github.com/alexandru-quickflow/videojs-skin-plate>",
+      "categories": ["video", "videojs", "component"],
+      "dependencies": ["@videojs/html@10.6.0"],
+      "meta": {
+        "base": "videojs",
+        "kind": "skin",
+        "credit": "Alexandru Trofaniuc / Quick Flow",
+        "framework": "HTML",
+        "license": "Apache-2.0",
+        "source": "https://github.com/alexandru-quickflow/videojs-skin-plate",
+        "submission": "https://contra.com/community/PKykejOz-plate-diagram-inspired-videojs-skin-with-chapters"
+      },
+      "files": [
+        {
+          "path": "registry/bases/videojs/skins/plate/LICENSE",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/LICENSE"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/NOTICE",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/NOTICE"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/plate-player.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/plate/plate-player.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/styles/base.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/styles/themes/preferences.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/styles/themes/preferences.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/styles/themes/scaffold.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/styles/themes/scaffold.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/styles/themes/theme.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/styles/themes/theme.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/styles/video/base.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/styles/video/base.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/styles/video/captions.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/styles/video/captions.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/styles/video/scaffold.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/styles/video/scaffold.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/styles/video/theme.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/styles/video/theme.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/video/chapters.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/plate/video/chapters.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/video/core.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/plate/video/core.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/video/i18n.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/plate/video/i18n.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/video/icons.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/plate/video/icons.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/video/skin-template.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/plate/video/skin-template.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/video/skin.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/video/skin.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/plate/video/skin.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/plate/video/skin.ts"
+        }
+      ]
+    },
+    {
+      "name": "offset",
+      "type": "registry:component",
+      "title": "Offset",
+      "description": "Pin one moment, keep watching, and compare the two with Wipe, Duo, and Onion views.",
+      "author": "Chizzydev <https://github.com/chizzydev/offset-videojs-skin>",
+      "categories": ["video", "videojs", "component"],
+      "dependencies": ["@videojs/react@10.6.0"],
+      "meta": {
+        "base": "videojs",
+        "kind": "skin",
+        "framework": "React",
+        "credit": "Chizzydev",
+        "license": "Apache-2.0",
+        "source": "https://github.com/chizzydev/offset-videojs-skin"
+      },
+      "files": [
+        {
+          "path": "registry/bases/videojs/skins/offset/LICENSE",
+          "type": "registry:file",
+          "target": "@components/vidcn/offset/LICENSE"
+        },
+        {
+          "path": "registry/bases/videojs/skins/offset/NOTICE",
+          "type": "registry:file",
+          "target": "@components/vidcn/offset/NOTICE"
+        },
+        {
+          "path": "registry/bases/videojs/skins/offset/index.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/offset/index.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/offset/player.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/offset/player.ts"
+        },
+        {
+          "path": "registry/bases/videojs/skins/offset/OffsetSkin.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/offset/OffsetSkin.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/skins/offset/offset.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/offset/offset.css"
+        },
+        {
+          "path": "registry/bases/videojs/skins/offset/reference-media.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/offset/reference-media.ts"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk/frame",
+      "type": "registry:component",
+      "title": "Frame",
+      "description": "White-on-ink chapter controls for an editorial video player, rebuilt on UI SDK.",
+      "author": "Olive Bishop <https://github.com/olivebishop/frame>",
+      "categories": ["video", "videojs", "ui-sdk", "component"],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@videojs/core@10.6.0",
+        "@videojs/react@10.6.0",
+        "clsx@^2.1.1"
+      ],
+      "meta": {
+        "base": "ui-sdk",
+        "kind": "skin",
+        "framework": "React",
+        "credit": "Olive Bishop",
+        "license": "Apache-2.0",
+        "source": "https://github.com/olivebishop/frame",
+        "submission": "https://contra.com/community/l5dVEr33-frame-an-editorial-skin-and-publication"
+      },
+      "files": [
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/ATTRIBUTION.txt",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/ATTRIBUTION.txt"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/LICENSE",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/LICENSE"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/frame-skin.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/frame-skin.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/index.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/index.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/resolve-class-name.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/resolve-class-name.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/styles/base.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/styles/themes/frame.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/styles/themes/frame.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/styles/themes/preferences.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/styles/themes/preferences.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/styles/themes/theme.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/styles/themes/theme.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/styles/video/base.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/styles/video/base.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/styles/video/captions.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/styles/video/captions.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/styles/video/frame.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/styles/video/frame.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/styles/video/theme.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/styles/video/theme.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/behaviors/gestures.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/behaviors/gestures.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/behaviors/hotkeys.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/behaviors/hotkeys.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/behaviors/playback-hotkeys.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/behaviors/playback-hotkeys.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/controls.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/controls.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/icons.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/button.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/button.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/captions-button.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/captions-button.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/chapter-index.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/chapter-index.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/chapter-label.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/chapter-label.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/controls.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/controls.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/error-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/error-dialog.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/indicators.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/indicators.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/live-button.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/live-button.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/mute-button.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/mute-button.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/play-button.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/play-button.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/screen-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/screen-controls.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/seek-indicator.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/seek-indicator.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/settings-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/settings-menu.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/status-announcer.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/status-announcer.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/time-slider.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/time-slider.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/title-card.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/title-card.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/title.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/title.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/tooltip.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/tooltip.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/video-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/video-controls.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/video-feedback.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/video-feedback.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/shared/volume-popover.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/frame/video/shared/volume-popover.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/frame/video/skin.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/frame/video/skin.css"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk/field",
+      "type": "registry:component",
+      "title": "Field",
+      "description": "A field-recorder skin with UI SDK keys, a tape counter, a thumb-wheel for volume, and five themes.",
+      "author": "Zazzy <https://github.com/zazzygfx/field-skin>",
+      "categories": ["video", "videojs", "ui-sdk", "component"],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@videojs/core@10.6.0",
+        "@videojs/react@10.6.0",
+        "clsx@^2.1.1"
+      ],
+      "meta": {
+        "base": "ui-sdk",
+        "kind": "skin",
+        "framework": "React",
+        "credit": "Zazzy",
+        "license": "Apache-2.0",
+        "source": "https://github.com/zazzygfx/field-skin",
+        "submission": "https://contra.com/community/zRNIgRSB-field-a-field-recorder-inspired-videojs-player"
+      },
+      "files": [
+        {
+          "path": "registry/bases/ui-sdk/skins/field/LICENSE",
+          "type": "registry:file",
+          "target": "@components/vidcn/field/LICENSE"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/field/NOTICE",
+          "type": "registry:file",
+          "target": "@components/vidcn/field/NOTICE"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/field/context.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/context.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/field/counter.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/counter.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/field/field.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/field/field.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/field/icons.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/field/icons.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/field/index.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/index.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/field/keys.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/keys.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/field/player.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/player.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/field/position-pill.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/position-pill.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/field/skin.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/skin.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/field/sounds.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/sounds.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/field/speed.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/speed.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/field/strip.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/strip.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/field/theme.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/field/theme.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/field/tokens.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/field/tokens.css"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk/sightline",
+      "type": "registry:component",
+      "title": "Sightline",
+      "description": "A chapter rail and A\u2013B loop for focused watching and practice, with UI SDK controls.",
+      "author": "Nguyen Van Hung <https://github.com/ngvanhung90/sightline-videojs-v10>",
+      "categories": ["video", "videojs", "ui-sdk", "component"],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@videojs/core@10.6.0",
+        "@videojs/react@10.6.0"
+      ],
+      "meta": {
+        "base": "ui-sdk",
+        "kind": "skin",
+        "credit": "Nguyen Van Hung",
+        "framework": "React",
+        "license": "Apache-2.0",
+        "source": "https://github.com/ngvanhung90/sightline-videojs-v10",
+        "submission": "https://contra.com/community/UTpczOTl-sightline-video-player-with-practice-controls"
+      },
+      "files": [
+        {
+          "path": "registry/bases/ui-sdk/skins/sightline/LICENSE",
+          "type": "registry:file",
+          "target": "@components/vidcn/sightline/LICENSE"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/sightline/NOTICE",
+          "type": "registry:file",
+          "target": "@components/vidcn/sightline/NOTICE"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/sightline/index.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/index.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/sightline/player.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/player.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/sightline/video/chapter-list.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/video/chapter-list.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/sightline/video/format.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/video/format.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/sightline/video/guide-rail.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/video/guide-rail.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/sightline/video/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/video/icons.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/sightline/video/practice-panel.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/video/practice-panel.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/sightline/video/screen-overlays.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/video/screen-overlays.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/sightline/video/skin.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/sightline/video/skin.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/sightline/video/skin.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/video/skin.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/sightline/video/timeline.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/video/timeline.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/sightline/video/transport.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/video/transport.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/sightline/video/use-label.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/video/use-label.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/sightline/video/use-practice-loop.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/sightline/video/use-practice-loop.ts"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk/tactile",
+      "type": "registry:component",
+      "title": "Tactile",
+      "description": "An off-picture dock of pressable UI SDK keys, three glazes, and a hardware-style display.",
+      "author": "Dorin Stratan / Promopark Studio <https://github.com/promoparkllc/tactile-paper-key>",
+      "categories": ["video", "videojs", "ui-sdk", "component"],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@videojs/core@10.6.0",
+        "@videojs/react@10.6.0",
+        "clsx@^2.1.1"
+      ],
+      "meta": {
+        "base": "ui-sdk",
+        "kind": "skin",
+        "framework": "React",
+        "credit": "Dorin Stratan / Promopark Studio",
+        "license": "Apache-2.0",
+        "source": "https://github.com/promoparkllc/tactile-paper-key",
+        "submission": "https://contra.com/community/o0VJksoR-tactile-paper-key-a-pressable-videojs"
+      },
+      "files": [
+        {
+          "path": "registry/bases/ui-sdk/skins/tactile/LICENSE",
+          "type": "registry:file",
+          "target": "@components/vidcn/tactile/LICENSE"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/tactile/NOTICE",
+          "type": "registry:file",
+          "target": "@components/vidcn/tactile/NOTICE"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/tactile/format.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/tactile/format.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/tactile/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/tactile/icons.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/tactile/index.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/tactile/index.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/tactile/player.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/tactile/player.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/tactile/skin.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/tactile/skin.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/tactile/styles/tactile.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/tactile/styles/tactile.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/tactile/styles/theme.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/tactile/styles/theme.css"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk/red-thread",
+      "type": "registry:component",
+      "title": "Red Thread",
+      "description": "A canvas-drawn player where the timeline is a pluckable thread that folds into the play button, with a pull-cord volume control and UI SDK controls underneath.",
+      "author": "Valerio Donfrancesco <https://github.com/valeriodon/red-thread-skin>",
+      "categories": ["video", "videojs", "ui-sdk", "component"],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@videojs/core@10.6.0",
+        "@videojs/react@10.6.0"
+      ],
+      "meta": {
+        "base": "ui-sdk",
+        "kind": "skin",
+        "framework": "React",
+        "credit": "Valerio Donfrancesco",
+        "license": "Apache-2.0",
+        "source": "https://github.com/valeriodon/red-thread-skin",
+        "submission": "https://contra.com/community/ENUTFb4Y-red-thread-a-string-based-videojs-player"
+      },
+      "files": [
+        {
+          "path": "registry/bases/ui-sdk/skins/red-thread/LICENSE",
+          "type": "registry:file",
+          "target": "@components/vidcn/red-thread/LICENSE"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/red-thread/NOTICE",
+          "type": "registry:file",
+          "target": "@components/vidcn/red-thread/NOTICE"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/red-thread/index.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/red-thread/index.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/red-thread/player.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/red-thread/player.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/red-thread/skin.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/red-thread/skin.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/red-thread/skin.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/red-thread/skin.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/red-thread/thread.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/red-thread/thread.ts"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk/slate",
+      "type": "registry:component",
+      "title": "Slate",
+      "description": "A film-set clapperboard with UI SDK controls, camera timecode, takes, and scenes from chapters.",
+      "author": "Ammar Yasir <https://github.com/Admin-Simboz/slate-videojs-skin>",
+      "categories": ["video", "videojs", "ui-sdk", "component"],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@videojs/core@10.6.0",
+        "@videojs/react@10.6.0",
+        "clsx@^2.1.1"
+      ],
+      "meta": {
+        "base": "ui-sdk",
+        "kind": "skin",
+        "framework": "React",
+        "credit": "Ammar Yasir",
+        "license": "Apache-2.0",
+        "source": "https://github.com/Admin-Simboz/slate-videojs-skin",
+        "submission": "https://contra.com/community/B3FyAKn1-slate-an-accessible-film-set-inspired-videojs-player"
+      },
+      "files": [
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/LICENSE",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/LICENSE"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/NOTICE",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/NOTICE"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/index.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/slate/index.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/player.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/slate/player.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/styles/base.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/styles/themes/preferences.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/styles/themes/preferences.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/styles/themes/slate.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/styles/themes/slate.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/styles/themes/theme.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/styles/themes/theme.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/styles/video/base.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/styles/video/base.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/styles/video/captions.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/styles/video/captions.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/styles/video/slate.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/styles/video/slate.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/styles/video/theme.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/styles/video/theme.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/video/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/slate/video/icons.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/video/readouts.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/slate/video/readouts.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/video/skin.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/video/skin.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/video/skin.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/slate/video/skin.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/video/slate.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/slate/video/slate.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/slate/video/sound.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/slate/video/sound.ts"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk/plate",
+      "type": "registry:component",
+      "title": "Plate",
+      "description": "A technical-plate skin with a UI SDK chapter index, ruler timeline, four themes, and seven languages.",
+      "author": "Alexandru Trofaniuc / Quick Flow <https://github.com/alexandru-quickflow/videojs-skin-plate>",
+      "categories": ["video", "videojs", "ui-sdk", "component"],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@videojs/core@10.6.0",
+        "@videojs/react@10.6.0",
+        "clsx@^2.1.1"
+      ],
+      "meta": {
+        "base": "ui-sdk",
+        "kind": "skin",
+        "framework": "React",
+        "credit": "Alexandru Trofaniuc / Quick Flow",
+        "license": "Apache-2.0",
+        "source": "https://github.com/alexandru-quickflow/videojs-skin-plate",
+        "submission": "https://contra.com/community/PKykejOz-plate-diagram-inspired-videojs-skin-with-chapters"
+      },
+      "files": [
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/LICENSE",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/LICENSE"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/NOTICE",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/NOTICE"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/i18n.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/plate/i18n.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/plate/icons.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/index.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/plate/index.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/player.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/plate/player.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/shared.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/plate/shared.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/skin.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/skin.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/skin.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/plate/skin.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/styles/base.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/styles/themes/preferences.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/styles/themes/preferences.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/styles/themes/scaffold.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/styles/themes/scaffold.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/styles/themes/theme.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/styles/themes/theme.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/styles/video/base.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/styles/video/base.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/styles/video/captions.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/styles/video/captions.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/styles/video/scaffold.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/styles/video/scaffold.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/plate/styles/video/theme.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/plate/styles/video/theme.css"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk/offset",
+      "type": "registry:component",
+      "title": "Offset",
+      "description": "Pin one moment, keep watching, and compare the two with Wipe, Duo, and Onion views, with controls built on UI SDK.",
+      "author": "Chizzydev <https://github.com/chizzydev/offset-videojs-skin>",
+      "categories": ["video", "videojs", "ui-sdk", "component"],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@videojs/react@10.6.0"
+      ],
+      "meta": {
+        "base": "ui-sdk",
+        "kind": "skin",
+        "framework": "React",
+        "credit": "Chizzydev",
+        "license": "Apache-2.0",
+        "source": "https://github.com/chizzydev/offset-videojs-skin"
+      },
+      "files": [
+        {
+          "path": "registry/bases/ui-sdk/skins/offset/LICENSE",
+          "type": "registry:file",
+          "target": "@components/vidcn/offset/LICENSE"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/offset/NOTICE",
+          "type": "registry:file",
+          "target": "@components/vidcn/offset/NOTICE"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/offset/index.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/offset/index.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/offset/player.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/offset/player.ts"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/offset/offset-skin.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/offset/offset-skin.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/offset/offset.css",
+          "type": "registry:file",
+          "target": "@components/vidcn/offset/offset.css"
+        },
+        {
+          "path": "registry/bases/ui-sdk/skins/offset/reference-media.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/offset/reference-media.ts"
+        }
+      ]
+    },
+    {
+      "name": "videojs/seek-bar",
+      "type": "registry:component",
+      "title": "Seek Bar",
+      "description": "A seek bar with current time, buffered and played fill, a draggable thumb, and duration, built on the Video.js TimeSlider.",
+      "author": "vidcn <https://github.com/shadcn-labs/vidcn>",
+      "categories": ["video", "videojs", "component"],
+      "dependencies": ["@videojs/react@10.6.0"],
+      "registryDependencies": ["utils"],
+      "meta": {
+        "base": "videojs",
+        "kind": "ui",
+        "framework": "React"
+      },
+      "files": [
+        {
+          "path": "registry/bases/videojs/ui/seek-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/ui/seek-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "videojs/volume-control",
+      "type": "registry:component",
+      "title": "Volume Control",
+      "description": "A mute toggle with a level-aware icon and a horizontal volume slider, built on Video.js MuteButton and VolumeSlider.",
+      "author": "vidcn <https://github.com/shadcn-labs/vidcn>",
+      "categories": ["video", "videojs", "component"],
+      "dependencies": ["@videojs/react@10.6.0", "lucide-react"],
+      "registryDependencies": ["utils"],
+      "meta": {
+        "base": "videojs",
+        "kind": "ui",
+        "framework": "React"
+      },
+      "files": [
+        {
+          "path": "registry/bases/videojs/ui/volume-control.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/ui/volume-control.tsx"
+        }
+      ]
+    },
+    {
+      "name": "videojs/playback-speed-menu",
+      "type": "registry:component",
+      "title": "Playback Speed Menu",
+      "description": "A playback speed menu that shows the current rate and offers radio choices, built on Video.js Menu and PlaybackRateRadioGroup.",
+      "author": "vidcn <https://github.com/shadcn-labs/vidcn>",
+      "categories": ["video", "videojs", "component"],
+      "dependencies": ["@videojs/react@10.6.0", "lucide-react"],
+      "registryDependencies": ["utils"],
+      "meta": {
+        "base": "videojs",
+        "kind": "ui",
+        "framework": "React"
+      },
+      "files": [
+        {
+          "path": "registry/bases/videojs/ui/playback-speed-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/ui/playback-speed-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "videojs/chapter-list",
+      "type": "registry:component",
+      "title": "Chapter List",
+      "description": "A keyboard-navigable chapter list that marks the active chapter and seeks on selection, read from the player's chapters track.",
+      "author": "vidcn <https://github.com/shadcn-labs/vidcn>",
+      "categories": ["video", "videojs", "component"],
+      "dependencies": ["@videojs/react@10.6.0"],
+      "registryDependencies": ["utils"],
+      "meta": {
+        "base": "videojs",
+        "kind": "ui",
+        "framework": "React"
+      },
+      "files": [
+        {
+          "path": "registry/bases/videojs/ui/chapter-list.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/ui/chapter-list.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/lib/format-time.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/lib/format-time.ts"
+        },
+        {
+          "path": "registry/bases/videojs/lib/use-roving-focus.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/lib/use-roving-focus.ts"
+        }
+      ]
+    },
+    {
+      "name": "videojs/transcript",
+      "type": "registry:component",
+      "title": "Transcript",
+      "description": "An interactive transcript from the captions track that highlights the active cue, scrolls within itself, and seeks on selection.",
+      "author": "vidcn <https://github.com/shadcn-labs/vidcn>",
+      "categories": ["video", "videojs", "component"],
+      "dependencies": ["@videojs/react@10.6.0"],
+      "registryDependencies": ["utils"],
+      "meta": {
+        "base": "videojs",
+        "kind": "ui",
+        "framework": "React"
+      },
+      "files": [
+        {
+          "path": "registry/bases/videojs/ui/transcript.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/ui/transcript.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/lib/format-time.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/lib/format-time.ts"
+        },
+        {
+          "path": "registry/bases/videojs/lib/use-roving-focus.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/lib/use-roving-focus.ts"
+        }
+      ]
+    },
+    {
+      "name": "videojs/playlist",
+      "type": "registry:component",
+      "title": "Playlist",
+      "description": "A controlled playlist with poster thumbnails, durations, live progress for the active item, and auto-advance.",
+      "author": "vidcn <https://github.com/shadcn-labs/vidcn>",
+      "categories": ["video", "videojs", "component"],
+      "dependencies": ["@videojs/react@10.6.0"],
+      "registryDependencies": ["utils"],
+      "meta": {
+        "base": "videojs",
+        "kind": "ui",
+        "framework": "React"
+      },
+      "files": [
+        {
+          "path": "registry/bases/videojs/ui/playlist.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/ui/playlist.tsx"
+        },
+        {
+          "path": "registry/bases/videojs/lib/format-time.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/lib/format-time.ts"
+        },
+        {
+          "path": "registry/bases/videojs/lib/use-roving-focus.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/lib/use-roving-focus.ts"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk/seek-bar",
+      "type": "registry:component",
+      "title": "Seek Bar",
+      "description": "Time slider with buffered and played fill, built on the UI SDK slider and driven by the Video.js player.",
+      "author": "vidcn <https://github.com/shadcn-labs/vidcn>",
+      "categories": ["video", "videojs", "ui-sdk", "component"],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@videojs/react@10.6.0"
+      ],
+      "registryDependencies": ["utils"],
+      "meta": {
+        "base": "ui-sdk",
+        "kind": "ui",
+        "framework": "React"
+      },
+      "files": [
+        {
+          "path": "registry/bases/ui-sdk/ui/seek-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/ui/seek-bar.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/lib/format-time.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/lib/format-time.ts"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk/volume-control",
+      "type": "registry:component",
+      "title": "Volume Control",
+      "description": "Mute toggle and volume slider built on UI SDK toggle and slider behaviors.",
+      "author": "vidcn <https://github.com/shadcn-labs/vidcn>",
+      "categories": ["video", "videojs", "ui-sdk", "component"],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@videojs/react@10.6.0",
+        "lucide-react"
+      ],
+      "registryDependencies": ["utils"],
+      "meta": {
+        "base": "ui-sdk",
+        "kind": "ui",
+        "framework": "React"
+      },
+      "files": [
+        {
+          "path": "registry/bases/ui-sdk/ui/volume-control.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/ui/volume-control.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk/playback-speed-menu",
+      "type": "registry:component",
+      "title": "Playback Speed Menu",
+      "description": "Playback rate menu of radio items built on the UI SDK menu, rendered inside the player so it works in fullscreen.",
+      "author": "vidcn <https://github.com/shadcn-labs/vidcn>",
+      "categories": ["video", "videojs", "ui-sdk", "component"],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@videojs/react@10.6.0",
+        "lucide-react"
+      ],
+      "registryDependencies": ["utils"],
+      "meta": {
+        "base": "ui-sdk",
+        "kind": "ui",
+        "framework": "React"
+      },
+      "files": [
+        {
+          "path": "registry/bases/ui-sdk/ui/playback-speed-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/ui/playback-speed-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk/chapter-list",
+      "type": "registry:component",
+      "title": "Chapter List",
+      "description": "Chapter list built on the UI SDK listbox: marks the current chapter and seeks on selection.",
+      "author": "vidcn <https://github.com/shadcn-labs/vidcn>",
+      "categories": ["video", "videojs", "ui-sdk", "component"],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@videojs/react@10.6.0"
+      ],
+      "registryDependencies": ["utils"],
+      "meta": {
+        "base": "ui-sdk",
+        "kind": "ui",
+        "framework": "React"
+      },
+      "files": [
+        {
+          "path": "registry/bases/ui-sdk/ui/chapter-list.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/ui/chapter-list.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/lib/format-time.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/lib/format-time.ts"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk/transcript",
+      "type": "registry:component",
+      "title": "Transcript",
+      "description": "Interactive transcript built on the UI SDK listbox: follows the active caption and seeks on selection.",
+      "author": "vidcn <https://github.com/shadcn-labs/vidcn>",
+      "categories": ["video", "videojs", "ui-sdk", "component"],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@videojs/react@10.6.0"
+      ],
+      "registryDependencies": ["utils"],
+      "meta": {
+        "base": "ui-sdk",
+        "kind": "ui",
+        "framework": "React"
+      },
+      "files": [
+        {
+          "path": "registry/bases/ui-sdk/ui/transcript.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/ui/transcript.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/lib/format-time.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/lib/format-time.ts"
+        }
+      ]
+    },
+    {
+      "name": "ui-sdk/playlist",
+      "type": "registry:component",
+      "title": "Playlist",
+      "description": "Controlled playlist built on the UI SDK listbox, with poster thumbnails, live progress and auto-advance.",
+      "author": "vidcn <https://github.com/shadcn-labs/vidcn>",
+      "categories": ["video", "videojs", "ui-sdk", "component"],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "@videojs/react@10.6.0"
+      ],
+      "registryDependencies": ["utils"],
+      "meta": {
+        "base": "ui-sdk",
+        "kind": "ui",
+        "framework": "React"
+      },
+      "files": [
+        {
+          "path": "registry/bases/ui-sdk/ui/playlist.tsx",
+          "type": "registry:component",
+          "target": "@components/vidcn/ui/playlist.tsx"
+        },
+        {
+          "path": "registry/bases/ui-sdk/lib/format-time.ts",
+          "type": "registry:component",
+          "target": "@components/vidcn/lib/format-time.ts"
+        }
+      ]
+    }
+  ]
+}

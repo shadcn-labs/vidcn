@@ -1,0 +1,12 @@
+Slate
+Created by Ammar Yasir for the Video.js Skins Design Challenge.
+Source: https://github.com/Admin-Simboz/slate-videojs-skin/tree/54185cff54ad91dd94c752318a4f570002f5cd97/src
+Challenge entry: https://contra.com/community/B3FyAKn1-slate-an-accessible-film-set-inspired-videojs-player
+Original skin source is licensed under Apache-2.0; see LICENSE.
+
+vidcn changes: packaged the markup as a TypeScript template with instance-local
+control IDs and a native video element; added a mount helper with title, track,
+accent, and cleanup options; load the Google Fonts stylesheet when a player
+mounts (optional) instead of on import; limited shared style rules to Slate
+players. No demo site, fonts, footage, or hero image are distributed in this
+port. The clap sound is synthesized with Web Audio, as in the original.

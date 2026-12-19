@@ -1,0 +1,22 @@
+Red Thread, a Video.js 10 skin
+Copyright 2026 Valerio Donfrancesco
+Created by Valerio Donfrancesco for the Video.js Skins Design Challenge.
+Source: https://github.com/valeriodon/red-thread-skin/tree/10fd9ed4d774a71d6000b874f909d3c434d34d21/src
+Challenge entry: https://contra.com/community/ENUTFb4Y-red-thread-a-string-based-videojs-player
+Original skin source is licensed under Apache-2.0; see LICENSE.
+
+The original project was started with `videojs skin create` and builds on Video.js
+(https://videojs.org), Copyright 2025-present Video.js contributors, licensed
+under the Apache License, Version 2.0. "Video.js" is a registered trademark of
+Brightcove Inc.
+
+vidcn changes: a React reimplementation of the skin's controls with UI SDK
+(https://ui-sdk.dev) behaviors in place of the Video.js UI elements: the time
+slider along the thread and a volume slider along the pull cord are UI SDK
+sliders, play and fullscreen are UI SDK buttons, mute and captions are UI SDK
+toggles, and the error message is a UI SDK dialog. The canvas drawing is ported
+from upstream src/video/red-thread.ts to a function that reads the Video.js
+player store and receives the controls as React refs; its frame loop and
+listeners stop when the skin unmounts. Hotkeys are handled on the player and
+the accent colour is a prop. Style rules are scoped to Red Thread players. No
+demo site, fonts, tools, or footage are distributed in this port.

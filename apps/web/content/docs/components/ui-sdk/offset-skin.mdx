@@ -1,0 +1,134 @@
+---
+title: Offset
+description: A React component by Chizzydev that pins one moment while playback continues, then compares the two with Wipe, Duo, and Onion views.
+---
+
+<ComponentPreview base="ui-sdk" name="offset" />
+
+This is the **UI SDK** variant of the skin: the same design and props, with every control built on [UI SDK](https://ui-sdk.dev) behaviors (Button, Toggle, ToggleGroup, Toolbar, Slider, Dialog) and driven by the Video.js player store. The [Video.js variant](/docs/components/videojs/offset-skin) uses Video.js UI components and installs to the same path.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vidcn/ui-sdk/offset
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/react@0.1.0-beta.25 @ui-sdk/core@0.1.0-beta.25 @videojs/react@10.6.0
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<RegistrySource name="ui-sdk/offset" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client";
+
+import { Video } from "@videojs/react/video";
+import { useRef } from "react";
+
+import { OffsetPlayer, OffsetSkin } from "@/components/vidcn/offset";
+```
+
+```tsx
+export function Review() {
+  const mediaRef = useRef<HTMLVideoElement>(null);
+
+  return (
+    <OffsetPlayer>
+      <OffsetSkin source="/drill.mp4" mediaRef={mediaRef}>
+        <Video ref={mediaRef} src="/drill.mp4" playsInline preload="metadata" />
+      </OffsetSkin>
+    </OffsetPlayer>
+  );
+}
+```
+
+Pass the same URL to `source` and the `Video`. The skin loads it a second time in a muted, paused element to show the reference frame, so the source must be a directly playable, seekable file. Adaptive, DRM-protected, and live streams are not supported for the reference.
+
+Press **Pin this moment** or <kbd>R</kbd> to pin the current frame, and <kbd>Esc</kbd> to clear it. Drag the lime **R** marker on the timeline, or focus it and use the arrow keys (<kbd>Shift</kbd> for tenths of a second), to move the reference without seeking playback. The **Δ** chip shows live time minus reference time. The view switcher is a toolbar: <kbd>←</kbd> and <kbd>→</kbd> move between Wipe, Duo, Onion, Repin, and Clear.
+
+## Wipe
+
+Wipe is the default. Drag the divider, or focus it and use the arrow keys, to show the reference on the left and live playback on the right. Double-click the divider to center it.
+
+<ComponentPreview base="ui-sdk" name="offset-wipe" />
+
+```tsx
+<OffsetSkin
+  initialMode="wipe"
+  initialReference={12}
+  mediaRef={mediaRef}
+  source="/drill.mp4"
+>
+  <Video ref={mediaRef} src="/drill.mp4" playsInline preload="metadata" />
+</OffsetSkin>
+```
+
+## Duo
+
+Duo places the reference and live playback side by side. They stack vertically on narrow screens.
+
+<ComponentPreview base="ui-sdk" name="offset-duo" />
+
+```tsx
+<OffsetSkin
+  initialMode="duo"
+  initialReference={12}
+  mediaRef={mediaRef}
+  source="/drill.mp4"
+>
+  <Video ref={mediaRef} src="/drill.mp4" playsInline preload="metadata" />
+</OffsetSkin>
+```
+
+## Onion
+
+Onion lays the reference over live playback. Use the **Ref opacity** slider to set how much of it shows through.
+
+<ComponentPreview base="ui-sdk" name="offset-onion" />
+
+```tsx
+<OffsetSkin
+  initialMode="onion"
+  initialReference={12}
+  mediaRef={mediaRef}
+  source="/drill.mp4"
+>
+  <Video ref={mediaRef} src="/drill.mp4" playsInline preload="metadata" />
+</OffsetSkin>
+```
+
+`initialMode` sets the view and `initialReference` pins a frame, in seconds, when the player mounts and whenever `source` changes. Viewers can still switch views, repin, or clear the reference.
+
+## Credits
+
+Created by **Chizzydev**.
+
+- [Source](https://github.com/chizzydev/offset-videojs-skin)
+- [Demo](https://offset-videojs-skin-production.up.railway.app)

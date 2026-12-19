@@ -1,0 +1,61 @@
+---
+title: Bases
+description: Pick the primitive layer vidcn skins and media components are built on, Video.js UI or UI SDK.
+---
+
+Every vidcn skin and media component comes in two **bases**. Both read and drive the same [Video.js v10 player store](https://videojs.org/docs/framework/react/reference/components/player) and offer the same options. Choose one base per project.
+
+| Base     | Interaction layer                                                                 | Install name                             | Docs                                              | Source                    |
+| -------- | --------------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------- | ------------------------- |
+| Video.js | Video.js UI components (`TimeSlider`, `VolumeSlider`, `Menu`, …)                  | `@vidcn/<skin>`, `@vidcn/videojs/<name>` | [Components / Video.js](/docs/components/videojs) | `registry/bases/videojs/` |
+| UI SDK   | [UI SDK](https://ui-sdk.dev) behaviors (`@ui-sdk/react` slider, menu, listbox, …) | `@vidcn/ui-sdk/<name>`                   | [Components / UI SDK](/docs/components/ui-sdk)    | `registry/bases/ui-sdk/`  |
+
+**Skins** are complete players from the Video.js Skins Design Challenge. The Video.js variants are the original React and HTML skins; the UI SDK variants are React reimplementations that keep each design and rebuild its controls on UI SDK. **Media** components are building blocks for your own player, with the same exports and props in both bases.
+
+## Video.js
+
+Use this base when you already compose players from Video.js UI components. It adds no dependencies beyond `@videojs/react`.
+
+```bash
+npx shadcn@latest add @vidcn/videojs/seek-bar
+```
+
+## UI SDK
+
+Use this base when the rest of your app uses UI SDK, or when you want its keyboard navigation, typeahead, and popup positioning in player controls and side panels. It adds `@ui-sdk/react` and `@ui-sdk/core`.
+
+```bash
+npx shadcn@latest add @vidcn/ui-sdk/seek-bar
+```
+
+## Usage
+
+Both bases install to `components/vidcn/ui/<name>.tsx`, so usage is identical:
+
+```tsx
+"use client";
+
+import { Container } from "@videojs/react";
+import { Video, VideoPlayer } from "@videojs/react/video";
+
+import { ChapterList } from "@/components/vidcn/ui/chapter-list";
+import { SeekBar } from "@/components/vidcn/ui/seek-bar";
+
+export function Lesson() {
+  return (
+    <VideoPlayer>
+      <Container className="relative">
+        <Video src="/film.mp4" playsInline>
+          <track default kind="chapters" src="/chapters.vtt" />
+        </Video>
+        <SeekBar className="absolute inset-x-0 bottom-0" />
+      </Container>
+      <ChapterList />
+    </VideoPlayer>
+  );
+}
+```
+
+Panels such as `ChapterList`, `Transcript`, and `Playlist` sit inside the player but outside `Container`, so they keep access to player state without going fullscreen with the video.
+
+Every component page has a base switcher above the preview, so you can compare both bases side by side.

@@ -1,0 +1,17 @@
+SIGHTLINE — Never Cover the Moment
+Copyright 2026 Nguyen Van Hung / SIGHTLINE contributors
+
+Created by Nguyen Van Hung (Hùng Nguyễn Văn) for the Video.js Skins Design Challenge.
+Source: https://github.com/ngvanhung90/sightline-videojs-v10/tree/75c5fbb2d8db26c23c7d6bc1a96863f273ccaba9
+Challenge entry: https://contra.com/community/UTpczOTl-sightline-video-player-with-practice-controls
+Video.js source: https://github.com/videojs/video.js (Apache-2.0).
+Original SIGHTLINE skin and icon source is licensed under Apache-2.0; see LICENSE.
+No affiliation, award, endorsement or official catalog inclusion is claimed.
+
+vidcn changes: a UI SDK reimplementation of the SIGHTLINE controls. The seek and
+volume sliders, mode and speed toggle groups, transport buttons, chapter rail
+disclosure and chapter listbox are built from @ui-sdk/react behaviors instead of
+Video.js UI components; player state, the A–B practice loop and actions still
+come from the Video.js player store. The original stylesheet is adapted to the
+new markup and stays scoped to the .sightline root. The demo media, showcase
+and scaffold are not distributed with this port.

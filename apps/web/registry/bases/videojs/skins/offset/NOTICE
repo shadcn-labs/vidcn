@@ -1,0 +1,13 @@
+OFFSET — Two moments. One frame.
+Created by Chizzydev for the Video.js Skins Design Challenge.
+Source: https://github.com/chizzydev/offset-videojs-skin/tree/373895c4612014e5098c2fbebb4411e0980c05dd/src
+Original skin source is licensed under Apache-2.0; see LICENSE.
+
+vidcn changes: added React client boundaries and an index exporting OffsetPlayer,
+OffsetSkin, and OffsetSkinProps; the skin imports its own stylesheet; every style
+rule is scoped to .offset-player and the demo page rules are removed, with the
+page typography moved onto the player root; R and Escape respond only when focus
+is inside the player, so several players can share a page; added initialMode
+('wipe' | 'duo' | 'onion') and initialReference props to open on a comparison
+view with a pinned reference; targets Video.js 10.6.0 instead of 10.4.0. No demo
+site, app shell, or footage is distributed in this port.
