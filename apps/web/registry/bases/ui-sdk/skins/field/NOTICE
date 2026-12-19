@@ -1,0 +1,17 @@
+FIELD — a Video.js 10 skin built like a field recorder
+Copyright 2026 Zazzy (@zazzygfx)
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Source: https://github.com/zazzygfx/field-skin/tree/cee6d9101f39d2cea9b7101ebdadffce3e379f88
+Challenge entry: https://contra.com/community/zRNIgRSB-field-a-field-recorder-inspired-videojs-player
+
+vidcn changes: this is the UI SDK variant. The original HTML skin's styles,
+tokens, glyphs and key sounds are kept; its markup and controls are
+reimplemented as React components whose keys, volume wheel, speed tray,
+tooltips and settings menu use UI SDK behaviors and read and drive the Video.js
+player store. The FIELD document picture-in-picture window and the touch
+"More" menu are not part of this variant; the PiP key uses the browser's video
+picture-in-picture. The showcase, demo media and tracks, and font files are not
+redistributed.
+
+The upstream project did not include a NOTICE file at this revision.

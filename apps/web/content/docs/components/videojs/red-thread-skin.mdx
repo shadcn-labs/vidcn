@@ -1,0 +1,103 @@
+---
+title: Red Thread
+description: An HTML component by Valerio Donfrancesco where the whole player is one piece of string drawn on a canvas.
+---
+
+<ComponentPreview name="red-thread" />
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vidcn/red-thread
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @videojs/html@10.6.0
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<RegistrySource name="red-thread" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```ts
+import { mountRedThreadPlayer } from "@/components/vidcn/red-thread/red-thread-player";
+```
+
+```ts
+const host = document.createElement("div");
+document.body.append(host);
+
+const dispose = mountRedThreadPlayer(host, {
+  src: "/film.mp4",
+  poster: "/poster.jpg",
+});
+
+// Call dispose() before removing the host.
+```
+
+The timeline is the thread: drag it to seek and it rings when released. On pause it folds into the play button, the pull cord in the top corner sets the volume, and the captions and fullscreen icons are drawn from the same string. The real Video.js controls stay underneath for keyboard and screen reader users.
+
+## Chapters and Captions
+
+Chapters become knots on the thread and their titles show next to the time. Caption lines are written out with a thread drawn under them. A `metadata` track labelled `thumbnails` adds a storyboard preview that hangs from the thread.
+
+```ts
+const dispose = mountRedThreadPlayer(host, {
+  src: "/film.mp4",
+  tracks: [
+    { kind: "chapters", src: "/chapters.vtt", default: true },
+    { kind: "captions", src: "/captions.vtt", label: "English", srclang: "en" },
+    {
+      kind: "metadata",
+      src: "/storyboard.vtt",
+      label: "thumbnails",
+      default: true,
+    },
+  ],
+});
+```
+
+## Thread Color
+
+Pass `accent` to recolor the thread. It sets `--media-accent-color`, which you can also set in CSS together with `--media-border-radius`, `--media-font-family`, and `--media-mono-font-family`.
+
+<ComponentPreview name="red-thread-accent" />
+
+```ts
+const dispose = mountRedThreadPlayer(host, {
+  src: "/film.mp4",
+  accent: "#3d7bff",
+});
+```
+
+## Credits
+
+Created by **Valerio Donfrancesco**.
+
+- [Source](https://github.com/valeriodon/red-thread-skin)
+- [Demo](https://red-thread-skin.vercel.app)

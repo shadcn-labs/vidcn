@@ -1,0 +1,428 @@
+/* Adapted from upstream src/video/skin.css for the UI SDK controls: rules are scoped to the .rt-skin player root. */
+/*
+ * Red Thread: a Video.js 10 skin where the whole interface is one piece of string.
+ * The thread, the preview, the pull cord and the two icons are drawn on a canvas (thread.ts).
+ * The elements styled here are the real UI SDK controls: they keep the player operable by
+ * keyboard and assistive technology, and sit invisibly where the canvas draws their look.
+ */
+@scope (.rt-skin) {
+  :scope {
+    --rt-thread: var(--media-accent-color, #ff4530);
+    --rt-ink: #ffffff;
+    --rt-shade: rgb(8 10 16 / 0.55);
+    --rt-radius: var(--media-border-radius, 14px);
+    --rt-font: var(
+      --media-font-family,
+      "IBM Plex Sans",
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      sans-serif
+    );
+    --rt-mono: var(
+      --media-mono-font-family,
+      "IBM Plex Mono",
+      ui-monospace,
+      "SF Mono",
+      Menlo,
+      Consolas,
+      monospace
+    );
+
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    container-type: inline-size;
+    color: var(--rt-ink);
+    font-family: var(--rt-font);
+    background: #000;
+    border-radius: var(--rt-radius);
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* A ring for keyboard focus only: clicking the picture focuses the player for hotkeys without one. */
+  :scope:focus-visible:not([data-rt-pointer]) {
+    outline: 2px solid var(--rt-thread);
+    outline-offset: 3px;
+    transition: outline-color 240ms ease;
+  }
+
+  /* The ring around the whole player steps back with the skin, and any key brings both back. */
+  :scope[data-rt-away]:focus-visible:not([data-rt-pointer]) {
+    outline-color: transparent;
+  }
+
+  :scope:fullscreen {
+    border-radius: 0;
+  }
+
+  :scope > video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: var(--media-object-fit, contain);
+    object-position: var(--media-object-position, center);
+  }
+
+  /* The skin writes captions itself, so the browser's own rendering stays out of the way. */
+  :scope video::-webkit-media-text-track-container {
+    opacity: 0;
+  }
+
+  .rt-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  /* Soft shade at the top so the time and icons read on any footage. */
+  :scope::before {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 32%;
+    pointer-events: none;
+    content: "";
+    background: linear-gradient(to bottom, var(--rt-shade), rgb(8 10 16 / 0));
+  }
+
+  .rt-thread {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+  }
+
+  .rt-thread canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+
+  /* Left alone while the film plays, the skin leaves the picture (thread.ts) and the pointer goes with it. */
+  :scope[data-rt-away],
+  :scope[data-rt-away] .rt-thread canvas {
+    cursor: none;
+  }
+
+  .rt-controls {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: block;
+    pointer-events: none;
+  }
+
+  .rt-top {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: clamp(8px, 2cqw, 16px) calc(clamp(18px, 4cqw, 40px) + 34px) 0
+      clamp(12px, 3cqw, 26px);
+    /* Left alone, the skin lets go: thread.ts runs --rt-gone from 0 to 1 on a spring, and the bar slides out of
+       the top with it, as the thread is reeled in and the cord runs up. */
+    translate: 0 calc(var(--rt-gone, 0) * -135%);
+    transition: opacity 240ms ease;
+  }
+
+  .rt-top:not([data-visible]) {
+    opacity: 0;
+  }
+
+  /* A finger has lifted the thread into the top bar: the bar steps back until it lets go. */
+  :scope[data-rt-lifted] .rt-top {
+    opacity: 0;
+  }
+
+  .rt-time {
+    font: 500 12.5px / 1 var(--rt-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .rt-chapter {
+    min-width: 0;
+    overflow: hidden;
+    font: 500 12.5px / 1 var(--rt-font);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.8;
+  }
+
+  .rt-spacer {
+    flex: 1;
+  }
+
+  /* Real buttons, drawn by the canvas underneath them. */
+  .rt-button {
+    display: block;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    color: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+    background: none;
+    border: 0;
+    border-radius: 50%;
+    outline: none;
+  }
+
+  .rt-button:focus-visible {
+    outline: 2px solid var(--rt-ink);
+    outline-offset: 1px;
+  }
+
+  /* The mute toggle rides on the pull cord's knob, top right; the canvas moves it there, whatever its size. */
+  .rt-mute-button {
+    position: absolute;
+    top: 0;
+    left: calc(100% - clamp(18px, 4cqw, 40px));
+    pointer-events: none;
+    translate: -50% -50%;
+  }
+
+  /* Hidden controls take no taps: on a touch screen the tap reaches the picture instead of an unseen button. */
+  .rt-top:not([data-visible]) .rt-button {
+    pointer-events: none;
+  }
+
+  /* Thumb-sized targets on touch screens. */
+  @media (pointer: coarse) {
+    .rt-top .rt-button {
+      width: 44px;
+      height: 44px;
+    }
+
+    .rt-top {
+      gap: 6px;
+    }
+
+    .rt-dialog-close {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+
+  /* The play button covers the middle of the picture; the canvas takes the pointer. */
+  .rt-play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(64px, 26cqw, 180px);
+    height: clamp(64px, 26cqw, 180px);
+    pointer-events: none;
+    border-radius: 12px;
+    translate: -50% -50%;
+  }
+
+  /* The time slider lies along the thread and the volume slider hangs along the cord; the canvas draws them and
+     takes the pointer, the sliders take the keys. */
+  .rt-time-slider {
+    position: absolute;
+    right: clamp(18px, 4cqw, 40px);
+    bottom: 4%;
+    left: clamp(18px, 4cqw, 40px);
+    display: block;
+    height: 14%;
+    pointer-events: none;
+    border-radius: 8px;
+    outline: none;
+  }
+
+  .rt-volume-slider {
+    position: absolute;
+    top: 0;
+    left: calc(100% - clamp(18px, 4cqw, 40px));
+    display: block;
+    width: 20px;
+    height: 0;
+    pointer-events: none;
+    border-radius: 0 0 10px 10px;
+    outline: none;
+    translate: -50% 0;
+  }
+
+  .rt-time-slider:has(:focus-visible),
+  .rt-volume-slider:has(:focus-visible) {
+    outline: 2px solid var(--rt-ink);
+    outline-offset: 2px;
+  }
+
+  .rt-time-slider > *,
+  .rt-volume-slider > * {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  .rt-captions {
+    position: absolute;
+    /* Below the time and the icons, also on a player as small as a phone's. */
+    top: max(15%, 58px);
+    left: 50%;
+    z-index: 3;
+    max-width: 74%;
+    font: 500 clamp(13px, 2.5cqw, 22px) / 1.3 var(--rt-font);
+    text-align: center;
+    text-wrap: balance;
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.6);
+    white-space: pre-line;
+    pointer-events: none;
+    translate: -50% 0;
+  }
+
+  .rt-captions[hidden] {
+    display: none;
+  }
+
+  /* Each new line is written out left to right, with a thread drawn under it. */
+  .rt-captions span {
+    display: inline-block;
+    padding-bottom: 7px;
+    background: linear-gradient(var(--rt-thread), var(--rt-thread)) left
+      bottom / 100% 2px no-repeat;
+  }
+
+  .rt-captions[data-in] span {
+    animation: rt-caption-in 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .rt-dialog-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: rgb(8 10 16 / 0.7);
+  }
+
+  .rt-dialog {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 5;
+    display: grid;
+    gap: 8px;
+    box-sizing: border-box;
+    width: min(86%, 360px);
+    margin: 0;
+    padding: 18px 20px;
+    color: #11151b;
+    font: 400 14px / 1.45 var(--rt-font);
+    background: #fff;
+    /* The card hangs from a length of thread: a straight top edge, rounded below. */
+    border: 0;
+    border-top: 3px solid var(--rt-thread);
+    border-radius: 0 0 8px 8px;
+    translate: -50% -50%;
+  }
+
+  .rt-dialog-title {
+    margin: 0;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .rt-dialog-description {
+    margin: 0;
+  }
+
+  .rt-dialog-close {
+    justify-self: start;
+    padding: 6px 14px;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    background: #11151b;
+    border: 0;
+    border-radius: 99px;
+  }
+
+  .rt-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* A narrow player, on a phone or in a small embed. */
+  @container (max-width: 480px) {
+    .rt-chapter {
+      display: none;
+    }
+
+    .rt-top {
+      gap: 4px;
+    }
+
+    /*
+     * Lines may run the width of the picture, short of the pull cord. They sit under the time and the icons,
+     * and move up into their place when those are away, clear of the middle of a picture this small.
+     */
+    .rt-captions {
+      top: 14px;
+      right: 8%;
+      left: 8%;
+      max-width: none;
+      transition:
+        translate 240ms ease,
+        opacity 160ms ease;
+      translate: 0 44px;
+    }
+
+    :scope:has(.rt-top:not([data-visible])) .rt-captions {
+      translate: none;
+    }
+
+    /* No room for the lines and the hanging preview together: the lines wait. */
+    :scope[data-rt-preview] .rt-captions {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rt-captions {
+      transition: none;
+    }
+
+    .rt-captions[data-in] span {
+      animation: none;
+    }
+
+    .rt-top {
+      transition: none;
+    }
+  }
+}
+
+/* Kept outside @scope, which only holds style rules; the name is the skin's own. */
+@keyframes rt-caption-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+    background-size: 0 2px;
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    background-size: 100% 2px;
+  }
+}

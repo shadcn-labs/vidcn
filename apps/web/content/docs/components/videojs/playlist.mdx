@@ -1,0 +1,114 @@
+---
+title: Playlist
+description: A controlled playlist with thumbnails, durations, live progress, and auto-advance.
+---
+
+A panel listing videos with their poster, title, description, and duration. The active item shows live playback progress. The playlist is controlled: you own the selected id and render the matching source. With `autoAdvance`, it moves to the next item when the media ends and keeps playing; switching items while playing also resumes playback.
+
+<ComponentPreview base="videojs" name="playlist" />
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vidcn/videojs/playlist
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @videojs/react@10.6.0
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<RegistrySource name="videojs/playlist" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+This is the **Video.js** base, built on Video.js React UI components. The [UI SDK](/docs/components/ui-sdk/playlist) base has the same exports and props and installs to the same path.
+
+## Usage
+
+Place it inside `VideoPlayer` but outside `Container`. It uses your theme tokens (`bg-card`, `text-muted-foreground`, `bg-accent`).
+
+```tsx
+"use client";
+
+import { Container } from "@videojs/react";
+import { Video, VideoPlayer } from "@videojs/react/video";
+import { useState } from "react";
+
+import { Playlist, type PlaylistItem } from "@/components/vidcn/ui/playlist";
+```
+
+```tsx
+const items: PlaylistItem[] = [
+  {
+    id: "intro",
+    title: "Introduction",
+    src: "/intro.mp4",
+    poster: "/intro.jpg",
+  },
+  { id: "setup", title: "Setup", src: "/setup.mp4", poster: "/setup.jpg" },
+];
+
+export function Course() {
+  const [value, setValue] = useState(items[0].id);
+  const item = items.find((entry) => entry.id === value)!;
+
+  return (
+    <VideoPlayer>
+      <div className="grid gap-4 md:grid-cols-[1fr_18rem]">
+        <Container>
+          <Video src={item.src} poster={item.poster} playsInline />
+        </Container>
+        <Playlist items={items} value={value} onValueChange={setValue} />
+      </div>
+    </VideoPlayer>
+  );
+}
+```
+
+## API
+
+### Playlist
+
+| Prop            | Type                        | Default      | Description                                                  |
+| --------------- | --------------------------- | ------------ | ------------------------------------------------------------ |
+| `items`         | `PlaylistItem[]`            | —            | The videos, in order.                                        |
+| `value`         | `string`                    | —            | Id of the item the player is showing.                        |
+| `onValueChange` | `(id: string) => void`      | —            | Called with the id of the item to show.                      |
+| `autoAdvance`   | `boolean`                   | `true`       | Move to the next item when the media ends, and keep playing. |
+| `className`     | `string`                    | —            | Classes for the root element.                                |
+| `label`         | `string`                    | `"Playlist"` | Heading and accessible name of the playlist.                 |
+| `...props`      | `ComponentProps<"section">` | —            | Forwarded to the root element.                               |
+
+### PlaylistItem
+
+| Field         | Type      | Description                                       |
+| ------------- | --------- | ------------------------------------------------- |
+| `id`          | `string`  | Unique id.                                        |
+| `title`       | `string`  | Item title.                                       |
+| `src`         | `string`  | Media source the consumer passes to `Video`.      |
+| `poster`      | `string?` | Thumbnail image.                                  |
+| `description` | `string?` | Secondary text.                                   |
+| `duration`    | `number?` | Duration in seconds, shown before the item loads. |

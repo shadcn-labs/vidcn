@@ -1,0 +1,18 @@
+Red Thread, a Video.js 10 skin
+Copyright 2026 Valerio Donfrancesco
+Created by Valerio Donfrancesco for the Video.js Skins Design Challenge.
+Source: https://github.com/valeriodon/red-thread-skin/tree/10fd9ed4d774a71d6000b874f909d3c434d34d21/src
+Challenge entry: https://contra.com/community/ENUTFb4Y-red-thread-a-string-based-videojs-player
+Original skin source is licensed under Apache-2.0; see LICENSE.
+
+The original project was started with `videojs skin create` and builds on Video.js
+(https://videojs.org), Copyright 2025-present Video.js contributors, licensed
+under the Apache License, Version 2.0. "Video.js" is a registered trademark of
+Brightcove Inc.
+
+vidcn changes: packaged the markup as a TypeScript template with a native video
+element in place of the media placeholder; added a mount function with track,
+poster and accent options and a cleanup that pauses and unloads the media; the
+canvas frame loop is cancelled when the player disconnects; scoped the skin's
+style rules to Red Thread players. Adapted from @videojs/html 10.3.0 to 10.6.0.
+No demo site, fonts, tools, or footage are distributed in this port.

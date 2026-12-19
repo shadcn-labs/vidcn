@@ -1,0 +1,111 @@
+---
+title: Tactile
+description: Dorin Stratan and Promopark Studio’s pressable-key skin with UI SDK keys, faders, and three glazes.
+---
+
+<ComponentPreview base="ui-sdk" name="tactile" />
+
+This is the **UI SDK** variant: the same design rebuilt as React components whose controls use [UI SDK](https://ui-sdk.dev) behaviors and drive the Video.js player store. See the [Video.js variant](/docs/components/videojs/tactile-skin) for the original skin.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vidcn/ui-sdk/tactile
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @videojs/react@10.6.0 @videojs/core@10.6.0 @ui-sdk/react@0.1.0-beta.25 @ui-sdk/core@0.1.0-beta.25
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<RegistrySource name="ui-sdk/tactile" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client";
+
+import { Video } from "@videojs/react/video";
+import { TactilePlayer, TactileSkin } from "@/components/vidcn/tactile";
+```
+
+```tsx
+export function Film() {
+  return (
+    <TactilePlayer>
+      <TactileSkin glaze="graphite">
+        <Video src="/film.mp4" playsInline>
+          <track kind="captions" label="English" src="/captions.vtt" srcLang="en" />
+        </Video>
+      </TactileSkin>
+    </TactilePlayer>
+  );
+}
+```
+
+## Bone
+
+<ComponentPreview base="ui-sdk" name="tactile-bone" />
+
+```tsx
+<TactilePlayer>
+  <TactileSkin glaze="bone">
+    <Video src="/film.mp4" playsInline />
+  </TactileSkin>
+</TactilePlayer>
+```
+
+## Graphite
+
+<ComponentPreview base="ui-sdk" name="tactile-graphite" />
+
+```tsx
+<TactilePlayer>
+  <TactileSkin glaze="graphite">
+    <Video src="/film.mp4" playsInline />
+  </TactileSkin>
+</TactilePlayer>
+```
+
+## Stone
+
+<ComponentPreview base="ui-sdk" name="tactile-stone" />
+
+```tsx
+<TactilePlayer>
+  <TactileSkin glaze="stone">
+    <Video src="/film.mp4" playsInline />
+  </TactileSkin>
+</TactilePlayer>
+```
+
+## Credits
+
+Created by **Dorin Stratan and Promopark Studio**.
+
+- [Source](https://github.com/promoparkllc/tactile-paper-key)
+- [Demo](https://tactile.promopark.studio)

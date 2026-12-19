@@ -1,0 +1,115 @@
+---
+title: Frame
+description: Olive Bishop’s editorial skin with UI SDK keys, a chapter-aware timeline, and a settings menu.
+---
+
+<ComponentPreview base="ui-sdk" name="frame" />
+
+This is the **UI SDK** variant: the same design rebuilt as React components whose controls use [UI SDK](https://ui-sdk.dev) behaviors and drive the Video.js player store. See the [Video.js variant](/docs/components/videojs/frame-skin) for the original skin.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vidcn/ui-sdk/frame
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @videojs/react@10.6.0 @videojs/core@10.6.0 @ui-sdk/react@0.1.0-beta.25 @ui-sdk/core@0.1.0-beta.25
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<RegistrySource name="ui-sdk/frame" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client";
+
+import { Video, VideoPlayer } from "@videojs/react/video";
+import { FrameSkin } from "@/components/vidcn/frame";
+```
+
+```tsx
+export function Film() {
+  return (
+    <VideoPlayer>
+      <FrameSkin>
+        <Video src="/film.mp4" playsInline>
+          <track default kind="chapters" src="/chapters.vtt" />
+        </Video>
+      </FrameSkin>
+    </VideoPlayer>
+  );
+}
+```
+
+## No Tracks
+
+<ComponentPreview base="ui-sdk" name="frame-default" />
+
+```tsx
+<VideoPlayer>
+  <FrameSkin>
+    <Video src="/film.mp4" playsInline />
+  </FrameSkin>
+</VideoPlayer>
+```
+
+## Chapters
+
+<ComponentPreview base="ui-sdk" name="frame-chapters" />
+
+```tsx
+<VideoPlayer>
+  <FrameSkin>
+    <Video src="/film.mp4" playsInline>
+      <track default kind="chapters" src="/chapters.vtt" />
+    </Video>
+  </FrameSkin>
+</VideoPlayer>
+```
+
+## Captions
+
+<ComponentPreview base="ui-sdk" name="frame-captions" />
+
+```tsx
+<VideoPlayer>
+  <FrameSkin>
+    <Video src="/film.mp4" playsInline>
+      <track default kind="captions" label="English" src="/captions.vtt" srcLang="en" />
+    </Video>
+  </FrameSkin>
+</VideoPlayer>
+```
+
+## Credits
+
+Created by **Olive Bishop**.
+
+- [Source](https://github.com/olivebishop/frame)
+- [Demo](https://frame-one-psi.vercel.app)

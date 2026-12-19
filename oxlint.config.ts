@@ -7,13 +7,14 @@ import vitest from "ultracite/oxlint/vitest";
 export default defineConfig({
   extends: [core, react, next, vitest],
   ignorePatterns: [
-    "public/r/**",
-    "registry/components/**",
+    "apps/web/public/r/**",
+    "apps/web/registry/bases/videojs/skins/**",
+    "apps/web/registry/bases/ui-sdk/skins/**",
     ".agents/**",
     ".cursor/**",
     ".changeset/**",
     ".claude/**",
-    ".web-kits/**",
-    "audio/**",
+    "apps/web/.web-kits/**",
+    "apps/web/audio/**",
   ],
 });

@@ -1,0 +1,60 @@
+---
+title: Registry
+description: Learn how to use the vidcn registry with the shadcn CLI.
+---
+
+The **vidcn** registry ships Video.js v10 components in the [shadcn registry format](https://ui.shadcn.com/docs/registry). Register the namespace once, then pull items by name with the CLI.
+
+## Setup
+
+Add a `registries` entry to your existing `components.json`. Keep any entries that are already there:
+
+```json
+{
+  "registries": {
+    "@vidcn": "https://vidcn.vercel.app/r/{name}.json"
+  }
+}
+```
+
+The `{name}` placeholder is replaced by the shadcn CLI with the item you request.
+
+If you're running vidcn locally, replace `https://vidcn.vercel.app` with `http://localhost:3000`.
+
+## Usage
+
+Install a component by name:
+
+```bash
+npx shadcn@latest add @vidcn/frame
+```
+
+Each skin copies its source into `vidcn/<name>/` under your `components` alias; media components copy into `vidcn/ui/` with shared helpers in `vidcn/lib/`. The CLI installs the matching Video.js v10 dependencies. The registry is a source distribution, not a runtime package. Keep the bundled license and attribution files with the copied source.
+
+## Available items
+
+### Skins
+
+Each skin ships in two [bases](/docs/bases). The Video.js variants keep their original names; prefix the UI SDK variant with `ui-sdk/`, for example `@vidcn/ui-sdk/frame`.
+
+- `frame`: editorial React controls with a chapter-aware timeline.
+- `field`: HTML field-recorder styling with themes and a tape counter.
+- `sightline`: React playback rail with chapters and A–B practice loops.
+- `tactile`: HTML tactile keys with three glazes.
+- `red-thread`: HTML player drawn as one string on a canvas.
+- `slate`: HTML film-set clapperboard with timecode and scenes.
+- `plate`: HTML technical plate with a chapter index, ruler timeline, and themes.
+- `offset`: React temporal comparison with Wipe, Duo, and Onion modes.
+
+### Media
+
+Each media component ships in two [bases](/docs/bases). Prefix the name with its base: `@vidcn/videojs/seek-bar` or `@vidcn/ui-sdk/seek-bar`.
+
+- `<base>/seek-bar`: time slider with buffered fill and time labels.
+- `<base>/volume-control`: mute toggle and volume slider.
+- `<base>/playback-speed-menu`: playback rate menu.
+- `<base>/chapter-list`: chapter panel that seeks on selection.
+- `<base>/transcript`: interactive transcript that follows playback.
+- `<base>/playlist`: controlled playlist with auto-advance.
+
+Browse the [components](/docs/components) for previews, install commands, and usage.

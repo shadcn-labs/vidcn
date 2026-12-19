@@ -1,0 +1,102 @@
+---
+title: Slate
+description: Ammar Yasir’s film-set clapperboard skin with UI SDK controls, camera timecode, and chapter scenes.
+---
+
+<ComponentPreview base="ui-sdk" name="slate" />
+
+This is the **UI SDK** variant: the same design rebuilt as React components whose controls use [UI SDK](https://ui-sdk.dev) behaviors and drive the Video.js player store. See the [Video.js variant](/docs/components/videojs/slate-skin) for the original skin.
+
+The scene cell follows the chapters track, and the opening slate reads the title from the video's metadata. Set `fonts={false}` to skip loading the Google Fonts stylesheet.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vidcn/ui-sdk/slate
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @videojs/react@10.6.0 @videojs/core@10.6.0 @ui-sdk/react@0.1.0-beta.25 @ui-sdk/core@0.1.0-beta.25
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<RegistrySource name="ui-sdk/slate" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client";
+
+import { Video } from "@videojs/react/video";
+import { SlatePlayer, SlateSkin } from "@/components/vidcn/slate";
+```
+
+```tsx
+export function Film() {
+  return (
+    <SlatePlayer>
+      <SlateSkin>
+        <Video src="/film.mp4" playsInline>
+          <track default kind="chapters" src="/chapters.vtt" />
+        </Video>
+      </SlateSkin>
+    </SlatePlayer>
+  );
+}
+```
+
+## Without Chapters
+
+<ComponentPreview base="ui-sdk" name="slate-no-chapters" />
+
+```tsx
+<SlatePlayer>
+  <SlateSkin>
+    <Video src="/film.mp4" playsInline />
+  </SlateSkin>
+</SlatePlayer>
+```
+
+## Accent
+
+<ComponentPreview base="ui-sdk" name="slate-accent" />
+
+```tsx
+<SlatePlayer>
+  <SlateSkin accent="#9be15d">
+    <Video src="/film.mp4" playsInline />
+  </SlateSkin>
+</SlatePlayer>
+```
+
+## Credits
+
+Created by **Ammar Yasir**.
+
+- [Source](https://github.com/Admin-Simboz/slate-videojs-skin)
+- [Demo](https://slate-nine-hazel.vercel.app)
+- [Challenge entry](https://contra.com/community/B3FyAKn1-slate-an-accessible-film-set-inspired-videojs-player)

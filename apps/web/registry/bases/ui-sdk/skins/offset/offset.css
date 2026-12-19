@@ -1,0 +1,1161 @@
+/* OFFSET skin styles. vidcn UI SDK port: every rule is scoped to .offset-player and adapted to UI SDK parts; demo page rules removed. */
+.offset-player,
+.offset-player * {
+  box-sizing: border-box;
+}
+.offset-player button,
+.offset-player input {
+  font: inherit;
+}
+.offset-player button {
+  color: inherit;
+}
+
+.offset-player {
+  --offset-accent: var(--media-accent-color, #f0ff67);
+  --offset-radius: var(--media-border-radius, 24px);
+  --offset-muted: #9ba3aa;
+  --offset-hairline: rgba(255, 255, 255, 0.13);
+  --offset-panel: rgba(9, 11, 14, 0.82);
+  color-scheme: dark;
+  color: #f5f7f8;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--offset-radius);
+  background: #030405;
+  isolation: isolate;
+  box-shadow:
+    0 36px 90px rgba(0, 0, 0, 0.52),
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.025);
+  outline: none;
+  container-type: inline-size;
+}
+.offset-player:focus-visible {
+  outline: 2px solid var(--offset-accent);
+  outline-offset: 5px;
+}
+.offset-player .offset-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+.offset-player .offset-live-plane,
+.offset-player .offset-reference-plane {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.offset-player .offset-live-plane {
+  z-index: 1;
+}
+.offset-player .offset-reference-plane {
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+}
+.offset-player video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background: #000;
+}
+.offset-player .offset-live-plane > video {
+  position: absolute;
+  inset: 0;
+}
+.offset-player .offset-reference-video {
+  position: absolute;
+  inset: 0;
+}
+
+.offset-player[data-reference-ready][data-compare-mode="wipe"]
+  .offset-reference-plane {
+  opacity: 1;
+  clip-path: inset(0 calc(100% - var(--offset-wipe)) 0 0);
+}
+.offset-player[data-reference-ready][data-compare-mode="ghost"]
+  .offset-reference-plane {
+  opacity: var(--offset-ghost);
+  mix-blend-mode: normal;
+}
+.offset-player[data-reference-ready][data-compare-mode="split"]
+  .offset-live-plane {
+  inset: 0 0 0 50%;
+  width: 50%;
+}
+.offset-player[data-reference-ready][data-compare-mode="split"]
+  .offset-reference-plane {
+  opacity: 1;
+  inset: 0 50% 0 0;
+  width: 50%;
+}
+.offset-player[data-reference-ready][data-compare-mode="split"]
+  .offset-live-plane
+  > video,
+.offset-player[data-reference-ready][data-compare-mode="split"]
+  .offset-reference-video {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.offset-player .offset-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.3),
+    transparent 17%,
+    transparent 65%,
+    rgba(0, 0, 0, 0.2)
+  );
+}
+/* The wipe divider is a UI SDK slider thumb. Its track spans 8%–92% of the
+   stage, so the thumb's position is the wipe percent of the stage width. */
+.offset-player .offset-wipe-slider {
+  position: absolute;
+  z-index: 28;
+  inset: 0;
+  pointer-events: none;
+}
+.offset-player .offset-wipe-control {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8%;
+  right: 8%;
+  pointer-events: none;
+}
+.offset-player .offset-wipe-track {
+  width: 100%;
+  height: 100%;
+}
+.offset-player .offset-wipe-line {
+  width: 44px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #111;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  pointer-events: auto;
+}
+.offset-player .offset-wipe-line::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-0.5px);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.18),
+    0 0 20px rgba(0, 0, 0, 0.4);
+}
+.offset-player .offset-wipe-line:hover::before,
+.offset-player .offset-wipe-line:has(:focus-visible)::before,
+.offset-player .offset-wipe-line[data-dragging]::before {
+  width: 2px;
+  background: #fff;
+}
+.offset-player .wipe-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #111;
+  background: rgba(250, 251, 246, 0.97);
+  border: 1px solid rgba(17, 17, 17, 0.16);
+  box-shadow:
+    0 7px 26px rgba(0, 0, 0, 0.36),
+    0 0 0 0 rgba(240, 255, 103, 0);
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    background 0.14s ease;
+  pointer-events: none;
+}
+.offset-player .wipe-handle span {
+  display: block;
+  font:
+    800 18px/1 ui-sans-serif,
+    system-ui,
+    sans-serif;
+  transform: translateY(-1px);
+}
+.offset-player .offset-wipe-line:hover .wipe-handle,
+.offset-player .offset-wipe-line:has(:focus-visible) .wipe-handle,
+.offset-player .offset-wipe-line[data-dragging] .wipe-handle {
+  transform: scale(1.06);
+  background: var(--offset-accent);
+  box-shadow:
+    0 7px 26px rgba(0, 0, 0, 0.36),
+    0 0 0 3px color-mix(in srgb, var(--offset-accent) 26%, transparent);
+}
+
+.offset-player .offset-corner {
+  position: absolute;
+  z-index: 10;
+  top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  background: rgba(8, 10, 12, 0.58);
+  backdrop-filter: blur(14px) saturate(0.8);
+  color: #aab1b7;
+  font:
+    700 9px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 0.12em;
+  pointer-events: none;
+}
+.offset-player .offset-corner strong {
+  color: #f5f7f8;
+  font-weight: 620;
+  letter-spacing: 0.02em;
+}
+.offset-player .offset-corner-live {
+  right: 18px;
+}
+.offset-player .offset-corner-reference {
+  left: 18px;
+  opacity: 0;
+  transform: translateY(-4px);
+}
+.offset-player .offset-corner-reference[data-visible] {
+  opacity: 1;
+  transform: none;
+}
+.offset-player .corner-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.offset-player .offset-corner-reference .corner-dot {
+  background: var(--offset-accent);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--offset-accent) 18%, transparent);
+}
+.offset-player .offset-corner-live .corner-dot {
+  background: #fff;
+}
+
+.offset-player .offset-pin-hero {
+  position: absolute;
+  z-index: 24;
+  left: 50%;
+  bottom: 86px;
+  translate: -50% 0;
+  min-width: min(370px, calc(100% - 36px));
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 11px 8px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  text-align: left;
+  background: rgba(8, 10, 12, 0.72);
+  backdrop-filter: blur(20px) saturate(0.9);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+.offset-player .offset-pin-hero:hover {
+  border-color: rgba(240, 255, 103, 0.5);
+  background: rgba(10, 12, 14, 0.86);
+}
+.offset-player .offset-pin-hero:focus-visible {
+  outline: 2px solid var(--offset-accent);
+  outline-offset: 2px;
+}
+.offset-player .pin-hero-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #111;
+  background: var(--offset-accent);
+}
+.offset-player .offset-pin-hero > span:nth-child(2) {
+  display: grid;
+  gap: 3px;
+}
+.offset-player .offset-pin-hero strong {
+  font-size: 12px;
+  font-weight: 680;
+}
+.offset-player .offset-pin-hero small {
+  color: #8d959c;
+  font-size: 10px;
+}
+.offset-player kbd {
+  min-width: 23px;
+  padding: 5px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 7px;
+  color: #979fa6;
+  background: rgba(255, 255, 255, 0.04);
+  font:
+    700 9px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  text-align: center;
+}
+
+.offset-player .offset-compare-toolbar {
+  position: absolute;
+  z-index: 36;
+  top: 17px;
+  left: 50%;
+  translate: -50% 0;
+  max-width: calc(100% - 230px);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(8, 10, 12, 0.72);
+  backdrop-filter: blur(18px) saturate(0.85);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+.offset-player .mode-button,
+.offset-player .toolbar-icon-button {
+  min-height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #969ea5;
+  cursor: pointer;
+}
+.offset-player .mode-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  font-size: 10px;
+  font-weight: 650;
+}
+.offset-player .mode-button:hover,
+.offset-player .toolbar-icon-button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+}
+.offset-player .mode-button[aria-pressed="true"] {
+  color: #111;
+  background: var(--offset-accent);
+}
+.offset-player .mode-button:focus-visible,
+.offset-player .toolbar-icon-button:focus-visible {
+  outline: 2px solid var(--offset-accent);
+  outline-offset: 1px;
+}
+.offset-player .toolbar-icon-button {
+  width: 34px;
+  display: grid;
+  place-items: center;
+}
+.offset-player .toolbar-divider {
+  width: 1px;
+  height: 19px;
+  margin: 0 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.offset-player .repin-button svg {
+  width: 14px;
+  height: 14px;
+}
+.offset-player .mode-glyph {
+  width: 14px;
+  height: 11px;
+  position: relative;
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  opacity: 0.9;
+}
+.offset-player .mode-glyph i,
+.offset-player .mode-glyph b {
+  position: absolute;
+  display: block;
+}
+.offset-player .mode-glyph-wipe i {
+  top: -1px;
+  bottom: -1px;
+  left: 47%;
+  width: 1px;
+  background: currentColor;
+}
+.offset-player .mode-glyph-split i {
+  top: 1px;
+  bottom: 1px;
+  left: 47%;
+  width: 1px;
+  background: currentColor;
+}
+.offset-player .mode-glyph-split b {
+  display: none;
+}
+.offset-player .mode-glyph-ghost i {
+  inset: 2px 4px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+.offset-player .mode-glyph-ghost b {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  top: 3px;
+  left: 5px;
+  background: currentColor;
+}
+
+.offset-player .offset-floating-range {
+  position: absolute;
+  z-index: 34;
+  right: 18px;
+  top: 70px;
+  display: grid;
+  grid-template-columns: auto minmax(90px, 140px) 34px;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 5px 7px 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(8, 10, 12, 0.73);
+  backdrop-filter: blur(16px);
+  font:
+    700 8px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  letter-spacing: 0.1em;
+  color: #9ca4aa;
+}
+.offset-player .offset-range {
+  width: 100%;
+}
+.offset-player .offset-range-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 24px;
+  cursor: ew-resize;
+}
+.offset-player .offset-range-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+}
+.offset-player .offset-range-fill {
+  background: var(--offset-accent);
+  border-radius: inherit;
+}
+.offset-player .offset-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--offset-accent);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.25),
+    0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.offset-player .offset-range-thumb:has(:focus-visible) {
+  outline: 2px solid var(--offset-accent);
+  outline-offset: 2px;
+}
+.offset-player .offset-floating-range output {
+  color: #e8ecee;
+  text-align: right;
+  letter-spacing: 0;
+}
+
+.offset-player .offset-controls {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 48px 18px 15px;
+  background: linear-gradient(
+    to top,
+    rgba(4, 5, 7, 0.92) 0%,
+    rgba(4, 5, 7, 0.62) 49%,
+    transparent 100%
+  );
+  color: white;
+  transition: opacity 0.18s ease;
+}
+.offset-player .offset-controls:not([data-visible]):not(:has(:focus-visible)) {
+  opacity: 0;
+}
+.offset-player .offset-caliper {
+  position: relative;
+  height: 41px;
+  display: flex;
+  align-items: end;
+}
+.offset-player .offset-time-slider {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 27px;
+  display: flex;
+  align-items: center;
+}
+.offset-player .offset-time-control {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.offset-player .offset-time-slider[data-disabled] .offset-time-control {
+  cursor: default;
+}
+.offset-player .offset-time-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+.offset-player .offset-time-buffer {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.2);
+}
+.offset-player .offset-time-fill {
+  border-radius: inherit;
+  background: #f5f6f1;
+}
+.offset-player .offset-time-thumb {
+  z-index: 5;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+}
+.offset-player .offset-time-slider:hover .offset-time-thumb,
+.offset-player .offset-time-slider:has(:focus-visible) .offset-time-thumb,
+.offset-player .offset-time-thumb[data-dragging] {
+  opacity: 1;
+}
+.offset-player .offset-time-slider[data-disabled] .offset-time-thumb {
+  opacity: 0;
+}
+.offset-player .offset-time-slider:has(:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 7px -3px;
+  border: 1px solid var(--offset-accent);
+  border-radius: 7px;
+  pointer-events: none;
+}
+.offset-player .offset-time-preview {
+  position: absolute;
+  bottom: 29px;
+  translate: -50% 0;
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: #f5f6f1;
+  color: #111;
+  font:
+    700 9px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  pointer-events: none;
+}
+.offset-player .delta-span {
+  position: absolute;
+  z-index: 1;
+  bottom: 25px;
+  height: 7px;
+  border-top: 1px solid
+    color-mix(in srgb, var(--offset-accent) 70%, transparent);
+  border-left: 1px solid
+    color-mix(in srgb, var(--offset-accent) 70%, transparent);
+  border-right: 1px solid
+    color-mix(in srgb, var(--offset-accent) 70%, transparent);
+  pointer-events: none;
+}
+.offset-player .delta-chip {
+  position: absolute;
+  z-index: 6;
+  bottom: 30px;
+  translate: -50% 0;
+  padding: 3px 6px;
+  border-radius: 5px;
+  color: #111;
+  background: var(--offset-accent);
+  white-space: nowrap;
+  pointer-events: none;
+  font:
+    800 8px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  letter-spacing: 0.025em;
+}
+/* The reference marker is a UI SDK slider thumb across the caliper. Its
+   control is the time slider's height, so the marker centres on its track. */
+.offset-player .offset-reference-slider {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  pointer-events: none;
+}
+.offset-player .offset-reference-control {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 27px;
+  pointer-events: none;
+}
+.offset-player .offset-reference-track {
+  width: 100%;
+  height: 100%;
+}
+.offset-player .reference-marker {
+  width: 26px;
+  height: 35px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--offset-accent);
+  cursor: ew-resize;
+  touch-action: none;
+  pointer-events: auto;
+}
+.offset-player .reference-marker-pin {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  translate: -50% 0;
+  width: 2px;
+  height: 18px;
+  background: currentColor;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--offset-accent) 32%, transparent);
+}
+.offset-player .reference-marker-pin::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  translate: -50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.offset-player .reference-marker-label {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50%;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 13px;
+  border-radius: 4px 4px 2px 2px;
+  background: var(--offset-accent);
+  color: #111;
+  font:
+    900 7px/1 ui-monospace,
+    monospace;
+}
+.offset-player .reference-marker:has(:focus-visible) {
+  outline: 2px solid var(--offset-accent);
+  outline-offset: 1px;
+  border-radius: 5px;
+}
+
+.offset-player .offset-control-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 38px;
+}
+.offset-player .offset-control-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.offset-player .offset-control-group-right {
+  justify-content: flex-end;
+}
+.offset-player .offset-icon-control,
+.offset-player .offset-reference-toggle {
+  min-width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #e6e9eb;
+  background: transparent;
+  cursor: pointer;
+}
+.offset-player .offset-icon-control:hover,
+.offset-player .offset-reference-toggle:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.offset-player .offset-icon-control:focus-visible,
+.offset-player .offset-reference-toggle:focus-visible {
+  outline: 2px solid var(--offset-accent);
+  outline-offset: 1px;
+}
+.offset-player .offset-play {
+  background: #f4f6f1;
+  color: #111;
+  margin-right: 2px;
+}
+.offset-player .offset-play:hover {
+  color: #111;
+  background: var(--offset-accent);
+}
+.offset-player .offset-time-readout {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 5px;
+  color: #c0c6ca;
+  font:
+    600 10px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+.offset-player .offset-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(255, 255, 255, 0.62);
+  font:
+    760 9px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  letter-spacing: 0.16em;
+}
+.offset-player .wordmark-mark {
+  display: inline-block;
+  position: relative;
+  width: 17px;
+  height: 10px;
+}
+.offset-player .wordmark-mark::before,
+.offset-player .wordmark-mark::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: currentColor;
+}
+.offset-player .wordmark-mark::before {
+  left: 2px;
+}
+.offset-player .wordmark-mark::after {
+  right: 2px;
+}
+.offset-player .wordmark-mark i {
+  position: absolute;
+  top: 4px;
+  left: 2px;
+  right: 2px;
+  height: 1px;
+  background: currentColor;
+}
+.offset-player .wordmark-mark b {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  translate: -50%;
+  border-radius: 50%;
+  background: var(--offset-accent);
+}
+.offset-player .offset-reference-toggle {
+  min-width: 48px;
+  padding: 0 8px;
+  color: #aab1b7;
+  font:
+    800 8px/1 ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+}
+.offset-player .offset-reference-toggle[aria-pressed="true"] {
+  color: #111;
+  background: var(--offset-accent);
+}
+.offset-player .offset-reference-toggle svg {
+  width: 14px;
+  height: 14px;
+}
+
+.offset-player .offset-error-backdrop {
+  position: absolute;
+  z-index: 49;
+  inset: 0;
+  background: rgba(5, 6, 8, 0.88);
+  backdrop-filter: blur(7px);
+}
+.offset-player .offset-error {
+  position: absolute;
+  z-index: 50;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  margin: 0;
+  width: min(88%, 440px);
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 16px;
+  background: #0b0d10;
+  color: #fff;
+  text-align: left;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+.offset-player .offset-error-title {
+  margin: 0;
+  font:
+    800 18px/1.15 Inter,
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+}
+.offset-player .offset-error-description {
+  margin: 0;
+  color: #b8bec4;
+  font:
+    500 13px/1.5 Inter,
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+}
+.offset-player .offset-error-close {
+  justify-self: start;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--offset-accent);
+  color: #111;
+  cursor: pointer;
+  font:
+    800 10px/1 ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.offset-player .offset-error-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.offset-player .sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media (max-width: 720px) {
+  .offset-player {
+    --offset-radius: 16px;
+  }
+  .offset-player .offset-corner {
+    top: 10px;
+    padding: 6px 7px;
+  }
+  .offset-player .offset-corner-live {
+    right: 10px;
+  }
+  .offset-player .offset-corner-reference {
+    left: 10px;
+  }
+  .offset-player .offset-corner > span:not(.corner-dot) {
+    display: none;
+  }
+  .offset-player .offset-compare-toolbar {
+    top: 9px;
+  }
+  .offset-player .mode-button {
+    padding-inline: 8px;
+  }
+  .offset-player .mode-button > span:last-child {
+    display: none;
+  }
+  .offset-player .repin-button > span {
+    display: none !important;
+  }
+  .offset-player .offset-floating-range {
+    top: 51px;
+    right: 10px;
+    grid-template-columns: auto minmax(62px, 95px) 30px;
+  }
+  .offset-player .offset-controls {
+    padding: 39px 10px 8px;
+  }
+  .offset-player .offset-control-row {
+    grid-template-columns: 1fr auto;
+  }
+  .offset-player .offset-wordmark {
+    display: none;
+  }
+  .offset-player .offset-control-group-right {
+    grid-column: 2;
+  }
+  .offset-player .offset-time-readout {
+    font-size: 9px;
+  }
+  .offset-player .offset-pin-hero {
+    bottom: 74px;
+    min-height: 49px;
+    grid-template-columns: 32px 1fr auto;
+  }
+  .offset-player .pin-hero-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .offset-player .offset-pin-hero small {
+    display: none;
+  }
+  .offset-player .delta-chip {
+    bottom: 29px;
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 480px) {
+  .offset-player[data-reference-ready][data-compare-mode="split"]
+    .offset-live-plane {
+    inset: 50% 0 0 0;
+    width: 100%;
+    height: 50%;
+  }
+  .offset-player[data-reference-ready][data-compare-mode="split"]
+    .offset-reference-plane {
+    inset: 0 0 50% 0;
+    width: 100%;
+    height: 50%;
+  }
+  .offset-player[data-reference-ready][data-compare-mode="split"]
+    .offset-live-plane
+    > video,
+  .offset-player[data-reference-ready][data-compare-mode="split"]
+    .offset-reference-video {
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    object-fit: cover;
+  }
+  .offset-player .offset-reference-toggle span {
+    display: none;
+  }
+  .offset-player .offset-reference-toggle {
+    min-width: 38px;
+    padding: 0;
+  }
+  .offset-player .offset-time-readout {
+    display: none;
+  }
+}
+
+@container (max-width: 760px) {
+  .offset-player .offset-compare-toolbar {
+    top: 10px;
+    max-width: calc(100% - 20px);
+    padding: 3px;
+  }
+  .offset-player .mode-button {
+    padding-inline: 8px;
+  }
+  .offset-player .offset-corner {
+    top: 58px;
+  }
+  .offset-player .offset-floating-range {
+    top: 58px;
+    right: 10px;
+  }
+  .offset-player .offset-pin-hero {
+    bottom: 76px;
+  }
+}
+
+@container (max-width: 560px) {
+  .offset-player .mode-button > span:last-child,
+  .offset-player .repin-button > span {
+    display: none;
+  }
+  .offset-player .mode-button {
+    min-width: 34px;
+    justify-content: center;
+    padding-inline: 7px;
+  }
+  .offset-player .toolbar-divider {
+    margin-inline: 0;
+  }
+  .offset-player .offset-floating-range {
+    grid-template-columns: auto minmax(62px, 88px) 28px;
+  }
+  .offset-player .offset-wipe-line {
+    width: 52px;
+  }
+  .offset-player .wipe-handle {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offset-player,
+  .offset-player *,
+  .offset-player *::before,
+  .offset-player *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .offset-player {
+    border: 1px solid CanvasText;
+  }
+  .offset-player .offset-time-track,
+  .offset-player .delta-span {
+    forced-color-adjust: none;
+  }
+  .offset-player .offset-time-fill,
+  .offset-player .reference-marker-pin,
+  .offset-player .reference-marker-label,
+  .offset-player .delta-chip,
+  .offset-player .offset-reference-toggle[aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .offset-player .offset-icon-control:focus-visible,
+  .offset-player .offset-reference-toggle:focus-visible,
+  .offset-player .mode-button:focus-visible,
+  .offset-player .toolbar-icon-button:focus-visible,
+  .offset-player .reference-marker:has(:focus-visible) {
+    outline-color: Highlight;
+  }
+  .offset-player .offset-wipe-line::before {
+    background: CanvasText;
+    box-shadow: none;
+  }
+  .offset-player .wipe-handle {
+    forced-color-adjust: none;
+    background: ButtonFace;
+    color: ButtonText;
+    border-color: ButtonText;
+    box-shadow: none;
+  }
+  .offset-player .mode-button[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+.offset-player .offset-reference-status {
+  position: absolute;
+  z-index: 38;
+  top: 20%;
+  left: 5%;
+  right: 5%;
+  padding: 10px;
+  border-radius: 8px;
+  background: #0b0d10;
+  color: #fff;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* Keep compact timestamp badges and the range control in separate columns. */
+@container (max-width: 760px) {
+  .offset-player .offset-floating-range {
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+  }
+}
+@container (max-width: 560px) {
+  .offset-player .offset-corner > span:not(.corner-dot),
+  .offset-player .offset-floating-range > span {
+    display: none;
+  }
+  .offset-player .offset-floating-range {
+    grid-template-columns: minmax(48px, 60px) 26px;
+    gap: 4px;
+    padding: 4px 6px;
+    min-height: 24px;
+  }
+}
+.offset-player .offset-mode-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}

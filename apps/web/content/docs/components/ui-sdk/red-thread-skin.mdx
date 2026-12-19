@@ -1,0 +1,102 @@
+---
+title: Red Thread
+description: A React component by Valerio Donfrancesco where the whole player is one piece of string drawn on a canvas.
+---
+
+<ComponentPreview base="ui-sdk" name="red-thread" />
+
+This is the **UI SDK** variant of the skin: the same canvas drawing, with the controls underneath it built on [UI SDK](https://ui-sdk.dev) behaviors (Slider, Toggle, Button, Dialog) and driven by the Video.js player store. The [Video.js variant](/docs/components/videojs/red-thread-skin) is an HTML component and installs to the same path.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vidcn/ui-sdk/red-thread
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/react@0.1.0-beta.25 @ui-sdk/core@0.1.0-beta.25 @videojs/react@10.6.0
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<RegistrySource name="ui-sdk/red-thread" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client";
+
+import { Video } from "@videojs/react/video";
+
+import { RedThreadPlayer, RedThreadSkin } from "@/components/vidcn/red-thread";
+```
+
+```tsx
+export function Film() {
+  return (
+    <RedThreadPlayer>
+      <RedThreadSkin>
+        <Video src="/film.mp4" poster="/poster.jpg" playsInline />
+      </RedThreadSkin>
+    </RedThreadPlayer>
+  );
+}
+```
+
+The timeline is the thread: drag it to seek and it rings when released. On pause it folds into the play button, the pull cord in the top corner sets the volume, and the captions and fullscreen icons are drawn from the same string. UI SDK controls lie invisibly under the drawing: the thread is a slider (<kbd>←</kbd> and <kbd>→</kbd> move five seconds, <kbd>Home</kbd> and <kbd>End</kbd> jump to the ends), the cord is a vertical volume slider with a mute toggle on its knob, and play, captions, and fullscreen are a button and toggles. With the player focused, <kbd>Space</kbd> or <kbd>K</kbd> plays, <kbd>M</kbd> mutes, <kbd>C</kbd> toggles captions, <kbd>F</kbd> stretches into fullscreen, <kbd>J</kbd> and <kbd>L</kbd> skip ten seconds, and the number keys jump to that tenth of the film. The animation loop stops when the skin unmounts.
+
+## Chapters and Captions
+
+Chapters become knots on the thread and their titles show next to the time. Caption lines are written out with a thread drawn under them. A `metadata` track labelled `thumbnails` adds a storyboard preview that hangs from the thread.
+
+```tsx
+<RedThreadSkin>
+  <Video src="/film.mp4" playsInline>
+    <track kind="chapters" src="/chapters.vtt" default />
+    <track kind="captions" src="/captions.vtt" label="English" srcLang="en" />
+    <track kind="metadata" src="/storyboard.vtt" label="thumbnails" default />
+  </Video>
+</RedThreadSkin>
+```
+
+## Thread Color
+
+Pass `accent` to recolor the thread. It sets `--media-accent-color`, which you can also set in CSS together with `--media-border-radius`, `--media-font-family`, and `--media-mono-font-family`.
+
+<ComponentPreview base="ui-sdk" name="red-thread-accent" />
+
+```tsx
+<RedThreadSkin accent="#3d7bff">
+  <Video src="/film.mp4" playsInline />
+</RedThreadSkin>
+```
+
+## Credits
+
+Created by **Valerio Donfrancesco**.
+
+- [Source](https://github.com/valeriodon/red-thread-skin)
+- [Demo](https://red-thread-skin.vercel.app)
