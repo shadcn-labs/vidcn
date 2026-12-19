@@ -9,14 +9,14 @@ import { DEFAULT_BASE } from "@/registry/bases";
 import type { BaseName } from "@/registry/bases";
 
 const PlayerLoading = () => (
-  <output className="grid aspect-video place-items-center bg-neutral-950 text-sm text-neutral-300">
+  <output className="grid aspect-video place-items-center bg-muted text-sm text-muted-foreground">
     Loading player…
   </output>
 );
 
 const PlateLoading = () => (
-  <div className="flex flex-col gap-3 rounded-lg bg-neutral-950 p-3">
-    <output className="grid aspect-video place-items-center text-sm text-neutral-300">
+  <div className="flex flex-col gap-3 rounded-xl bg-muted p-3">
+    <output className="grid aspect-video place-items-center text-sm text-muted-foreground">
       Loading player…
     </output>
     <div className="h-36" />
@@ -28,10 +28,15 @@ const createPanelLoading = (gridClassName: string, panelClassName: string) =>
     return (
       <div className="@container">
         <div className={gridClassName}>
-          <output className="grid aspect-video place-items-center bg-neutral-950 text-sm text-neutral-300">
+          <output className="grid aspect-video place-items-center rounded-xl border border-border bg-muted text-sm text-muted-foreground">
             Loading player…
           </output>
-          <div className={cn("rounded-lg bg-card/80", panelClassName)} />
+          <div
+            className={cn(
+              "rounded-xl border border-border bg-card",
+              panelClassName
+            )}
+          />
         </div>
       </div>
     );
@@ -92,7 +97,11 @@ const createExample = <State extends string>(
 
     return (
       <div ref={ref}>
-        {ready ? <Player state={state} /> : <div className="aspect-video" />}
+        {ready ? (
+          <Player state={state} />
+        ) : (
+          <div className="aspect-video bg-muted" />
+        )}
       </div>
     );
   };
@@ -388,6 +397,8 @@ const players: Record<BaseName, Partial<Record<string, ComponentType>>> = {
   },
 };
 
+const PANEL_PREVIEWS = new Set(["chapter-list", "playlist", "transcript"]);
+
 export const ComponentPreview = ({
   base = DEFAULT_BASE,
   name,
@@ -402,10 +413,14 @@ export const ComponentPreview = ({
     throw new Error(`No ${base} preview registered for component: ${name}`);
   }
 
+  const isPanel = PANEL_PREVIEWS.has(name);
+
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl bg-neutral-950 text-white not-first:mt-6",
+        isPanel
+          ? "bg-background text-foreground not-first:mt-6"
+          : "overflow-hidden rounded-xl border border-border bg-muted text-foreground not-first:mt-6",
         className
       )}
     >

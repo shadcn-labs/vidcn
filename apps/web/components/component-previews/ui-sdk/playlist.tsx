@@ -45,7 +45,10 @@ export default function PlaylistPreview() {
     <VideoPlayer>
       <div className="@container">
         <div className="grid gap-3 @2xl:grid-cols-[minmax(0,1fr)_17rem]">
-          <PreviewStage media={{ poster: active.poster, src: active.src }}>
+          <PreviewStage
+            className="border border-border"
+            media={{ poster: active.poster, src: active.src }}
+          >
             <PreviewPlayButton />
             <SeekBar className="flex-1" />
           </PreviewStage>

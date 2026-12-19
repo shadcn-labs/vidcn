@@ -10,7 +10,7 @@ export default function ChapterListPreview() {
     <VideoPlayer>
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_16rem]">
         <PreviewStage
-          className="self-start"
+          className="self-start border border-border"
           controls={
             <>
               <PreviewPlayButton />

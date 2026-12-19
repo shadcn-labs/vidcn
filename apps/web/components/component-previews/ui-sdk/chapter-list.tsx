@@ -11,6 +11,7 @@ export default function ChapterListPreview() {
       <div className="@container">
         <div className="grid gap-3 @2xl:grid-cols-[minmax(0,1fr)_15rem]">
           <PreviewStage
+            className="border border-border"
             tracks={
               <track default kind="chapters" src="/preview/chapters.vtt" />
             }
