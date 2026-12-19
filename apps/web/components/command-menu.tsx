@@ -238,7 +238,7 @@ export const CommandMenu = ({
           <span className="hidden lg:inline-flex">Search documentation...</span>
           <span className="inline-flex lg:hidden">Search...</span>
           <div className="absolute top-1.5 right-1.5 hidden gap-1 sm:flex">
-            <Kbd>{isMac ? "⌘" : "Ctrl"}</Kbd>
+            <Kbd className="min-w-8 justify-center">{isMac ? "⌘" : "Ctrl"}</Kbd>
             <Kbd className="aspect-square">K</Kbd>
           </div>
         </Button>

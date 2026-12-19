@@ -48,7 +48,11 @@ export const ChapterList = ({
       )}
       {...props}
     >
-      <h2 className="border-b px-4 py-3 text-sm font-semibold" id={headingId}>
+      <h2
+        className="truncate border-b px-4 py-3 text-sm font-semibold"
+        id={headingId}
+        title={label}
+      >
         {label}
       </h2>
       {chapters.length === 0 ? (
@@ -60,30 +64,38 @@ export const ChapterList = ({
           aria-labelledby={headingId}
           className="min-h-0 flex-1 overflow-y-auto p-1.5"
         >
-          {chapters.map((chapter, index) => (
-            <li key={chapter.id}>
-              <button
-                {...getItemProps(index)}
-                aria-current={index === activeIndex ? "true" : undefined}
-                className="group flex w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground"
-                onClick={() => selectTime(store.state)?.seek(chapter.startTime)}
-                type="button"
-              >
-                <span className="w-6 shrink-0 text-xs text-muted-foreground tabular-nums">
-                  {index + 1}
-                </span>
-                <span className="min-w-0 flex-1 truncate font-medium">
-                  {chapter.text}
-                </span>
-                <time
-                  className="shrink-0 text-xs text-muted-foreground tabular-nums"
-                  dateTime={`PT${Math.floor(chapter.startTime)}S`}
+          {chapters.map((chapter, index) => {
+            const title = chapter.text.trim() || `Chapter ${index + 1}`;
+            return (
+              <li key={chapter.id}>
+                <button
+                  {...getItemProps(index)}
+                  aria-current={index === activeIndex ? "true" : undefined}
+                  className="group flex w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground"
+                  onClick={() =>
+                    selectTime(store.state)?.seek(chapter.startTime)
+                  }
+                  type="button"
                 >
-                  {formatTime(chapter.startTime)}
-                </time>
-              </button>
-            </li>
-          ))}
+                  <span className="min-w-6 shrink-0 text-xs text-muted-foreground tabular-nums">
+                    {index + 1}
+                  </span>
+                  <span
+                    className="min-w-0 flex-1 truncate font-medium"
+                    title={title}
+                  >
+                    {title}
+                  </span>
+                  <time
+                    className="shrink-0 text-xs text-muted-foreground tabular-nums"
+                    dateTime={`PT${Math.max(0, Math.floor(chapter.startTime))}S`}
+                  >
+                    {formatTime(chapter.startTime)}
+                  </time>
+                </button>
+              </li>
+            );
+          })}
         </ol>
       )}
     </section>

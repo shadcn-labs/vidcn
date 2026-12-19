@@ -60,7 +60,9 @@ export const SeekBar = ({ className, ...props }: SeekBarProps) => {
   const seekable =
     streamType !== "live" && Number.isFinite(duration) && duration > 0;
   const max = seekable ? duration : 1;
-  const currentTime = seekable ? Math.min(time?.currentTime ?? 0, max) : 0;
+  const currentTime = seekable
+    ? Math.max(0, Math.min(time?.currentTime ?? 0, max))
+    : 0;
   const value = held ?? currentTime;
   const seek = time?.seek;
 
@@ -128,7 +130,7 @@ export const SeekBar = ({ className, ...props }: SeekBarProps) => {
       )}
       {...props}
     >
-      <span className="min-w-9 text-right">
+      <span className="min-w-9 shrink-0 text-right">
         {seekable ? formatTime(value) : "--:--"}
       </span>
       <Slider<number>
@@ -152,7 +154,9 @@ export const SeekBar = ({ className, ...props }: SeekBarProps) => {
             <div
               aria-hidden
               className="absolute inset-y-0 left-0 bg-white/35"
-              style={{ width: `${(bufferedEnd / max) * 100}%` }}
+              style={{
+                width: `${Math.max(0, Math.min(100, (bufferedEnd / max) * 100))}%`,
+              }}
             />
             <SliderIndicator className="rounded-full bg-white" />
           </SliderTrack>
@@ -162,7 +166,7 @@ export const SeekBar = ({ className, ...props }: SeekBarProps) => {
           />
         </SliderControl>
       </Slider>
-      <span className="min-w-9">
+      <span className="min-w-9 shrink-0">
         {seekable ? formatTime(duration) : "--:--"}
       </span>
     </div>

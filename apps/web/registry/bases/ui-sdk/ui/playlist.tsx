@@ -2,7 +2,7 @@
 
 import { Listbox, ListboxItem } from "@ui-sdk/react/listbox";
 import { selectPlayback, selectTime, usePlayer } from "@videojs/react";
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { ComponentProps } from "react";
 
 import { cn } from "@/lib/utils";
@@ -80,10 +80,13 @@ export const Playlist = ({
     }
   }, [value, play]);
 
+  const [brokenPosters, setBrokenPosters] = useState<Set<string>>(
+    () => new Set()
+  );
   const duration = time?.duration ?? Number.NaN;
   const progress =
     Number.isFinite(duration) && duration > 0
-      ? Math.min(1, (time?.currentTime ?? 0) / duration)
+      ? Math.max(0, Math.min(1, (time?.currentTime ?? 0) / duration))
       : 0;
 
   return (
@@ -98,9 +101,11 @@ export const Playlist = ({
         className="flex items-baseline justify-between gap-2 border-b px-4 py-3 text-sm"
         id={labelId}
       >
-        <span className="font-medium">{label}</span>
+        <span className="min-w-0 truncate font-medium" title={label}>
+          {label}
+        </span>
         {index !== -1 && (
-          <span className="text-xs text-muted-foreground tabular-nums">
+          <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
             {index + 1} / {items.length}
           </span>
         )}
@@ -120,47 +125,61 @@ export const Playlist = ({
         >
           {items.map((item) => {
             const current = item.id === value;
+            const title = item.title.trim() || "Untitled";
             const length = item.duration ?? (current ? duration : undefined);
+            const showPoster =
+              Boolean(item.poster) && !brokenPosters.has(item.poster as string);
             return (
               <ListboxItem
                 aria-current={current ? "true" : undefined}
                 className="flex cursor-pointer items-center gap-3 rounded-lg p-2 text-sm outline-none select-none hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring data-highlighted:bg-accent/60 aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground"
                 key={item.id}
-                label={item.title}
+                label={title}
                 value={item.id}
               >
                 <span className="relative aspect-video w-24 shrink-0 overflow-hidden rounded-md bg-muted">
-                  {item.poster && (
+                  {showPoster && (
                     // oxlint-disable-next-line nextjs/no-img-element -- registry code runs outside Next.js too.
                     <img
                       alt=""
                       className="size-full object-cover"
                       decoding="async"
                       loading="lazy"
+                      onError={() => {
+                        if (item.poster) {
+                          setBrokenPosters((prev) =>
+                            new Set(prev).add(item.poster as string)
+                          );
+                        }
+                      }}
                       src={item.poster}
                     />
                   )}
-                  {length !== undefined && Number.isFinite(length) && (
-                    <span className="absolute right-1 bottom-1 rounded bg-black/75 px-1 text-[10px] font-medium text-white tabular-nums">
-                      {formatTime(length)}
-                    </span>
-                  )}
+                  {length !== undefined &&
+                    Number.isFinite(length) &&
+                    length >= 0 && (
+                      <span className="absolute right-1 bottom-1 rounded bg-black/75 px-1 text-[10px] font-medium text-white tabular-nums">
+                        {formatTime(length)}
+                      </span>
+                    )}
                   {current && (
                     <span
                       aria-hidden
                       className="absolute inset-x-0 bottom-0 h-0.5 bg-white/30"
                     >
                       <span
-                        className="block h-full bg-primary"
-                        style={{ width: `${progress * 100}%` }}
+                        className="block h-full origin-left bg-primary"
+                        style={{ transform: `scaleX(${progress})` }}
                       />
                     </span>
                   )}
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span className="truncate font-medium">{item.title}</span>
+                  <span className="truncate font-medium" title={title}>
+                    {title}
+                  </span>
                   {item.description && (
-                    <span className="line-clamp-2 text-xs text-muted-foreground">
+                    <span className="line-clamp-2 text-xs text-muted-foreground [overflow-wrap:anywhere]">
                       {item.description}
                     </span>
                   )}

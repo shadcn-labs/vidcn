@@ -32,7 +32,7 @@ export const SeekBar = ({ className, ...props }: SeekBarProps) => {
       )}
       {...props}
     >
-      <Time.Value className="min-w-10 text-right" type="current" />
+      <Time.Value className="min-w-10 shrink-0 text-right" type="current" />
       <TimeSlider.Root
         className="group/slider relative flex h-5 min-w-0 flex-1 cursor-pointer touch-none items-center rounded-full outline-none select-none data-disabled:cursor-default data-disabled:opacity-50"
         disabled={disabled}
@@ -48,7 +48,7 @@ export const SeekBar = ({ className, ...props }: SeekBarProps) => {
           <TimeSlider.Value type="pointer" />
         </TimeSlider.Preview>
       </TimeSlider.Root>
-      <Time.Value className="min-w-10" type="duration" />
+      <Time.Value className="min-w-10 shrink-0" type="duration" />
     </div>
   );
 };

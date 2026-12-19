@@ -50,7 +50,7 @@ export default function PlaylistPreview() {
             <SeekBar className="flex-1" />
           </PreviewStage>
           <Playlist
-            className="max-h-80 @2xl:h-0 @2xl:max-h-none @2xl:min-h-full"
+            className="h-80 @2xl:h-0 @2xl:min-h-full"
             items={items}
             onValueChange={setValue}
             value={value}

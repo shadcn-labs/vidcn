@@ -116,7 +116,11 @@ export const Transcript = ({
       )}
       {...props}
     >
-      <h2 className="border-b px-4 py-3 text-sm font-semibold" id={headingId}>
+      <h2
+        className="truncate border-b px-4 py-3 text-sm font-semibold"
+        id={headingId}
+        title={label}
+      >
         {label}
       </h2>
       {cues.length === 0 ? (
@@ -139,12 +143,14 @@ export const Transcript = ({
                 type="button"
               >
                 <time
-                  className="w-10 shrink-0 text-xs tabular-nums"
-                  dateTime={`PT${Math.floor(cue.startTime)}S`}
+                  className="min-w-10 shrink-0 text-xs tabular-nums"
+                  dateTime={`PT${Math.max(0, Math.floor(cue.startTime))}S`}
                 >
                   {formatTime(cue.startTime)}
                 </time>
-                <span className="min-w-0 flex-1">{cue.text}</span>
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                  {cue.text.trim() || "—"}
+                </span>
               </button>
             </li>
           ))}

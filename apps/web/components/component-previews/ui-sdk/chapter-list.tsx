@@ -18,7 +18,7 @@ export default function ChapterListPreview() {
             <PreviewPlayButton />
             <SeekBar className="flex-1" />
           </PreviewStage>
-          <ChapterList className="max-h-72 @2xl:h-0 @2xl:max-h-none @2xl:min-h-full" />
+          <ChapterList className="h-72 @2xl:h-0 @2xl:min-h-full" />
         </div>
       </div>
     </VideoPlayer>

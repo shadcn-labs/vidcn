@@ -18,7 +18,17 @@ import { cn } from "@/lib/utils";
 
 const DEFAULT_RATES = [0.5, 0.75, 1, 1.25, 1.5, 2];
 
-const formatRate = (rate: number) => `${rate}×`;
+const formatRate = (rate: number) =>
+  `${Number.isFinite(rate) ? Number(rate.toFixed(2)) : 1}×`;
+
+const normalizeRates = (rates: readonly number[] | undefined) => {
+  const valid = [
+    ...new Set(
+      (rates ?? []).filter((rate) => Number.isFinite(rate) && rate > 0)
+    ),
+  ];
+  return valid.length ? valid : DEFAULT_RATES;
+};
 
 export type PlaybackSpeedMenuProps = Omit<
   ComponentProps<typeof MenuTrigger>,
@@ -43,16 +53,16 @@ export const PlaybackSpeedMenu = ({
   }
 
   const { playbackRate, playbackRateAvailability, setPlaybackRate } = state;
-  const options =
-    rates ??
-    (state.playbackRates.length ? [...state.playbackRates] : DEFAULT_RATES);
+  const options = normalizeRates(
+    rates ?? (state.playbackRates.length ? state.playbackRates : DEFAULT_RATES)
+  );
 
   return (
     <Menu container={container}>
       <MenuTrigger
         aria-label={`Playback speed, ${formatRate(playbackRate)}`}
         className={cn(
-          "inline-flex h-8 min-w-11 items-center justify-center rounded-md px-2 text-sm font-medium text-white tabular-nums outline-none transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/60 disabled:pointer-events-none disabled:opacity-50 data-open:bg-white/15",
+          "inline-flex h-8 min-w-11 shrink-0 items-center justify-center rounded-md px-2 text-sm font-medium text-white tabular-nums outline-none transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/60 disabled:pointer-events-none disabled:opacity-50 data-open:bg-white/15",
           className
         )}
         disabled={playbackRateAvailability === "unsupported"}

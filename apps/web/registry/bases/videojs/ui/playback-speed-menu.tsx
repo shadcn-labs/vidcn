@@ -12,6 +12,15 @@ import { cn } from "@/lib/utils";
 
 const FALLBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5, 2];
 
+const normalizeRates = (rates: readonly number[] | undefined) => {
+  const valid = [
+    ...new Set(
+      (rates ?? []).filter((rate) => Number.isFinite(rate) && rate > 0)
+    ),
+  ];
+  return valid.length ? valid : FALLBACK_RATES;
+};
+
 export interface PlaybackSpeedMenuProps {
   className?: string;
   /** Rates to offer, in order. Defaults to the player's rates. */
@@ -23,8 +32,9 @@ export const PlaybackSpeedMenu = ({
   rates,
 }: PlaybackSpeedMenuProps) => {
   const playerRates = usePlayer(selectPlaybackRate)?.playbackRates;
-  const offeredRates =
-    rates ?? (playerRates?.length ? playerRates : FALLBACK_RATES);
+  const offeredRates = normalizeRates(
+    rates ?? (playerRates?.length ? playerRates : FALLBACK_RATES)
+  );
 
   return (
     <Menu.Root align="end" side="top">
@@ -32,7 +42,7 @@ export const PlaybackSpeedMenu = ({
         <Menu.Trigger
           aria-label="Playback speed"
           className={cn(
-            "inline-flex h-9 min-w-12 cursor-pointer items-center justify-center rounded-md px-2 text-sm font-semibold text-white tabular-nums outline-none hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/70 disabled:cursor-default disabled:opacity-50 data-hidden:hidden data-open:bg-white/15",
+            "inline-flex h-9 min-w-12 shrink-0 cursor-pointer items-center justify-center rounded-md px-2 text-sm font-semibold text-white tabular-nums outline-none hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/70 disabled:cursor-default disabled:opacity-50 data-hidden:hidden data-open:bg-white/15",
             className
           )}
         >
