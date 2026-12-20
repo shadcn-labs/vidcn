@@ -5,35 +5,36 @@
 <h1 align="center">vidcn</h1>
 
 <p align="center">
-  Open-source, customizable <a href="https://videojs.org/">Video.js v10</a> player skins for React and HTML.<br />
-  Install editable source with the <a href="https://ui.shadcn.com/docs/registry">shadcn registry</a>. No vidcn runtime required.
+  Free & open-source, ready-to-use, customizable video player skins and components for React and HTML.<br/>
+  Copy, paste, and ship. Built on <a href="https://videojs.org/">Video.js</a> and <a href="https://ui-sdk.dev/">UI SDK</a>, works seamlessly with <a href="https://ui.shadcn.com/">shadcn/ui</a>.
 </p>
 
 <p align="center">
   <a href="https://github.com/shadcn-labs/vidcn"><img src="https://www.shieldcn.dev/github/stars/shadcn-labs/vidcn.svg?variant=secondary&size=xs&theme=zinc" alt="GitHub Stars" /></a>
   <a href="https://github.com/shadcn-labs/vidcn/actions"><img src="https://www.shieldcn.dev/github/ci/shadcn-labs/vidcn.svg?variant=secondary&size=xs&theme=zinc" alt="CI" /></a>
   <a href="https://discord.gg/N6G36KhYK4"><img src="https://www.shieldcn.dev/discord/online-members/N6G36KhYK4.svg?variant=secondary&size=xs&theme=zinc" alt="Discord Members" /></a>
-  <a href="https://x.com/shadcnlabs"><img src="https://www.shieldcn.dev/x/follow/shadcnlabs.svg?variant=branded&size=xs&theme=zinc" alt="Follow Shadcn Labs on X" /></a>
+  <a href="https://x.com/shadcnlabs"><img src="https://www.shieldcn.dev/x/follow/shadcnlabs.svg?variant=branded&size=xs&theme=zinc" alt="X Follow" /></a>
 </p>
 
 <p align="center">
-  <a href="./apps/web/content/docs/(root)/index.mdx">Get Started</a> ·
-  <a href="./apps/web/content/docs/(root)/installation.mdx">Installation</a> ·
-  <a href="./apps/web/content/docs/components/index.mdx">Components</a> ·
-  <a href="./apps/web/content/docs/(root)/registry.mdx">Registry</a>
+  <a href="https://vidcn.vercel.app/docs">Get Started</a> ·
+  <a href="https://vidcn.vercel.app/docs/installation">Installation</a> ·
+  <a href="https://vidcn.vercel.app/docs/components">Components</a> ·
+  <a href="https://vidcn.vercel.app/docs/registry">Registry</a>
 </p>
 
 ## Features
 
-- 🎬 **React and HTML skins** — Compose React controls with Video.js primitives or mount an HTML player from a client entry.
-- 🧩 **Two bases** — Every skin and media component (seek bar, volume, speed menu, chapters, transcript, playlist) ships on Video.js UI or [UI SDK](https://ui-sdk.dev).
-- 👀 **Live previews** — Try each player, theme, and mode in the documentation.
-- 🎨 **Editable source** — Own the controls and styles in your project; Video.js handles playback.
-- 📦 **shadcn CLI or manual install** — Each component page includes both paths and a usage example.
+- ⚡ **Two component bases** — Build players with Video.js or UI SDK
+- 🎬 **React and HTML skins** — Compose React controls or mount HTML skins from a client entry
+- 👀 **Live previews** — Try every player, theme, and mode directly in the documentation
+- 🎨 **Fully customizable** — Own the controls and styles in your project with no vidcn runtime
+- 📦 **shadcn/ui compatible** — Uses the same registry format and CLI workflow
+- 🧩 **Composable media controls** — Seek bar, volume, speed menu, chapters, transcript, and playlist
 
 ## Community
 
-The vidcn community lives on [GitHub](https://github.com/shadcn-labs/vidcn/discussions) and [Discord](https://discord.gg/N6G36KhYK4), where you can ask questions, share ideas, and show what you've built.
+The vidcn community lives on [GitHub](https://github.com/shadcn-labs/vidcn), where you can ask questions, share ideas, and show what you've built.
 
 ## Contributing
 
