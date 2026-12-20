@@ -66,7 +66,7 @@ The site code is [MIT](LICENSE). The redistributed skins retain their original A
 
 ## Stats
 
-![Stats](https://repobeats.axiom.co/api/embed/5ad84bd0c49f926c2cffc4800feaf06f6669a6fd.svg "Repobeats analytics image")
+![Stats](https://repobeats.axiom.co/api/embed/816fdcb602c79b5a6d1331fd97bec31857d3e638.svg "Repobeats analytics image")
 
 ## Star History
 
