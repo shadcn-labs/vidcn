@@ -19,7 +19,6 @@ export const LABS_REGISTRIES = [
   { href: "https://transition-kit.space", name: "transition-kit" },
   { href: "https://termcn.dev", name: "termcn" },
   { href: "https://emailcn.run", name: "emailcn" },
-  { href: "https://framecn.dev", name: "framecn" },
   { href: "https://ogimagecn.com", name: "ogimagecn" },
   { href: "https://agentcn.run", name: "agentcn" },
   { href: "https://mcpcn.dev", name: "mcpcn" },
